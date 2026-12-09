@@ -27,7 +27,7 @@ Details are in `resume/README.md`. Do not put a phone number or email address in
 
 ## Newsletter
 
-The site's only signup is a LinkedIn newsletter, so the site itself collects no data. Paste the newsletter URL in one place: `NEWSLETTER` near the top of `assets/js/share.js`. Until it is set, every newsletter link stays hidden. When it is set, the share bar on every page gets a "Get the monthly AI brief" button, and the homepage contact card, `/now`, the Toolbox and the Price Watch show a subscribe link.
+The site's only signup is a LinkedIn newsletter, so the site itself collects no data. Paste the newsletter URL in one place: `NEWSLETTER` near the top of `assets/js/share.js`. Until it is set, the same links point to the LinkedIn profile and ask people to follow for the monthly AI brief. Once it is set, they become "Get the monthly AI brief" subscribe links. The links appear in the share bar on every page, the homepage contact card, `/now`, the Toolbox and the Price Watch.
 
 ## AI model prices
 

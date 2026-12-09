@@ -10,8 +10,15 @@
   var LI = 'https://www.linkedin.com/in/iggym';
   // SINGLE CONFIG SPOT for the newsletter: paste the LinkedIn newsletter URL here. While it is empty,
   // every newsletter link stays hidden. Pages can add <a data-newsletter hidden> to get the link.
+  // While it is empty, the links point to the LinkedIn profile and ask people to follow for the brief.
   var NEWSLETTER = '';
-  if (NEWSLETTER) document.querySelectorAll('[data-newsletter]').forEach(function (a) { a.href = NEWSLETTER; a.rel = 'noopener'; a.hidden = false; var w = a.closest('[data-newsletter-wrap]'); if (w) w.hidden = false; });
+  var BRIEF_URL = NEWSLETTER || LI;
+  var BRIEF_LABEL = NEWSLETTER ? 'Get the monthly AI brief' : 'Follow on LinkedIn for the monthly AI brief';
+  document.querySelectorAll('[data-newsletter]').forEach(function (a) {
+    a.href = BRIEF_URL; a.rel = 'noopener'; a.hidden = false;
+    if (!NEWSLETTER && a.hasAttribute('data-follow-text')) a.textContent = a.getAttribute('data-follow-text');
+    var w = a.closest('[data-newsletter-wrap]'); if (w) w.hidden = false;
+  });
 
   var css = '.iggy-share{max-width:960px;margin:2.5rem auto 1.5rem;padding:1.1rem 1.25rem;border:1px solid rgba(127,127,127,.35);border-radius:14px;font:inherit;line-height:1.45}' +
     '.iggy-share p{margin:0 0 .7rem}.iggy-share .iggy-share-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}' +
@@ -41,7 +48,7 @@
   var status = el('span', { class: 'iggy-share-status', role: 'status' });
 
   row.appendChild(el('a', { class: 'iggy-share-cta', href: LI, rel: 'noopener', target: '_blank' }, 'Message me on LinkedIn'));
-  if (NEWSLETTER) row.appendChild(el('a', { href: NEWSLETTER, rel: 'noopener', target: '_blank' }, 'Get the monthly AI brief'));
+  row.appendChild(el('a', { href: BRIEF_URL, rel: 'noopener', target: '_blank' }, BRIEF_LABEL));
   row.appendChild(el('a', { href: 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url), rel: 'noopener', target: '_blank' }, 'Share on LinkedIn'));
   row.appendChild(el('a', { href: 'https://x.com/intent/post?text=' + encodeURIComponent(title) + '&url=' + encodeURIComponent(url) + '&via=iggym', rel: 'noopener', target: '_blank' }, 'Post on X'));
 
