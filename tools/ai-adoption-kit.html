@@ -269,7 +269,12 @@
     });
     fs.appendChild(box); $("questions").appendChild(fs);
   });
-  MODELS.filter(function (m) { return m[0] !== "custom"; }).forEach(function (m) { var o = document.createElement("option"); o.value = m[0]; o.textContent = m[1] + " ($" + m[2] + " / $" + m[3] + " per million tokens)"; $("model").appendChild(o); });
+  function rebuildModels() {
+    var el = $("model"), cur = el.value; el.innerHTML = "";
+    MODELS.filter(function (m) { return m[0] !== "custom"; }).forEach(function (m) { var o = document.createElement("option"); o.value = m[0]; o.textContent = m[1] + " ($" + m[2] + " / $" + m[3] + " per million tokens)"; el.appendChild(o); });
+    el.value = MODELS.some(function (m) { return m[0] === cur; }) ? cur : "claude-sonnet-5-5";
+  }
+  rebuildModels();
   READY.forEach(function (r) {
     var row = document.createElement("div"); row.className = "yn"; row.setAttribute("role", "group");
     var p = document.createElement("p"); p.id = "r-" + r[0]; p.textContent = r[1]; var sm = document.createElement("small"); sm.textContent = r[2]; p.appendChild(sm);
@@ -406,7 +411,7 @@
     if (s.stop.trim()) plan.push("Stop the pilot if: " + s.stop.trim());
     plan.push("At the end, decide with the numbers: expand, adjust, or stop.");
     h.push("<h3>Next steps</h3><ol>" + plan.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ol>");
-    h.push('<p class="meta">Made with the free AI Adoption Kit at iggym.github.io/tools/ai-adoption-kit.html. Prices are list prices as of 9 Dec 2026.</p>');
+    h.push('<p class="meta">Made with the free AI Adoption Kit at iggym.github.io/tools/ai-adoption-kit.html. Prices are list prices as of ' + ASOF + '.</p>');
     $("plan").innerHTML = h.join("");
     document.querySelectorAll(".step").forEach(function (el) { el.hidden = +el.dataset.step !== st.step; });
     document.querySelectorAll("#nav button").forEach(function (b, i) { if (i === st.step) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); b.classList.toggle("done", stepDone(s, i)); });
@@ -443,6 +448,20 @@
   $("print").addEventListener("click", function () { window.print(); });
   $("copy").addEventListener("click", function () { copy(text(), "Plan copied"); });
   $("link").addEventListener("click", function () { history.replaceState(null, "", encode(last.s)); copy(location.href, "Link copied"); });
+
+  // Prices: the list above is the fallback; assets/data/model-prices.json is the source of truth (also used by the Price Watch).
+  var ASOF = "9 Dec 2026";
+  function fmtDate(iso) { var d = new Date(iso + "T12:00:00"); return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); }
+  fetch("../assets/data/model-prices.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || !d.models || !d.models.length) return;
+    var custom = MODELS.filter(function (m) { return m[0] === "custom"; });
+    var list = d.models.map(function (m) { return [m.id, m.name, m.in, m.out]; });
+    MODELS.splice.apply(MODELS, [0, MODELS.length].concat(list, custom));
+    ASOF = fmtDate(d.as_of);
+    document.querySelectorAll("[data-asof]").forEach(function (el) { el.textContent = ASOF; });
+    if (typeof rebuildModels === "function") rebuildModels();
+    render();
+  }).catch(function () {});
   render();
 })();
   </script>

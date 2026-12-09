@@ -25,6 +25,16 @@ Public files are in `assets/resume/`. The site links the 2-page PDF first.
 
 Details are in `resume/README.md`. Do not put a phone number or email address in those files.
 
+## AI model prices
+
+`assets/data/model-prices.json` is the one list of model prices. The AI Price Watch page, the AI agent cost & ROI calculator and the AI Adoption Kit all read it. To update prices, edit the JSON (`as_of`, `models`, `changes`, `sources`), then run:
+
+```sh
+node scripts/build-price-watch.mjs && node scripts/build-sw.mjs
+```
+
+That rebuilds `tools/ai-price-watch.html` from `scripts/price-watch-template.html`, and the Atom feed `tools/ai-price-watch.xml`.
+
 ## Version
 
 The header version lives in `VERSION` (four numbers). Before a push to `main`:
