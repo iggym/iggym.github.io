@@ -1,5 +1,41 @@
 [
   {
+    "id": "agent-readiness",
+    "title": "Agent readiness scorecard",
+    "description": "16 questions on scope, access, testing and operations. Get a score, your readiness level and the five fixes that matter most.",
+    "tags": [
+      "AI adoption",
+      "Agents"
+    ],
+    "url": "tools/agent-readiness.html",
+    "featured": true,
+    "date": "2026-12-09"
+  },
+  {
+    "id": "agent-cost-roi",
+    "title": "AI agent cost & ROI calculator",
+    "description": "What an agent costs a month, what it is worth, and when it pays back, with every major model compared at December 2026 list prices.",
+    "tags": [
+      "AI adoption",
+      "Agents"
+    ],
+    "url": "tools/agent-cost-roi.html",
+    "featured": true,
+    "date": "2026-12-09"
+  },
+  {
+    "id": "should-we-use-ai",
+    "title": "Should we use AI for this?",
+    "description": "Describe one task and answer six plain questions. Get a straight verdict, the time and money it could save in a year, the risks, and how to start.",
+    "tags": [
+      "AI adoption",
+      "Agents"
+    ],
+    "url": "tools/should-we-use-ai.html",
+    "featured": true,
+    "date": "2026-12-09"
+  },
+  {
     "id": "context-extractor",
     "title": "Context Extractor",
     "description": "Turns a long chat into goals, rules, decisions, open questions, and facts, with per-item review and a handoff prompt.",

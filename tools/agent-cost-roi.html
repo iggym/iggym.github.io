@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://tally.so; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://tally.so; frame-src https://tally.so; object-src 'none'; base-uri 'self'; form-action 'self' https://tally.so">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI agent cost & ROI calculator — Iggy Mwangi</title>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://iggym.github.io/tools/agent-cost-roi.html">
+  <meta property="og:title" content="AI agent cost & ROI calculator — Iggy Mwangi">
+  <meta property="og:description" content="What an AI agent costs a month, what it is worth, and when it pays back. Compare Claude, GPT and Gemini models at December 2026 list prices. Free, runs in your browser.">
+  <meta property="og:image" content="https://iggym.github.io/assets/img/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://iggym.github.io/assets/img/social-card.png">
+  <meta name="description" content="What an AI agent costs a month, what it is worth, and when it pays back. Compare Claude, GPT and Gemini models at December 2026 list prices. Free, runs in your browser.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f8f7f4">
+  <script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/source-sans-3-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/fraunces-normal-300-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/dm-mono-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/fonts.css?v=4.0.5.5">
+  <link rel="stylesheet" href="../assets/css/tool.css?v=4.0.5.5">
+  <link rel="stylesheet" href="../assets/css/site-map.css?v=4.0.5.5">
+  <style>
+    .nums { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 0.7rem; }
+    input[type="number"] { width: 100%; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line-strong); border-radius: 0.5rem; padding: 0.5rem 0.6rem; min-height: 44px; }
+    .field small { color: var(--muted); font-weight: 400; }
+    .big { font-family: var(--serif); font-size: 2rem; line-height: 1.1; margin: 0 0 0.2rem; }
+    .net-pos { color: var(--ok); } .net-neg { color: var(--bad); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--line); }
+    td.n, th.n { text-align: right; font-family: var(--mono); }
+    tr.sel td { background: var(--accent-soft); }
+    .presets { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.9rem; }
+    @media (min-width: 861px) { .sticky { position: sticky; top: 1rem; } }
+    @media (max-width: 600px) { .nums { grid-template-columns: 1fr; } }
+  </style>
+  <link rel="canonical" href="https://iggym.github.io/tools/agent-cost-roi.html">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AI agent cost & ROI calculator", "description": "What an AI agent costs a month, what it is worth, and when it pays back. Compare Claude, GPT and Gemini models at December 2026 list prices. Free, runs in your browser.", "url": "https://iggym.github.io/tools/agent-cost-roi.html", "applicationCategory": "BrowserApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Iggy Mwangi"}}</script>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+  <script defer src="../assets/js/sw-register.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="tool-top">
+    <a href="../#tools">← All tools</a>
+    <div class="top-right">
+      <a class="site" href="../">Iggy Mwangi</a>
+      <button type="button" class="site-map-btn" data-site-map hidden>
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>
+        <span class="sm-btn-label">Explore</span>
+      </button>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" hidden>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        <span class="sr-only">Dark mode</span>
+      </button>
+    </div>
+  </header>
+
+
+  <main id="main" class="tool-main" tabindex="-1">
+    <div class="tool-intro">
+      <h1>AI agent cost &amp; ROI calculator</h1>
+      <p class="lede">What will an AI agent actually cost each month, what is it worth, and when does it pay for itself? Pick a model, describe one run, and compare every major model at today’s list prices.</p>
+      <p class="tags"><span class="tag tag-local">Stays on your device</span> <span class="tag tag-saved">Remembers your work</span></p>
+      <details class="how">
+        <summary>How it’s calculated</summary>
+        <ul>
+          <li><strong>Model cost per run</strong> = model calls × (input tokens × input price + output tokens × output price) × (1 + retry rate). Cached input is billed at 10% of the input price, which is typical for prompt caching.</li>
+          <li><strong>Value per run</strong> = (minutes a person saves − minutes a person spends reviewing) × hourly cost ÷ 60.</li>
+          <li><strong>Net per month</strong> = runs × (value − model cost) − fixed monthly costs. Payback = build cost ÷ net per month.</li>
+          <li>Prices are list prices per million tokens as of 9 December 2026, from public price trackers. They change often and your contract may differ, so check your provider’s pricing page. You can type your own prices with “Custom”.</li>
+          <li>Not sure about tokens? A token is about ¾ of an English word, so a one-page email is about 500 tokens.</li>
+        </ul>
+      </details>
+    </div>
+    <div class="grid-2">
+      <section class="panel" aria-labelledby="in-title">
+        <h2 id="in-title" class="panel-title">Your agent</h2>
+        <p class="hint">Start from an example, then change anything.</p>
+        <div class="presets" id="presets"></div>
+        <div class="field">
+          <label for="model">Model</label>
+          <select id="model"></select>
+        </div>
+        <div class="nums" id="custom-prices" hidden>
+          <div class="field"><label for="pin">Input $ per million tokens</label><input type="number" id="pin" min="0" step="0.01"></div>
+          <div class="field"><label for="pout">Output $ per million tokens</label><input type="number" id="pout" min="0" step="0.01"></div>
+        </div>
+        <fieldset>
+          <legend>One run</legend>
+          <div class="nums">
+            <div class="field"><label for="runs">Runs a month</label><input type="number" id="runs" min="0" step="1"></div>
+            <div class="field"><label for="calls">Model calls per run <small>steps an agent takes</small></label><input type="number" id="calls" min="1" step="1"></div>
+            <div class="field"><label for="tin">Input tokens per call</label><input type="number" id="tin" min="0" step="100"></div>
+            <div class="field"><label for="tout">Output tokens per call</label><input type="number" id="tout" min="0" step="50"></div>
+            <div class="field"><label for="cache">Input served from cache (%)</label><input type="number" id="cache" min="0" max="100" step="5"></div>
+            <div class="field"><label for="retry">Retries and failures (%)</label><input type="number" id="retry" min="0" max="500" step="5"></div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>People and money</legend>
+          <div class="nums">
+            <div class="field"><label for="saved">Minutes a person saves per run</label><input type="number" id="saved" min="0" step="1"></div>
+            <div class="field"><label for="review">Minutes a person reviews per run</label><input type="number" id="review" min="0" step="0.5"></div>
+            <div class="field"><label for="rate">Cost of a person per hour ($)</label><input type="number" id="rate" min="0" step="1"></div>
+            <div class="field"><label for="fixed">Other monthly costs ($) <small>hosting, tools</small></label><input type="number" id="fixed" min="0" step="10"></div>
+            <div class="field"><label for="build">One-off build cost ($)</label><input type="number" id="build" min="0" step="500"></div>
+          </div>
+        </fieldset>
+      </section>
+      <div class="stack sticky">
+        <section class="panel" aria-labelledby="out-title" aria-live="polite">
+          <h2 id="out-title" class="panel-title">Each month</h2>
+          <p class="big" id="net"></p>
+          <p class="hint" id="net-line"></p>
+          <div class="stat-row">
+            <div class="stat"><span class="meta">Model cost</span><br><strong id="mcost"></strong></div>
+            <div class="stat"><span class="meta">Per run</span><br><strong id="perrun"></strong></div>
+            <div class="stat"><span class="meta">Value of time</span><br><strong id="value"></strong></div>
+            <div class="stat"><span class="meta">Payback</span><br><strong id="payback"></strong></div>
+            <div class="stat"><span class="meta">Hours freed</span><br><strong id="hours"></strong></div>
+            <div class="stat"><span class="meta">Break-even</span><br><strong id="breakeven"></strong></div>
+          </div>
+          <p class="notice" id="warn" hidden></p>
+          <div class="row">
+            <button type="button" class="btn btn-small" id="copy">Copy the summary</button>
+            <button type="button" class="btn btn-quiet btn-small" id="link">Copy a share link</button>
+            <span class="meta" id="status" role="status"></span>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="cmp-title">
+          <h2 id="cmp-title" class="panel-title">Same agent, every model</h2>
+          <p class="hint">Model cost only. A cheaper model may need more retries or more review, so test quality before you switch. Click a row to use that model.</p>
+          <table>
+            <thead><tr><th>Model</th><th class="n">Per run</th><th class="n">Per month</th></tr></thead>
+            <tbody id="cmp"></tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="tool-foot">
+    <p>Everything is calculated in this browser tab. Your last inputs are saved in this browser. Prices are list prices as of 9 December 2026 and are not a quote: check your provider before you budget.</p>
+    <p>Found a problem? <a href="https://github.com/iggym/iggym.github.io/issues" rel="noopener">Open an issue on GitHub</a>.</p>
+    <p>Page views are counted by Cloudflare Web Analytics. It never receives what you type.</p>
+  </footer>
+
+  <script src="../assets/js/theme.js?v=4.0.5.5"></script>
+  <script defer src="../assets/js/site-map.js?v=4.0.5.5"></script>
+  <script>
+(function () {
+  "use strict";
+  // List prices, $ per million tokens, standard tier, as of 2026-12-09. Check providers before relying on them.
+  var MODELS = [
+    ["claude-fable-5-2", "Claude Fable 5.2", 8, 40],
+    ["claude-opus-5-5", "Claude Opus 5.5", 4, 20],
+    ["claude-sonnet-5-5", "Claude Sonnet 5.5", 2, 10],
+    ["claude-haiku-5-5", "Claude Haiku 5.5", 0.10, 0.50],
+    ["gpt-6.2-astra", "GPT-6.2 Astra", 8, 40],
+    ["gpt-6.2-sol", "GPT-6.2 Sol", 2, 10],
+    ["gpt-6-luna", "GPT-6 Luna", 0.10, 0.50],
+    ["gemini-4-carbon", "Gemini 4 Carbon", 4, 20],
+    ["gemini-3.8-flash", "Gemini 3.8 Flash (doubles 1 Jan 2027)", 0.75, 3.75],
+    ["gemini-3.5-flash-lite", "Gemini 3.5 Flash-Lite", 0.30, 2.50],
+    ["custom", "Custom prices", 1, 5]
+  ];
+  var PRESETS = {
+    "Support email drafts": { model: "claude-sonnet-5-5", runs: 3000, calls: 2, tin: 3000, tout: 400, cache: 50, retry: 10, saved: 6, review: 1, rate: 38, fixed: 100, build: 8000 },
+    "Invoice data extraction": { model: "claude-haiku-5-5", runs: 20000, calls: 1, tin: 2500, tout: 300, cache: 30, retry: 5, saved: 3, review: 0.3, rate: 30, fixed: 150, build: 12000 },
+    "Coding agent for a team": { model: "claude-opus-5-5", runs: 800, calls: 40, tin: 30000, tout: 1500, cache: 80, retry: 25, saved: 60, review: 15, rate: 95, fixed: 300, build: 5000 },
+    "Research reports": { model: "gpt-6.2-sol", runs: 200, calls: 15, tin: 12000, tout: 1200, cache: 40, retry: 20, saved: 90, review: 20, rate: 70, fixed: 50, build: 4000 }
+  };
+  var KEYS = ["model", "pin", "pout", "runs", "calls", "tin", "tout", "cache", "retry", "saved", "review", "rate", "fixed", "build"];
+  var $ = function (id) { return document.getElementById(id); };
+  var sel = $("model");
+  MODELS.forEach(function (m) { var o = document.createElement("option"); o.value = m[0]; o.textContent = m[0] === "custom" ? m[1] : m[1] + "  ($" + m[2] + " / $" + m[3] + ")"; sel.appendChild(o); });
+  Object.keys(PRESETS).forEach(function (name) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "btn btn-quiet btn-small"; b.textContent = name;
+    b.addEventListener("click", function () { write(PRESETS[name]); render(); }); $("presets").appendChild(b);
+  });
+  function price(id) { var m = MODELS.filter(function (x) { return x[0] === id; })[0] || MODELS[0]; return m; }
+  function read() {
+    var s = {}; KEYS.forEach(function (k) { s[k] = k === "model" ? sel.value : (+$(k).value || 0); }); return s;
+  }
+  function write(s) {
+    KEYS.forEach(function (k) { if (s[k] === undefined) return; if (k === "model") sel.value = s[k]; else $(k).value = s[k]; });
+    if (s.model && s.model !== "custom" && s.pin === undefined) { $("pin").value = price(s.model)[2]; $("pout").value = price(s.model)[3]; }
+  }
+  function runCost(s, pin, pout) {
+    var cached = Math.min(Math.max(s.cache, 0), 100) / 100;
+    var inCost = s.tin * ((1 - cached) * pin + cached * pin * 0.1) / 1e6;
+    var outCost = s.tout * pout / 1e6;
+    return s.calls * (inCost + outCost) * (1 + s.retry / 100);
+  }
+  var usd = function (n, d) { var a = Math.abs(n); var f = a >= 100 ? 0 : a >= 1 ? 2 : a >= 0.01 ? 3 : 4; if (d !== undefined) f = d; return (n < 0 ? "−$" : "$") + a.toLocaleString(undefined, { minimumFractionDigits: f, maximumFractionDigits: f }); };
+  var last;
+  function render() {
+    var s = read();
+    $("custom-prices").hidden = s.model !== "custom";
+    var p = s.model === "custom" ? [null, "Custom", s.pin, s.pout] : price(s.model);
+    var per = runCost(s, p[2], p[3]);
+    var model = per * s.runs;
+    var valuePer = Math.max(s.saved - s.review, 0) * s.rate / 60;
+    var value = valuePer * s.runs;
+    var net = value - model - s.fixed;
+    var hours = Math.max(s.saved - s.review, 0) * s.runs / 60;
+    var marginPer = valuePer - per;
+    var be = marginPer > 0 ? Math.ceil(s.fixed / marginPer) : Infinity;
+    $("net").textContent = (net >= 0 ? "+" : "") + usd(net, 0);
+    $("net").className = "big " + (net >= 0 ? "net-pos" : "net-neg");
+    $("net-line").textContent = net >= 0 ? "Net gain a month after model and running costs." : "Net loss a month. The agent costs more than the time it saves.";
+    $("mcost").textContent = usd(model, 0);
+    $("perrun").textContent = usd(per);
+    $("value").textContent = usd(value, 0);
+    $("payback").textContent = net > 0 ? (s.build ? (s.build / net < 1 ? "under 1 month" : (s.build / net).toFixed(1) + " months") : "immediate") : "never";
+    $("hours").textContent = Math.round(hours).toLocaleString();
+    $("breakeven").textContent = be === Infinity ? "never" : be.toLocaleString() + " runs";
+    var w = [];
+    if (s.review >= s.saved && s.saved > 0) w.push("Review takes as long as the work it replaces, so the agent saves no time. Make results quicker to check before you build.");
+    if (s.retry >= 50) w.push("A retry rate this high usually means the task or the instructions need fixing, not a bigger budget.");
+    if (model > 0 && value > 0 && model / value > 0.5) w.push("Model costs eat more than half the value. Try a smaller model, more caching, or fewer steps.");
+    $("warn").hidden = !w.length; $("warn").textContent = w.join(" ");
+    var tb = $("cmp"); tb.innerHTML = "";
+    MODELS.filter(function (m) { return m[0] !== "custom"; }).map(function (m) { return [m, runCost(s, m[2], m[3])]; })
+      .sort(function (a, b) { return a[1] - b[1]; }).forEach(function (r) {
+        var tr = document.createElement("tr"); if (r[0][0] === s.model) tr.className = "sel";
+        tr.style.cursor = "pointer"; tr.tabIndex = 0;
+        [r[0][1], usd(r[1]), usd(r[1] * s.runs, 0)].forEach(function (t, i) { var td = document.createElement("td"); if (i) td.className = "n"; td.textContent = t; tr.appendChild(td); });
+        var pick = function () { sel.value = r[0][0]; render(); };
+        tr.addEventListener("click", pick); tr.addEventListener("keydown", function (e) { if (e.key === "Enter") pick(); });
+        tb.appendChild(tr);
+      });
+    last = { s: s, p: p, per: per, model: model, value: value, net: net, hours: hours };
+    try { localStorage.setItem("agent-roi", JSON.stringify(s)); } catch (e) {}
+  }
+  function summary() {
+    var l = last;
+    return ["AI agent cost & ROI (" + l.p[1] + ")", "",
+      l.s.runs.toLocaleString() + " runs a month, " + l.s.calls + " model calls each, " + l.s.tin + " in / " + l.s.tout + " out tokens per call.",
+      "Model cost: " + usd(l.per) + " per run, " + usd(l.model, 0) + " a month.",
+      "Value of time saved: " + usd(l.value, 0) + " a month (" + Math.round(l.hours) + " hours).",
+      "Net: " + usd(l.net, 0) + " a month after " + usd(l.s.fixed, 0) + " other costs. Payback on " + usd(l.s.build, 0) + " build: " + $("payback").textContent + ".",
+      "", "List prices as of 9 Dec 2026. Made with " + location.href.split("#")[0]].join("\n");
+  }
+  function encode(s) { return "#" + KEYS.map(function (k) { return k + "=" + encodeURIComponent(s[k]); }).join("&"); }
+  function decode() {
+    if (location.hash.length < 3) return null; var s = {};
+    location.hash.slice(1).split("&").forEach(function (kv) { var i = kv.indexOf("="); if (i > 0) { var k = kv.slice(0, i), v = decodeURIComponent(kv.slice(i + 1)); s[k] = k === "model" ? v : +v; } });
+    return s.model ? s : null;
+  }
+  function flash(t) { $("status").textContent = t; setTimeout(function () { $("status").textContent = ""; }, 2500); }
+  function copy(t, msg) { if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { flash(msg); }, function () { flash("Copy failed"); }); }
+  var saved = null; try { saved = JSON.parse(localStorage.getItem("agent-roi")); } catch (e) {}
+  write(decode() || saved || PRESETS["Support email drafts"]);
+  sel.addEventListener("change", function () { if (sel.value !== "custom") { $("pin").value = price(sel.value)[2]; $("pout").value = price(sel.value)[3]; } render(); });
+  document.querySelector("main").addEventListener("input", render);
+  $("copy").addEventListener("click", function () { copy(summary(), "Summary copied"); });
+  $("link").addEventListener("click", function () { var h = encode(last.s); history.replaceState(null, "", h); copy(location.href, "Link copied"); });
+  render();
+})();
+  </script>
+  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bc1c0bc20ae642aaaed526b3de055796"}'></script><!-- End Cloudflare Web Analytics -->
+<script defer src="../assets/js/share.js?v=4.0.5.5"></script>
+</body>
+</html>

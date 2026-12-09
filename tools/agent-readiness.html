@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://tally.so; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://tally.so; frame-src https://tally.so; object-src 'none'; base-uri 'self'; form-action 'self' https://tally.so">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent readiness scorecard — Iggy Mwangi</title>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://iggym.github.io/tools/agent-readiness.html">
+  <meta property="og:title" content="Agent readiness scorecard — Iggy Mwangi">
+  <meta property="og:description" content="Is your AI agent ready for real users? 16 questions on scope, access, testing and operations give a readiness score, your level, and the five fixes that matter most. Free, runs in your browser.">
+  <meta property="og:image" content="https://iggym.github.io/assets/img/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://iggym.github.io/assets/img/social-card.png">
+  <meta name="description" content="Is your AI agent ready for real users? 16 questions on scope, access, testing and operations give a readiness score, your level, and the five fixes that matter most. Free, runs in your browser.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f8f7f4">
+  <script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/source-sans-3-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/fraunces-normal-300-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/dm-mono-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/fonts.css?v=4.0.5.5">
+  <link rel="stylesheet" href="../assets/css/tool.css?v=4.0.5.5">
+  <link rel="stylesheet" href="../assets/css/site-map.css?v=4.0.5.5">
+  <style>
+    .area { margin: 0 0 1.1rem; }
+    .area h3 { font-size: 1rem; margin: 0 0 0.5rem; }
+    .item { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem 1rem; align-items: center; padding: 0.55rem 0; border-top: 1px solid var(--line); }
+    .item p { margin: 0; }
+    .item small { display: block; color: var(--muted); }
+    .seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 999px; overflow: hidden; }
+    .seg label { padding: 0.35rem 0.7rem; cursor: pointer; font-weight: 600; font-size: 0.9rem; }
+    .seg input { position: absolute; opacity: 0; pointer-events: none; }
+    .seg label:has(input:checked) { background: var(--ink); color: var(--bg-raise); }
+    .seg label:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: -2px; }
+    .score { font-family: var(--serif); font-size: 2.4rem; line-height: 1; margin: 0 0 0.3rem; }
+    .lvl { font-weight: 700; margin: 0 0 0.8rem; }
+    .bar { margin: 0 0 0.6rem; }
+    .bar .row-between { font-size: 0.92rem; }
+    .bar .meter span { display: block; height: 100%; background: var(--accent); }
+    #fixes li { margin: 0 0 0.5rem; }
+    @media (min-width: 861px) { .sticky { position: sticky; top: 1rem; } }
+    @media (max-width: 600px) { .item { grid-template-columns: 1fr; } }
+  </style>
+  <link rel="canonical" href="https://iggym.github.io/tools/agent-readiness.html">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Agent readiness scorecard", "description": "Is your AI agent ready for real users? 16 questions on scope, access, testing and operations give a readiness score, your level, and the five fixes that matter most. Free, runs in your browser.", "url": "https://iggym.github.io/tools/agent-readiness.html", "applicationCategory": "BrowserApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Iggy Mwangi"}}</script>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+  <script defer src="../assets/js/sw-register.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="tool-top">
+    <a href="../#tools">← All tools</a>
+    <div class="top-right">
+      <a class="site" href="../">Iggy Mwangi</a>
+      <button type="button" class="site-map-btn" data-site-map hidden>
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>
+        <span class="sm-btn-label">Explore</span>
+      </button>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" hidden>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        <span class="sr-only">Dark mode</span>
+      </button>
+    </div>
+  </header>
+
+
+  <main id="main" class="tool-main" tabindex="-1">
+    <div class="tool-intro">
+      <h1>Agent readiness scorecard</h1>
+      <p class="lede">Is your AI agent ready for real users? Answer 16 yes-or-no questions about scope, access, testing and operations. Get a score, the level you’re at, and the five fixes that matter most, with a link you can share with your team.</p>
+      <p class="tags"><span class="tag tag-local">Stays on your device</span> <span class="tag tag-saved">Remembers your work</span></p>
+      <details class="how">
+        <summary>How it’s scored</summary>
+        <ul>
+          <li>Yes scores 2, Partly scores 1, and No scores 0. Each area is out of 8, and the total is out of 32.</li>
+          <li>Some items are <strong>gates</strong>: approval before irreversible actions, least-privilege access, and a test set. A “No” on any gate caps you at Pilot, whatever the total.</li>
+          <li>Top fixes are the lowest-scoring items, gates first, each with a free tool on this site that helps.</li>
+          <li>This is a checklist from production work, not a certification. Use it to start a conversation with your team.</li>
+        </ul>
+      </details>
+    </div>
+    <div class="grid-2">
+      <section class="panel" aria-labelledby="q-title">
+        <div class="row-between">
+          <h2 id="q-title" class="panel-title">Your agent</h2>
+          <div class="row">
+            <button type="button" class="btn btn-quiet btn-small" id="example">Try an example</button>
+            <button type="button" class="btn btn-quiet btn-small" id="reset">Start over</button>
+          </div>
+        </div>
+        <div class="field"><label for="name">Agent name (optional)</label><input type="text" id="name" autocomplete="off" placeholder="e.g. Support triage agent"></div>
+        <div id="areas"></div>
+      </section>
+      <section class="panel sticky" aria-labelledby="r-title" aria-live="polite">
+        <h2 id="r-title" class="panel-title">Readiness</h2>
+        <p class="score" id="score"></p>
+        <p class="lvl" id="level"></p>
+        <div id="bars"></div>
+        <h3 class="panel-title">Fix these first</h3>
+        <ol id="fixes"></ol>
+        <div class="row">
+          <button type="button" class="btn btn-small" id="copy">Copy the report</button>
+          <button type="button" class="btn btn-quiet btn-small" id="link">Copy a share link</button>
+          <span class="meta" id="status" role="status"></span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="tool-foot">
+    <p>Your answers stay in this browser tab and are saved in this browser for next time. A share link carries your answers after the #, which browsers don’t send to the server.</p>
+    <p>Found a problem? <a href="https://github.com/iggym/iggym.github.io/issues" rel="noopener">Open an issue on GitHub</a>.</p>
+    <p>Page views are counted by Cloudflare Web Analytics. It never receives what you type.</p>
+  </footer>
+
+  <script src="../assets/js/theme.js?v=4.0.5.5"></script>
+  <script defer src="../assets/js/site-map.js?v=4.0.5.5"></script>
+  <script>
+(function () {
+  "use strict";
+  var AREAS = [
+    ["Scope", "Is the job clearly defined?", [
+      ["done", "Every run has a written definition of done.", "The agent and the people checking it agree on what a finished, correct result looks like.", "Write a one-paragraph definition of done and the evidence a run must show.", "../p/handoff-brief/", "Handoff brief"],
+      ["bounded", "The agent works from a fixed list of tools and steps.", "It can’t invent new actions or wander outside the task.", "List the allowed tools and steps, and block everything else.", "deterministic-agent-stateboard.html", "Agent Stateboard"],
+      ["metric", "You measure success with a number.", "For example: share of runs accepted without edits, or time saved per run.", "Pick one success number and record it every week.", "agent-cost-roi.html", "AI agent cost & ROI calculator"],
+      ["owner", "A named person owns the agent’s results.", "Someone is accountable when it gets something wrong.", "Name an owner, and put their name where users will see it."]
+    ]],
+    ["Access", "Can it only do what it should?", [
+      ["approval", "A person approves anything irreversible.", "Sending, paying, deleting or publishing waits for a click from a person.", "Add an approval step before every irreversible action.", "../p/agent-access-map/", "Agent access map", true],
+      ["least", "It has least-privilege access.", "Its own accounts and keys, scoped to this task, and never an admin login.", "Give the agent its own scoped credentials and remove shared or admin logins.", "../p/agent-access-map/", "Agent access map", true],
+      ["secrets", "Secrets stay out of prompts and logs.", "API keys, passwords and personal data are masked or never sent.", "Mask secrets and personal data before text reaches the model or the logs."],
+      ["sandbox", "Code and browsing run in a sandbox.", "Anything it executes is isolated from production systems.", "Run tool execution in an isolated sandbox with no production access.", "../p/agent-sandbox-bill/", "Agent sandbox bill"]
+    ]],
+    ["Testing", "Do you know it works?", [
+      ["evalset", "There’s a test set of real cases.", "At least 20 real examples, including hard and edge cases, with expected results.", "Build a test set from 20 real cases, including the hard ones.", "eval-set-builder.html", "Eval Set Builder", true],
+      ["checks", "Outputs are checked automatically before they ship.", "Format, required facts and banned content are checked in code, not by eye.", "Add automatic checks on every output: format, required fields, banned content.", "eval-set-builder.html", "Eval Set Builder"],
+      ["regress", "Tests re-run whenever the model or prompt changes.", "A model upgrade can’t silently make things worse.", "Re-run the test set on every model or prompt change, and block changes that score lower.", "prompt-matrix-evaluator.html", "Prompt Workbench"],
+      ["sample", "People spot-check a sample of live runs.", "Someone reviews a few real results every week.", "Review 10 live runs a week and log what you find.", "../p/agent-work-receipt/", "Agent work receipt"]
+    ]],
+    ["Operations", "Can you run it day to day?", [
+      ["trace", "Every step of every run is logged.", "You can replay what it saw, what it did, and why.", "Log each step’s input, tool call and output, with a run ID."],
+      ["budget", "Each run has a cost and step limit.", "A stuck loop can’t burn through your budget.", "Set a maximum number of steps and a maximum spend per run.", "agent-cost-roi.html", "AI agent cost & ROI calculator"],
+      ["fallback", "There’s a fallback when the model or provider fails.", "Rate limits, outages and timeouts have a planned response.", "Plan for rate limits and outages: queue, retry with backoff, or hand off to a person.", "agentic-backpressure-throttle.html", "Rate Limit Planner"],
+      ["rollback", "You can switch it off or roll it back in minutes.", "There’s a kill switch, and the previous version is ready.", "Add a kill switch and keep the last good version ready to restore."]
+    ]]
+  ];
+  var LEVELS = [[0, "Prototype", "Fine for a demo. Not ready for real users."], [14, "Pilot-ready", "Ready for a small group of users, with a person checking results."], [22, "Production-ready", "Ready for real users, with monitoring."], [28, "Scale-ready", "Ready to grow to more users and more tasks."]];
+  var EXAMPLE = { name: "Support triage agent", done: 2, bounded: 1, metric: 0, owner: 2, approval: 2, least: 1, secrets: 1, sandbox: 0, evalset: 1, checks: 0, regress: 0, sample: 1, trace: 2, budget: 0, fallback: 1, rollback: 1 };
+  var $ = function (id) { return document.getElementById(id); };
+  var host = $("areas"), all = [];
+  AREAS.forEach(function (a, ai) {
+    var d = document.createElement("div"); d.className = "area";
+    var h = document.createElement("h3"); h.textContent = a[0] + ": " + a[1]; d.appendChild(h);
+    a[2].forEach(function (it) {
+      all.push({ id: it[0], q: it[1], fix: it[3], href: it[4], tool: it[5], gate: !!it[6], area: ai });
+      var row = document.createElement("div"); row.className = "item"; row.setAttribute("role", "group");
+      var p = document.createElement("p"); p.id = "q-" + it[0]; p.textContent = it[1] + (it[6] ? " (gate)" : "");
+      var sm = document.createElement("small"); sm.textContent = it[2]; p.appendChild(sm);
+      row.setAttribute("aria-labelledby", p.id);
+      var seg = document.createElement("div"); seg.className = "seg";
+      [["2", "Yes"], ["1", "Partly"], ["0", "No"]].forEach(function (o) {
+        var lab = document.createElement("label"); var inp = document.createElement("input"); inp.type = "radio"; inp.name = it[0]; inp.value = o[0];
+        lab.appendChild(inp); lab.appendChild(document.createTextNode(o[1])); seg.appendChild(lab);
+      });
+      row.appendChild(p); row.appendChild(seg); d.appendChild(row);
+    });
+    host.appendChild(d);
+  });
+  function read() { var s = { name: $("name").value.trim() }; all.forEach(function (it) { var c = document.querySelector('input[name="' + it.id + '"]:checked'); s[it.id] = c ? +c.value : null; }); return s; }
+  function write(s) { $("name").value = s.name || ""; all.forEach(function (it) { document.querySelectorAll('input[name="' + it.id + '"]').forEach(function (r) { r.checked = s[it.id] !== null && s[it.id] !== undefined && +r.value === +s[it.id]; }); }); }
+  var last;
+  function render() {
+    var s = read(), total = 0, answered = 0, per = [0, 0, 0, 0], gateFail = false;
+    all.forEach(function (it) { var v = s[it.id]; if (v === null) return; answered++; total += v; per[it.area] += v; if (it.gate && v === 0) gateFail = true; });
+    var lvl = LEVELS[0]; LEVELS.forEach(function (l) { if (total >= l[0]) lvl = l; });
+    if (gateFail && total >= 14) lvl = [14, "Pilot-ready (capped)", "A gate item is a No, so this stops at Pilot until it’s fixed."];
+    $("score").textContent = total + " / 32";
+    $("level").textContent = answered ? lvl[1] + ". " + lvl[2] : "Answer the questions to see your level.";
+    if (answered < all.length && answered) $("level").textContent += " (" + (all.length - answered) + " questions left)";
+    var bars = $("bars"); bars.innerHTML = "";
+    AREAS.forEach(function (a, i) {
+      var d = document.createElement("div"); d.className = "bar";
+      d.innerHTML = '<div class="row-between"><span></span><span class="meta"></span></div><div class="meter"><span></span></div>';
+      d.querySelector("span").textContent = a[0]; d.querySelector(".meta").textContent = per[i] + " / 8";
+      d.querySelector(".meter span").style.width = (per[i] / 8 * 100) + "%"; bars.appendChild(d);
+    });
+    var todo = all.filter(function (it) { return s[it.id] !== null && s[it.id] < 2; })
+      .sort(function (a, b) { return (b.gate - a.gate) || (s[a.id] - s[b.id]) || (a.area - b.area); }).slice(0, 5);
+    var ol = $("fixes"); ol.innerHTML = "";
+    if (!todo.length) { var li0 = document.createElement("li"); li0.textContent = answered ? "Nothing urgent. Keep re-scoring after every major change." : "Your fixes will appear here."; ol.appendChild(li0); }
+    todo.forEach(function (it) {
+      var li = document.createElement("li"); li.appendChild(document.createTextNode((it.gate ? "Gate: " : "") + it.fix));
+      if (it.href) { li.appendChild(document.createTextNode(" Try ")); var a = document.createElement("a"); a.href = it.href; a.textContent = it.tool; li.appendChild(a); li.appendChild(document.createTextNode(".")); }
+      ol.appendChild(li);
+    });
+    last = { s: s, total: total, lvl: lvl, per: per, todo: todo };
+    try { localStorage.setItem("agent-readiness", JSON.stringify(s)); } catch (e) {}
+  }
+  function report() {
+    var l = last; var out = ["# Agent readiness: " + (l.s.name || "Untitled agent"), "", "Score: " + l.total + " / 32. " + l.lvl[1] + ". " + l.lvl[2], ""];
+    AREAS.forEach(function (a, i) { out.push("- " + a[0] + ": " + l.per[i] + " / 8"); });
+    out.push("", "## Fix these first");
+    l.todo.forEach(function (it, i) { out.push((i + 1) + ". " + (it.gate ? "Gate: " : "") + it.fix); });
+    out.push("", "Scored with " + location.href.split("#")[0]);
+    return out.join("\n");
+  }
+  function encode(s) { return "#n=" + encodeURIComponent(s.name || "") + "&a=" + all.map(function (it) { return s[it.id] === null ? "x" : s[it.id]; }).join(""); }
+  function decode() {
+    var m = location.hash.match(/a=([012x]{16})/); if (!m) return null;
+    var s = {}; var n = location.hash.match(/n=([^&]*)/); s.name = n ? decodeURIComponent(n[1]) : "";
+    all.forEach(function (it, i) { var c = m[1][i]; s[it.id] = c === "x" ? null : +c; }); return s;
+  }
+  function flash(t) { $("status").textContent = t; setTimeout(function () { $("status").textContent = ""; }, 2500); }
+  function copy(t, msg) { if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { flash(msg); }, function () { flash("Copy failed"); }); }
+  var saved = null; try { saved = JSON.parse(localStorage.getItem("agent-readiness")); } catch (e) {}
+  write(decode() || saved || {});
+  document.querySelector("main").addEventListener("change", render);
+  $("name").addEventListener("input", render);
+  $("example").addEventListener("click", function () { write(EXAMPLE); render(); });
+  $("reset").addEventListener("click", function () { write({}); history.replaceState(null, "", location.pathname); render(); });
+  $("copy").addEventListener("click", function () { copy(report(), "Report copied"); });
+  $("link").addEventListener("click", function () { history.replaceState(null, "", encode(last.s)); copy(location.href, "Link copied"); });
+  render();
+})();
+  </script>
+  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bc1c0bc20ae642aaaed526b3de055796"}'></script><!-- End Cloudflare Web Analytics -->
+<script defer src="../assets/js/share.js?v=4.0.5.5"></script>
+</body>
+</html>

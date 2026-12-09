@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://tally.so; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://tally.so; frame-src https://tally.so; object-src 'none'; base-uri 'self'; form-action 'self' https://tally.so">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Should we use AI for this? — Iggy Mwangi</title>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://iggym.github.io/tools/should-we-use-ai.html">
+  <meta property="og:title" content="Should we use AI for this? — Iggy Mwangi">
+  <meta property="og:description" content="Describe one task, answer six plain questions, and get a straight verdict on using AI for it: yearly time and money saved, risks, and how to start. Free, no sign-up, runs in your browser.">
+  <meta property="og:image" content="https://iggym.github.io/assets/img/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://iggym.github.io/assets/img/social-card.png">
+  <meta name="description" content="Describe one task, answer six plain questions, and get a straight verdict on using AI for it: yearly time and money saved, risks, and how to start. Free, no sign-up, runs in your browser.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f8f7f4">
+  <script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/source-sans-3-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/fraunces-normal-300-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/dm-mono-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/fonts.css?v=4.0.5.5">
+  <link rel="stylesheet" href="../assets/css/tool.css?v=4.0.5.5">
+  <link rel="stylesheet" href="../assets/css/site-map.css?v=4.0.5.5">
+  <style>
+    .q { border: 1px solid var(--line); border-radius: 0.8rem; padding: 0.8rem 0.9rem; margin: 0 0 0.8rem; background: var(--bg); }
+    .q legend { font-weight: 650; }
+    .q .opts { display: grid; gap: 0.15rem; }
+    .nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+    .nums input { width: 100%; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line-strong); border-radius: 0.5rem; padding: 0.5rem 0.6rem; min-height: 44px; }
+    .verdict { border-radius: 0.8rem; padding: 0.9rem 1rem; margin: 0 0 0.9rem; border: 1px solid var(--line); }
+    .verdict h3 { margin: 0 0 0.3rem; font-size: 1.25rem; }
+    .verdict p { margin: 0; }
+    .v-go { background: var(--ok-bg); color: var(--ok); }
+    .v-check { background: var(--info-bg); color: var(--info); }
+    .v-pilot { background: var(--warn-bg); color: var(--warn); }
+    .v-no { background: var(--bad-bg); color: var(--bad); }
+    .verdict p { color: var(--ink); }
+    #why li, #risks li, #steps li { margin: 0 0 0.35rem; }
+    @media (min-width: 861px) { .sticky { position: sticky; top: 1rem; } }
+    @media (max-width: 600px) { .nums { grid-template-columns: 1fr; } }
+  </style>
+  <link rel="canonical" href="https://iggym.github.io/tools/should-we-use-ai.html">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Should we use AI for this?", "description": "Describe one task, answer six plain questions, and get a straight verdict on using AI for it: yearly time and money saved, risks, and how to start. Free, no sign-up, runs in your browser.", "url": "https://iggym.github.io/tools/should-we-use-ai.html", "applicationCategory": "BrowserApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Iggy Mwangi"}}</script>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+  <script defer src="../assets/js/sw-register.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="tool-top">
+    <a href="../#tools">← All tools</a>
+    <div class="top-right">
+      <a class="site" href="../">Iggy Mwangi</a>
+      <button type="button" class="site-map-btn" data-site-map hidden>
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>
+        <span class="sm-btn-label">Explore</span>
+      </button>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" hidden>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        <span class="sr-only">Dark mode</span>
+      </button>
+    </div>
+  </header>
+
+
+  <main id="main" class="tool-main" tabindex="-1">
+    <div class="tool-intro">
+      <h1>Should we use AI for this?</h1>
+      <p class="lede">Describe one task your team does. Answer six plain questions and get a straight verdict, what it could save in a year, what could go wrong, and how to start. No jargon, no sign-up.</p>
+      <p class="tags"><span class="tag tag-local">Stays on your device</span></p>
+      <details class="how">
+        <summary>How the verdict works</summary>
+        <ul>
+          <li>The verdict comes from fixed rules you can read in this page’s source, not from an AI. The same answers always give the same verdict.</li>
+          <li>Savings assume AI drafts the work and a person checks it. The slower the check, the less you save. If a person can’t check the result, the estimate is zero.</li>
+          <li>Some tasks get a firm “not yet” whatever the savings: decisions about people, and anything where a mistake could hurt someone and is hard to catch.</li>
+          <li>Share link: your answers are stored in the link itself, after the #. Nothing is sent anywhere.</li>
+        </ul>
+      </details>
+    </div>
+    <div class="grid-2">
+      <section class="panel" aria-labelledby="task-title">
+        <h2 id="task-title" class="panel-title">The task</h2>
+        <div class="field">
+          <label for="name">What is the task?</label>
+          <input type="text" id="name" autocomplete="off" placeholder="e.g. Answer refund emails from customers">
+        </div>
+        <div class="nums">
+          <div class="field"><label for="freq">Times a week</label><input type="number" id="freq" min="0" step="1" value="40"></div>
+          <div class="field"><label for="mins">Minutes each</label><input type="number" id="mins" min="0" step="1" value="10"></div>
+          <div class="field"><label for="rate">Cost per hour ($)</label><input type="number" id="rate" min="0" step="1" value="45"></div>
+        </div>
+        <div id="questions"></div>
+        <div class="row">
+          <button type="button" class="btn btn-quiet btn-small" id="example">Try an example</button>
+          <button type="button" class="btn btn-quiet btn-small" id="reset">Start over</button>
+        </div>
+      </section>
+      <section class="panel sticky" aria-labelledby="result-title" aria-live="polite">
+        <h2 id="result-title" class="panel-title">Verdict</h2>
+        <div id="verdict" class="verdict"></div>
+        <div class="stat-row">
+          <div class="stat"><span class="meta">Hours saved a year</span><br><strong id="hours">0</strong></div>
+          <div class="stat"><span class="meta">Value a year</span><br><strong id="money">$0</strong></div>
+          <div class="stat"><span class="meta">Time a person still spends</span><br><strong id="keep">0%</strong></div>
+        </div>
+        <h3 class="panel-title">Why</h3>
+        <ul id="why"></ul>
+        <h3 class="panel-title">Watch out for</h3>
+        <ul id="risks"></ul>
+        <h3 class="panel-title">How to start</h3>
+        <ol id="steps"></ol>
+        <div class="row">
+          <button type="button" class="btn btn-small" id="copy">Copy the summary</button>
+          <button type="button" class="btn btn-quiet btn-small" id="link">Copy a share link</button>
+          <span class="meta" id="status" role="status"></span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="tool-foot">
+    <p>Your answers stay in this browser tab. The last answers are saved in this browser so they’re there next time. Nothing here calls an AI model, and this is general guidance, not legal advice.</p>
+    <p>Found a problem? <a href="https://github.com/iggym/iggym.github.io/issues" rel="noopener">Open an issue on GitHub</a>.</p>
+    <p>Page views are counted by Cloudflare Web Analytics. It never receives what you type.</p>
+  </footer>
+
+  <script src="../assets/js/theme.js?v=4.0.5.5"></script>
+  <script defer src="../assets/js/site-map.js?v=4.0.5.5"></script>
+  <script>
+(function () {
+  "use strict";
+  var Q = [
+    { id: "kind", q: "What kind of work is it?", opts: [
+      ["text", "Writing, rewriting or summarising text"],
+      ["docs", "Reading documents or forms and pulling out details"],
+      ["answers", "Answering questions from information you already have"],
+      ["numbers", "Calculations, totals or reports from numbers"],
+      ["people", "Judging people: hiring, firing, credit, discipline"],
+      ["physical", "Physical or in-person work"] ] },
+    { id: "harm", q: "If the result is wrong, what happens?", opts: [
+      ["0", "Nothing much. Easy to redo"],
+      ["1", "Annoying. Someone has to fix it"],
+      ["2", "It costs money or upsets a customer"],
+      ["3", "Legal, safety, health or someone’s livelihood is at stake"] ] },
+    { id: "check", q: "How long would it take a person to check the result?", opts: [
+      ["0", "Seconds. You can see at a glance if it’s right"],
+      ["1", "A few minutes"],
+      ["2", "About as long as doing it from scratch"],
+      ["3", "We couldn’t really tell if it was wrong"] ] },
+    { id: "examples", q: "Do you have examples of the work done well?", opts: [
+      ["2", "Yes, plenty"], ["1", "A few"], ["0", "None written down"] ] },
+    { id: "private", q: "Does it use private information?", opts: [
+      ["0", "No"], ["1", "Some customer or staff details"], ["2", "Yes: health, money, legal or ID records"] ] },
+    { id: "pattern", q: "Does it follow the same pattern each time?", opts: [
+      ["2", "Yes, nearly always the same"], ["1", "Mostly, with exceptions"], ["0", "Every case is different"] ] }
+  ];
+  var DEFAULTS = { name: "", freq: 40, mins: 10, rate: 45, kind: "text", harm: "1", check: "1", examples: "1", private: "0", pattern: "1" };
+  var EXAMPLE = { name: "Answer refund emails from customers", freq: 120, mins: 6, rate: 38, kind: "answers", harm: "2", check: "0", examples: "2", private: "1", pattern: "1" };
+  var $ = function (id) { return document.getElementById(id); };
+  var host = $("questions");
+  Q.forEach(function (item) {
+    var fs = document.createElement("fieldset"); fs.className = "q";
+    var lg = document.createElement("legend"); lg.textContent = item.q; fs.appendChild(lg);
+    var box = document.createElement("div"); box.className = "opts";
+    item.opts.forEach(function (o) {
+      var lab = document.createElement("label"); lab.className = "check";
+      var inp = document.createElement("input"); inp.type = "radio"; inp.name = item.id; inp.value = o[0];
+      lab.appendChild(inp); lab.appendChild(document.createTextNode(o[1])); box.appendChild(lab);
+    });
+    fs.appendChild(box); host.appendChild(fs);
+  });
+
+  function read() {
+    var s = { name: $("name").value.trim(), freq: +$("freq").value || 0, mins: +$("mins").value || 0, rate: +$("rate").value || 0 };
+    Q.forEach(function (item) { var c = document.querySelector('input[name="' + item.id + '"]:checked'); s[item.id] = c ? c.value : DEFAULTS[item.id]; });
+    return s;
+  }
+  function write(s) {
+    $("name").value = s.name || ""; $("freq").value = s.freq; $("mins").value = s.mins; $("rate").value = s.rate;
+    Q.forEach(function (item) { var r = document.querySelector('input[name="' + item.id + '"][value="' + s[item.id] + '"]'); if (r) r.checked = true; });
+  }
+  function label(id, v) { var it = Q.filter(function (q) { return q.id === id; })[0]; var o = it.opts.filter(function (x) { return x[0] === v; })[0]; return o ? o[1] : ""; }
+
+  function judge(s) {
+    var harm = +s.harm, check = +s.check, ex = +s.examples, priv = +s.private, pat = +s.pattern;
+    var why = [], risks = [], steps = [], v;
+    var keepShare = [0.3, 0.5, 0.9, 1][check];
+    if (s.kind === "physical") {
+      v = ["v-no", "Not an AI job", "AI can help with the paperwork around physical work, but not the work itself."];
+      why.push("The task happens in the physical world, where today’s AI tools can’t act.");
+      steps.push("Look at the admin around the task instead: scheduling, notes, write-ups. Run those through this check.");
+      keepShare = 1;
+    } else if (s.kind === "people") {
+      v = ["v-no", "Not yet: keep people in charge", "Use AI to organise information, never to make the call about a person."];
+      why.push("Decisions about people carry legal and fairness duties, and AI can repeat hidden bias in past decisions.");
+      risks.push("Discrimination claims and rules on automated decisions, such as NYC’s AEDT law, the Colorado AI Act and the EU AI Act.");
+      steps.push("Use AI only to summarise or organise documents, with a person reading the originals before any decision.");
+      keepShare = 0.9;
+    } else if (s.kind === "numbers") {
+      v = ["v-pilot", "Use regular software first", "Spreadsheets and reporting tools are exact. AI is good at explaining numbers, not producing them."];
+      why.push("Language models can get arithmetic wrong in ways that look right.");
+      steps.push("Automate the calculation with a spreadsheet, a query or a reporting tool.");
+      steps.push("Then use AI to write the plain-English commentary on the finished numbers.");
+      keepShare = Math.max(keepShare, 0.6);
+    } else if (check === 3 && harm >= 2) {
+      v = ["v-no", "Not yet", "Mistakes would be costly and nobody could reliably spot them."];
+      why.push("A wrong answer would matter, and you said a person couldn’t tell when it’s wrong.");
+      steps.push("First write down what a correct result looks like, so a person can check it in minutes.");
+      steps.push("Then run this check again.");
+    } else {
+      var score = 3 + ex + pat - harm - priv - check + (s.kind === "answers" ? -0.5 : 0);
+      if (harm === 3 && check >= 1) score = Math.min(score, 1);
+      if (score >= 3.5) v = ["v-go", "Yes: start this week", "A good fit. Let AI do the first draft and have a person glance over each result."];
+      else if (score >= 1.5) v = ["v-check", "Yes, with a person checking every result", "Worth doing, as long as nothing goes out without a person’s approval."];
+      else v = ["v-pilot", "Pilot it carefully first", "Try it on past examples before real work, and measure how often it’s right."];
+      if (s.kind === "text") why.push("Writing and summarising text is what today’s AI does best.");
+      if (s.kind === "docs") why.push("Pulling details out of documents is a strong fit, especially for forms that look alike.");
+      if (s.kind === "answers") why.push("Answering from your own information works well when the AI is given that information, rather than relying on what it remembers.");
+      why.push(["Checking takes seconds, so most of the time saved is real.", "Checking takes a few minutes, which still saves time on longer tasks.", "Checking takes as long as the work, so the savings are small.", "Nobody could easily spot a wrong result, which limits how much you can trust it."][check]);
+      if (ex === 2) why.push("You have plenty of good examples to show the AI what “good” looks like.");
+      if (ex === 0) why.push("There are no written examples of good work yet, so results will be less consistent.");
+      if (pat === 0) why.push("Every case is different, so expect more misses.");
+      steps.push("Collect 10 recent real examples, including a few hard ones.");
+      steps.push("Run them through an AI assistant with your best example attached, and compare its answers with what your team actually did.");
+      steps.push(score >= 3.5 ? "If at least 8 of 10 are right or need only small edits, use it on live work, with a person giving each result a quick check." : "Keep a person approving every result for the first month, and track how many need fixing.");
+    }
+    if (harm >= 2) risks.push("A wrong answer reaching a customer. Keep a person approving anything that goes out.");
+    if (priv >= 1) risks.push(priv === 2 ? "Sensitive records. Use a business AI plan that doesn’t train on your data, and check your legal and contract duties before you start." : "Customer or staff details. Use a business AI plan that doesn’t train on your data.");
+    if (check >= 2) risks.push("Checking eats the savings. Make the check easier with a clear checklist of what a correct result looks like.");
+    if (pat === 0) risks.push("Unusual cases. Tell the AI to flag when it isn’t sure, and send those to a person.");
+    if (!risks.length) risks.push("Over-trust. Spot-check a few results every week, even when things look fine.");
+    var hours = s.freq * s.mins * 52 / 60 * (1 - keepShare);
+    return { v: v, why: why, risks: risks, steps: steps, hours: hours, money: hours * s.rate, keep: keepShare };
+  }
+
+  var last;
+  function render() {
+    var s = read(), r = judge(s); last = { s: s, r: r };
+    var vd = $("verdict"); vd.className = "verdict " + r.v[0];
+    vd.innerHTML = ""; var h = document.createElement("h3"); h.textContent = r.v[1]; var p = document.createElement("p"); p.textContent = r.v[2];
+    vd.appendChild(h); vd.appendChild(p);
+    $("hours").textContent = Math.round(r.hours).toLocaleString();
+    $("money").textContent = "$" + Math.round(r.money).toLocaleString();
+    $("keep").textContent = Math.round(r.keep * 100) + "%";
+    [["why", r.why], ["risks", r.risks], ["steps", r.steps]].forEach(function (pair) {
+      var ul = $(pair[0]); ul.innerHTML = ""; pair[1].forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+    });
+    try { localStorage.setItem("should-we-use-ai", JSON.stringify(s)); } catch (e) {}
+  }
+  function summary() {
+    var s = last.s, r = last.r;
+    var lines = ["Should we use AI for this? " + (s.name || "Untitled task"), "", "Verdict: " + r.v[1] + ". " + r.v[2], "",
+      "Estimate: about " + Math.round(r.hours).toLocaleString() + " hours and $" + Math.round(r.money).toLocaleString() + " a year (" + s.freq + " times a week, " + s.mins + " minutes each, $" + s.rate + "/hour).", "",
+      "Why:"].concat(r.why.map(function (t) { return "- " + t; }), ["", "Watch out for:"], r.risks.map(function (t) { return "- " + t; }), ["", "How to start:"], r.steps.map(function (t, i) { return (i + 1) + ". " + t; }), ["", "Made with " + location.href.split("#")[0]]);
+    return lines.join("\n");
+  }
+  function encode(s) { return "#" + Object.keys(s).map(function (k) { return k + "=" + encodeURIComponent(s[k]); }).join("&"); }
+  function decode() {
+    if (location.hash.length < 3) return null;
+    var s = {}; location.hash.slice(1).split("&").forEach(function (kv) { var i = kv.indexOf("="); if (i > 0) s[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1)); });
+    return s.kind ? Object.assign({}, DEFAULTS, s) : null;
+  }
+  function flash(t) { $("status").textContent = t; setTimeout(function () { $("status").textContent = ""; }, 2500); }
+  function copy(t, msg) { if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { flash(msg); }, function () { flash("Copy failed"); }); }
+
+  var saved = null; try { saved = JSON.parse(localStorage.getItem("should-we-use-ai")); } catch (e) {}
+  write(decode() || saved || DEFAULTS);
+  document.querySelector("main").addEventListener("input", render);
+  document.querySelector("main").addEventListener("change", render);
+  $("example").addEventListener("click", function () { write(EXAMPLE); render(); });
+  $("reset").addEventListener("click", function () { write(DEFAULTS); history.replaceState(null, "", location.pathname); render(); });
+  $("copy").addEventListener("click", function () { copy(summary(), "Summary copied"); });
+  $("link").addEventListener("click", function () { var u = location.href.split("#")[0] + encode(last.s); history.replaceState(null, "", encode(last.s)); copy(u, "Link copied"); });
+  render();
+})();
+  </script>
+  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bc1c0bc20ae642aaaed526b3de055796"}'></script><!-- End Cloudflare Web Analytics -->
+<script defer src="../assets/js/share.js?v=4.0.5.5"></script>
+</body>
+</html>

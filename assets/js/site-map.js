@@ -17,8 +17,11 @@
       { name: "What brings you here?", href: "#start", desc: "Hire, use a tool, or read." },
       { name: "Try it: make a prompt clearer", href: "#demo", desc: "Paste a prompt and get a score, a fix list, and a clearer rewrite." }
     ] },
-    { title: "Tools", note: "23 free, single-page tools", items: [
+    { title: "Tools", note: "26 free, single-page tools", items: [
       { name: "The full Toolbox", href: "tools/", desc: "Everyday money and outage tools, AI agent helpers, and engineer tools.", tag: "local" },
+      { name: "Should we use AI for this?", href: "tools/should-we-use-ai.html", desc: "Describe one task and answer six plain questions.", tag: "local" },
+      { name: "AI agent cost & ROI calculator", href: "tools/agent-cost-roi.html", desc: "What an agent costs a month, what it is worth, and when it pays back, with every major model compared at December 2026 list prices.", tag: "local" },
+      { name: "Agent readiness scorecard", href: "tools/agent-readiness.html", desc: "16 questions on scope, access, testing and operations.", tag: "local" },
       { name: "Flight refund claim", href: "p/flight-refund-claim/", desc: "What you may be owed after a cancelled or delayed flight.", tag: "local" },
       { name: "Bank outage kit", href: "p/bank-outage-kit/", desc: "Bills at risk, cash you can reach, and fee-reversal letters.", tag: "local" },
       { name: "Handoff brief", href: "p/handoff-brief/", desc: "Brief an AI agent like a teammate.", tag: "local" },
