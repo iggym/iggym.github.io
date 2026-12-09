@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://tally.so; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://tally.so; frame-src https://tally.so; object-src 'none'; base-uri 'self'; form-action 'self' https://tally.so">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portable Context Engine — Iggy Mwangi</title>
+  <title>Prompt Workbench: Reuse — Iggy Mwangi</title>
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://iggym.github.io/tools/context-engine.html">
-  <meta property="og:title" content="Portable Context Engine — Iggy Mwangi">
+  <meta property="og:title" content="Prompt Workbench: Reuse — Iggy Mwangi">
   <meta property="og:description" content="Save reusable AI instructions as profiles, fill in {{variables}}, add today&#x27;s task, and copy one ready-to-paste block into any AI chat. Runs in your browser.">
   <meta property="og:image" content="https://iggym.github.io/assets/img/social-card.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -46,6 +46,13 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
   <script defer src="../assets/js/sw-register.js"></script>
+  <style>
+    .wb-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:0 0 1.25rem;padding:.35rem;border:1px solid var(--line,#ddd);border-radius:999px;width:fit-content}
+    .wb-tabs .wb-name{font-weight:700;padding:0 .6rem 0 .5rem}
+    .wb-tabs a{text-decoration:none;color:inherit;padding:.3rem .9rem;border-radius:999px;font-weight:600}
+    .wb-tabs a[aria-current="page"]{background:var(--ink,#111);color:var(--bg,#fff)}
+    .wb-tabs a:not([aria-current]):hover{background:var(--bg-raise,#eee)}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
@@ -66,8 +73,9 @@
   </header>
 
   <main id="main" class="tool-main" tabindex="-1">
+    <nav class="wb-tabs" aria-label="Prompt Workbench"><span class="wb-name">Prompt Workbench</span><a href="prompt-matrix-evaluator.html">Check</a><a href="token-conscious-diff-stager.html">Compare</a><a href="context-engine.html" aria-current="page">Reuse</a></nav>
     <div class="tool-intro">
-      <h1>Portable Context Engine</h1>
+      <h1>Reuse instruction profiles</h1>
       <p class="lede">Keep the instructions you give AI assistants over and over, like your role, your preferences, and house rules, as reusable profiles. Fill in the details that change, add today’s task, and copy one block you can paste into any AI chat.</p>
       <p class="tags"><span class="tag tag-local">Stays on your device</span> <span class="tag tag-saved">Remembers your work</span></p>
       <details class="how">

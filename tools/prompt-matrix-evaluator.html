@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://tally.so; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://tally.so; frame-src https://tally.so; object-src 'none'; base-uri 'self'; form-action 'self' https://tally.so">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prompt Matrix Evaluator — Iggy Mwangi</title>
+  <title>Prompt Workbench: Check — Iggy Mwangi</title>
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://iggym.github.io/tools/prompt-matrix-evaluator.html">
-  <meta property="og:title" content="Prompt Matrix Evaluator — Iggy Mwangi">
+  <meta property="og:title" content="Prompt Workbench: Check — Iggy Mwangi">
   <meta property="og:description" content="Lint and tighten a prompt: checks for a clear task, output format, length, audience, vague words and contradictions, removes filler, and shows what the savings are worth at your request volume. Runs in your browser.">
   <meta property="og:image" content="https://iggym.github.io/assets/img/social-card.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -55,6 +55,13 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
   <script defer src="../assets/js/sw-register.js"></script>
+  <style>
+    .wb-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:0 0 1.25rem;padding:.35rem;border:1px solid var(--line,#ddd);border-radius:999px;width:fit-content}
+    .wb-tabs .wb-name{font-weight:700;padding:0 .6rem 0 .5rem}
+    .wb-tabs a{text-decoration:none;color:inherit;padding:.3rem .9rem;border-radius:999px;font-weight:600}
+    .wb-tabs a[aria-current="page"]{background:var(--ink,#111);color:var(--bg,#fff)}
+    .wb-tabs a:not([aria-current]):hover{background:var(--bg-raise,#eee)}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
@@ -75,8 +82,9 @@
   </header>
 
   <main id="main" class="tool-main" tabindex="-1">
+    <nav class="wb-tabs" aria-label="Prompt Workbench"><span class="wb-name">Prompt Workbench</span><a href="prompt-matrix-evaluator.html" aria-current="page">Check</a><a href="token-conscious-diff-stager.html">Compare</a><a href="context-engine.html">Reuse</a></nav>
     <div class="tool-intro">
-      <h1>Prompt Matrix Evaluator</h1>
+      <h1>Check a prompt</h1>
       <p class="lede">Paste a prompt and get three things. A checklist of what it’s missing (task, output format, length, audience) that also flags vague words, contradictions, and leftover placeholders. One-click fixes for each gap. And two rewrites: a tightened copy with the filler removed, and a structured version with role, task, rules, and format laid out the way models follow most reliably.</p>
       <p class="tags"><span class="tag tag-local">Stays on your device</span> <span class="tag tag-saved">Remembers your settings</span></p>
       <details class="how">

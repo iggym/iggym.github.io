@@ -17,18 +17,19 @@
       { name: "What brings you here?", href: "#start", desc: "Hire, use a tool, or read." },
       { name: "Try it: make a prompt clearer", href: "#demo", desc: "Paste a prompt and get a score, a fix list, and a clearer rewrite." }
     ] },
-    { title: "Tools", note: "Free, single-page tools", items: [
-      { name: "Prompt Matrix Evaluator", href: "tools/prompt-matrix-evaluator.html", desc: "Score a prompt, fix gaps in one click, get a structured rewrite.", tag: "local" },
+    { title: "Tools", note: "23 free, single-page tools", items: [
+      { name: "The full Toolbox", href: "tools/", desc: "Everyday money and outage tools, AI agent helpers, and engineer tools.", tag: "local" },
+      { name: "Flight refund claim", href: "p/flight-refund-claim/", desc: "What you may be owed after a cancelled or delayed flight.", tag: "local" },
+      { name: "Bank outage kit", href: "p/bank-outage-kit/", desc: "Bills at risk, cash you can reach, and fee-reversal letters.", tag: "local" },
+      { name: "Handoff brief", href: "p/handoff-brief/", desc: "Brief an AI agent like a teammate.", tag: "local" },
+      { name: "Small task ramp", href: "p/small-task-ramp/", desc: "Pick the first jobs to hand to an AI agent.", tag: "local" },
+      { name: "Prompt Workbench", href: "tools/prompt-matrix-evaluator.html", desc: "Check, compare, and reuse prompts.", tag: "local" },
       { name: "Eval Set Builder", href: "tools/eval-set-builder.html", desc: "Turn a prompt into a test set; export to JSON Lines, promptfoo, or pytest.", tag: "local" },
-      { name: "Context Extractor", href: "tools/context-extractor.html", desc: "Turn a long chat into a summary you can paste into a new chat.", tag: "local" },
-      { name: "Claude Context Engine", href: "tools/claude_context_engine_premium.html", desc: "Tidy messy logs, code, or notes into a clearer prompt. Secrets are masked first.", tag: "server" },
-      { name: "Portable Context Engine", href: "tools/context-engine.html", desc: "Save reusable instructions and templates for any AI chat.", tag: "local" },
-      { name: "Prompt Diff & Stager", href: "tools/token-conscious-diff-stager.html", desc: "Compare two versions of a prompt and keep snapshots you can roll back to.", tag: "local" },
-      { name: "NanoBanana Compiler", href: "tools/nanobanana-json-compiler.html", desc: "Draw an architecture diagram; download it as SVG or Mermaid.", tag: "local" },
-      { name: "Multi-Model Workspace", href: "tools/ai-aggregator.html", desc: "Ask OpenAI and Anthropic the same question side by side.", tag: "key" },
-      { name: "Context Window Optimizer", href: "tools/context-window-optimizer.html", desc: "Plan how much text fits in one request, and what it costs.", tag: "local" },
       { name: "Agent Stateboard", href: "tools/deterministic-agent-stateboard.html", desc: "Sketch an AI agent as steps with checks; export a spec or starter code.", tag: "local" },
-      { name: "Rate Limit Planner", href: "tools/agentic-backpressure-throttle.html", desc: "Check whether your traffic hits API rate limits, and how long a backlog takes to clear.", tag: "local" }
+      { name: "Context Extractor", href: "tools/context-extractor.html", desc: "Turn a long chat into a summary you can paste into a new chat.", tag: "local" },
+      { name: "Context Window Optimizer", href: "tools/context-window-optimizer.html", desc: "Plan how much text fits in one request, and what it costs.", tag: "local" },
+      { name: "Rate Limit Planner", href: "tools/agentic-backpressure-throttle.html", desc: "Check whether your traffic hits API rate limits, and how long a backlog takes to clear.", tag: "local" },
+      { name: "Architecture Diagram Builder", href: "tools/nanobanana-json-compiler.html", desc: "Draw an architecture diagram; download it as SVG or Mermaid.", tag: "local" }
     ] },
     { title: "Writing", items: [
       { name: "The shift from coding to context orchestration", href: "articles/context-orchestration.html", desc: "Essay · 6 min read" },

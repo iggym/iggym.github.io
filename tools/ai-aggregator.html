@@ -2,45 +2,30 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://tally.so; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.openai.com https://api.anthropic.com https://cloudflareinsights.com https://tally.so; frame-src https://tally.so; object-src 'none'; base-uri 'self'; form-action 'self' https://tally.so">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://tally.so; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://tally.so; frame-src https://tally.so; object-src 'none'; base-uri 'self'; form-action 'self' https://tally.so">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="4; url=./">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Multi-Model Workspace — Iggy Mwangi</title>
+  <title>Multi-Model Workspace has been retired — Iggy Mwangi</title>
+  <meta name="description" content="Multi-Model Workspace has been retired. The Toolbox has 23 free tools that run in your browser.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://iggym.github.io/tools/ai-aggregator.html">
-  <meta property="og:title" content="Multi-Model Workspace — Iggy Mwangi">
-  <meta property="og:description" content="Ask an OpenAI model and an Anthropic model the same question side by side, using your own API keys. Works in a demo mode without keys.">
+  <meta property="og:title" content="Multi-Model Workspace has been retired">
+  <meta property="og:description" content="See the Toolbox for 23 free browser tools.">
   <meta property="og:image" content="https://iggym.github.io/assets/img/social-card.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://iggym.github.io/assets/img/social-card.png">
-  <meta name="description" content="Ask an OpenAI model and an Anthropic model the same question side by side, using your own API keys. Works in a demo mode without keys.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f8f7f4">
   <script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="../assets/fonts/source-sans-3-normal-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/fraunces-normal-300-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/dm-mono-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="canonical" href="https://iggym.github.io/tools/">
   <link rel="stylesheet" href="../assets/css/fonts.css?v=4.0.5.5">
   <link rel="stylesheet" href="../assets/css/tool.css?v=4.0.5.5">
   <link rel="stylesheet" href="../assets/css/site-map.css?v=4.0.5.5">
-  <style>
-    .answer { min-height: 14rem; max-height: 36rem; font-family: var(--sans); font-size: 1rem; }
-    .turn { border-top: 1px solid var(--line); padding: 0.75rem 0; }
-    .turn h3 { font-size: 1rem; margin: 0 0 0.5rem; }
-    .turn .q { white-space: pre-wrap; margin: 0 0 0.6rem; }
-    .turn .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-    .turn .a { background: var(--bg); border: 1px solid var(--line); border-radius: 0.5rem; padding: 0.6rem 0.7rem; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.95rem; max-height: 18rem; overflow: auto; }
-    .turn .a b { display: block; font-family: var(--mono); font-size: 0.8rem; font-weight: 500; color: var(--muted); margin-bottom: 0.3rem; }
-    @media (max-width: 760px) { .turn .pair { grid-template-columns: 1fr; } }
-    .answer.loading { color: var(--muted); }
-    #prompt { min-height: 7rem; font-family: var(--sans); font-size: 1rem; }
-  </style>
-  <link rel="canonical" href="https://iggym.github.io/tools/ai-aggregator.html">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Multi-Model Workspace", "description": "Ask an OpenAI model and an Anthropic model the same question side by side, using your own API keys. Works in a demo mode without keys.", "url": "https://iggym.github.io/tools/ai-aggregator.html", "applicationCategory": "BrowserApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Iggy Mwangi"}}</script>
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
   <script defer src="../assets/js/sw-register.js"></script>
-</head>
+  </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
   <header class="tool-top">
@@ -58,367 +43,11 @@
       </button>
     </div>
   </header>
-
   <main id="main" class="tool-main" tabindex="-1">
-    <div class="tool-intro">
-      <h1>Multi-Model Workspace</h1>
-      <p class="lede">Ask the same question to an OpenAI model and an Anthropic model and read the answers side by side, with response times and token counts. Ask follow-ups, set a shared system prompt, and export the whole comparison as Markdown. Bring your own API keys. Without keys it runs a demo so you can see how it works.</p>
-      <p class="tags"><span class="tag tag-key">Needs your API key</span> <span class="tag tag-saved">Can remember your keys</span></p>
-      <details class="how">
-        <summary>Where your keys and questions go</summary>
-        <ul>
-          <li>Your question goes straight from this browser to OpenAI and Anthropic, and is billed to your own accounts. It never passes through my server.</li>
-          <li>Keys stay in this tab’s memory unless you tick “Remember keys on this device”. Only do that on a computer you trust, and use <strong>Forget keys</strong> to remove them.</li>
-          <li>For safety, use a key with a low spending limit. Anyone with access to this browser profile could read a remembered key, and so could any page on <code>iggym.github.io</code>, since all my GitHub Pages sites share one browser origin. Leave the box unticked unless you need it.</li>
-        </ul>
-      </details>
-    </div>
-
-    <section class="panel" aria-labelledby="keys-title">
-      <h2 id="keys-title">API keys <span class="hint" style="font-weight:400">(optional)</span></h2>
-      <div class="grid-2">
-        <div class="field">
-          <label for="openai-key">OpenAI key</label>
-          <input type="password" id="openai-key" placeholder="sk-…" autocomplete="off" spellcheck="false">
-        </div>
-        <div class="field">
-          <label for="anthropic-key">Anthropic key</label>
-          <input type="password" id="anthropic-key" placeholder="sk-ant-…" autocomplete="off" spellcheck="false">
-        </div>
-      </div>
-      <div class="row-between">
-        <label class="check"><input type="checkbox" id="remember"> <span>Remember keys on this device</span></label>
-        <div class="row">
-          <button type="button" class="btn btn-quiet btn-small" id="show-keys" aria-pressed="false">Show keys</button>
-          <button type="button" class="btn btn-quiet btn-small" id="forget">Forget keys</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="panel" style="margin-top:1rem" aria-labelledby="ask-title">
-      <div class="row-between">
-        <h2 id="ask-title" class="panel-title"><label for="prompt">Your question</label></h2>
-        <span class="meta" id="turns">New conversation</span>
-      </div>
-      <textarea id="prompt" aria-describedby="prompt-hint" placeholder="e.g. Explain what a context window is to a new teammate."></textarea>
-      <details style="margin-top:0.6rem">
-        <summary><strong>Settings</strong> <span class="hint">system prompt, answer length</span></summary>
-        <div class="grid-2" style="margin-top:0.6rem">
-          <div class="field">
-            <label for="system">System prompt <span class="hint">(sent to both)</span></label>
-            <textarea id="system" rows="3" style="min-height:5rem" placeholder="e.g. You are a concise senior engineer. Answer in under 150 words."></textarea>
-          </div>
-          <div class="field">
-            <label for="max-tokens">Maximum answer length, in tokens</label>
-            <input type="text" inputmode="numeric" id="max-tokens" value="2000">
-            <span class="hint">Lower is cheaper and faster. Both models get the same limit.</span>
-          </div>
-        </div>
-      </details>
-      <div class="row-between" style="margin-top:0.6rem">
-        <span class="hint" id="prompt-hint" style="margin:0">Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> (or <kbd>⌘</kbd> + <kbd>Enter</kbd>) to send. Follow-ups keep the conversation going.</span>
-        <div class="row">
-          <button type="button" class="btn btn-quiet" id="reset">New conversation</button>
-          <button type="button" class="btn" id="send">Ask both</button>
-        </div>
-      </div>
-    </section>
-
-    <div class="grid-2" style="margin-top:1rem">
-      <section class="panel" aria-labelledby="oa-title">
-        <div class="row-between">
-          <h2 id="oa-title" class="panel-title">OpenAI</h2>
-          <span class="meta" id="openai-stats"></span>
-        </div>
-        <div class="field">
-          <label for="openai-model">Model</label>
-          <input type="text" id="openai-model" list="openai-models" value="gpt-4.1-mini" spellcheck="false" aria-describedby="oa-model-hint">
-          <datalist id="openai-models">
-            <option value="gpt-4.1-mini"></option>
-            <option value="gpt-4.1"></option>
-            <option value="gpt-4o-mini"></option>
-            <option value="gpt-4o"></option>
-          </datalist>
-          <span class="hint" id="oa-model-hint">Type any model name your key can use.</span>
-        </div>
-        <div class="output answer empty" id="openai-out" aria-live="polite" aria-busy="false">The answer will appear here.</div>
-        <div class="row" style="margin-top:0.6rem"><button type="button" class="btn btn-quiet btn-small" data-copy="openai">Copy answer</button></div>
-      </section>
-
-      <section class="panel" aria-labelledby="an-title">
-        <div class="row-between">
-          <h2 id="an-title" class="panel-title">Anthropic</h2>
-          <span class="meta" id="anthropic-stats"></span>
-        </div>
-        <div class="field">
-          <label for="anthropic-model">Model</label>
-          <input type="text" id="anthropic-model" list="anthropic-models" value="claude-opus-5-5" spellcheck="false" aria-describedby="an-model-hint">
-          <datalist id="anthropic-models">
-            <option value="claude-opus-5-5"></option>
-            <option value="claude-sonnet-5-5"></option>
-            <option value="claude-haiku-4-5"></option>
-          </datalist>
-          <span class="hint" id="an-model-hint">Type any model name your key can use.</span>
-        </div>
-        <div class="output answer empty" id="anthropic-out" aria-live="polite" aria-busy="false">The answer will appear here.</div>
-        <div class="row" style="margin-top:0.6rem"><button type="button" class="btn btn-quiet btn-small" data-copy="anthropic">Copy answer</button></div>
-      </section>
-    </div>
-
-    <section class="panel" style="margin-top:1rem" aria-labelledby="log-title">
-      <div class="row-between">
-        <h2 id="log-title" class="panel-title">This conversation</h2>
-        <div class="row">
-          <button type="button" class="btn btn-quiet btn-small" id="copy-md">Copy as Markdown</button>
-          <button type="button" class="btn btn-quiet btn-small" id="download-md">Download .md</button>
-        </div>
-      </div>
-      <p class="hint" id="log-empty">Each question and both answers are collected here, with timings and token counts, so you can share the comparison.</p>
-      <div id="log"></div>
-    </section>
-    <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+    <h1>Multi-Model Workspace has been retired</h1>
+    <p class="lede">This tool needed an API key or a separate server, so I took it down. The <a href="./">Toolbox</a> has 23 free tools that run in your browser. Taking you there now.</p>
   </main>
-
-  <footer class="tool-foot">
-    <p>Questions go directly from your browser to the providers you have keys for. This site has no server that sees them.</p>
-    <p>Found a problem? <a href="https://github.com/iggym/iggym.github.io/issues" rel="noopener">Open an issue on GitHub</a>.</p>
-    <p>Page views are counted by Cloudflare Web Analytics. It never receives what you type.</p>
-  </footer>
-
-  <script src="../assets/js/theme.js?v=4.0.5.5"></script>
+  <script defer src="../assets/js/theme.js?v=4.0.5.5"></script>
   <script defer src="../assets/js/site-map.js?v=4.0.5.5"></script>
-  <script src="../assets/js/tool-kit.js?v=4.0.5.5"></script>
-  <script>
-    var els = {
-      oaKey: document.getElementById("openai-key"),
-      anKey: document.getElementById("anthropic-key"),
-      remember: document.getElementById("remember"),
-      prompt: document.getElementById("prompt"),
-      send: document.getElementById("send"),
-      oaModel: document.getElementById("openai-model"),
-      anModel: document.getElementById("anthropic-model"),
-      oaOut: document.getElementById("openai-out"),
-      anOut: document.getElementById("anthropic-out")
-    };
-
-    // Older versions of this page saved keys automatically; keep honoring them but make it visible.
-    var savedOa = "", savedAn = "";
-    try { savedOa = localStorage.getItem("key_openai") || ""; savedAn = localStorage.getItem("key_anthropic") || ""; } catch (e) {}
-    if (savedOa || savedAn) { els.oaKey.value = savedOa; els.anKey.value = savedAn; els.remember.checked = true; }
-
-    function persistKeys() {
-      try {
-        if (els.remember.checked) {
-          localStorage.setItem("key_openai", els.oaKey.value.trim());
-          localStorage.setItem("key_anthropic", els.anKey.value.trim());
-        } else {
-          localStorage.removeItem("key_openai");
-          localStorage.removeItem("key_anthropic");
-        }
-      } catch (e) { /* storage blocked: keys stay in memory only */ }
-    }
-    [els.oaKey, els.anKey].forEach(function (el) { el.addEventListener("change", persistKeys); });
-    els.remember.addEventListener("change", function () {
-      persistKeys();
-      ToolKit.announce(els.remember.checked ? "Keys will be remembered on this device." : "Keys removed from this device. They stay until you close the tab.");
-    });
-    document.getElementById("forget").addEventListener("click", function () {
-      els.oaKey.value = ""; els.anKey.value = ""; els.remember.checked = false; persistKeys();
-      ToolKit.announce("Keys forgotten.");
-    });
-    document.getElementById("show-keys").addEventListener("click", function () {
-      var show = this.getAttribute("aria-pressed") !== "true";
-      this.setAttribute("aria-pressed", String(show));
-      this.textContent = show ? "Hide keys" : "Show keys";
-      els.oaKey.type = els.anKey.type = show ? "text" : "password";
-    });
-
-    function setOut(el, text, state) {
-      el.textContent = text;
-      el.className = "output answer" + (state === "loading" ? " loading" : "") + (state === "empty" ? " empty" : "");
-      el.setAttribute("aria-busy", state === "loading" ? "true" : "false");
-    }
-
-    function describeHttpError(provider, status, message) {
-      var hint = "";
-      if (status === 401 || status === 403) hint = "Check that the " + provider + " key is correct and active.";
-      else if (status === 404) hint = "That model name isn't available to your key. Try another one.";
-      else if (status === 429) hint = "You've hit a rate or spending limit. Wait a minute or check your account's billing.";
-      else if (status === 400) hint = "The request was rejected. Try a lower maximum length or a different model.";
-      else if (status >= 500) hint = provider + " is having trouble right now. Try again shortly.";
-      return provider + " returned an error" + (status ? " (" + status + ")" : "") + ".\n\n" + (message || "") + (hint ? "\n\n" + hint : "");
-    }
-
-    // Each provider keeps its own message history so follow-ups have context.
-    var convo = { openai: [], anthropic: [] };
-    var turns = [];
-    var sysEl = document.getElementById("system"), maxEl = document.getElementById("max-tokens");
-    var settings = ToolKit.store.get("mmw_settings", {}) || {};
-    if (settings.system) sysEl.value = settings.system;
-    if (settings.max) maxEl.value = settings.max;
-    if (settings.oaModel) els.oaModel.value = settings.oaModel;
-    if (settings.anModel) els.anModel.value = settings.anModel;
-    function saveSettings() {
-      ToolKit.store.set("mmw_settings", { system: sysEl.value, max: maxEl.value, oaModel: els.oaModel.value, anModel: els.anModel.value });
-    }
-    [sysEl, maxEl, els.oaModel, els.anModel].forEach(function (el) { el.addEventListener("change", saveSettings); });
-    function maxTokens() { var n = parseInt(maxEl.value, 10); return n > 0 ? Math.min(n, 64000) : 2000; }
-
-    function stats(r) {
-      if (!r || !r.ok) return "";
-      var parts = [(r.ms / 1000).toFixed(1) + "s"];
-      if (r.inTok != null) parts.push(r.inTok.toLocaleString() + " in");
-      if (r.outTok != null) parts.push(r.outTok.toLocaleString() + " out");
-      return parts.join(" · ");
-    }
-
-    async function askOpenAI(key) {
-      var start = performance.now();
-      var messages = (sysEl.value.trim() ? [{ role: "system", content: sysEl.value.trim() }] : []).concat(convo.openai);
-      try {
-        var res = await fetch("https://api.openai.com/v1/chat/completions", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
-          body: JSON.stringify({ model: els.oaModel.value.trim(), messages: messages, max_completion_tokens: maxTokens() })
-        });
-        var data = await res.json().catch(function () { return {}; });
-        var ms = performance.now() - start;
-        if (!res.ok || data.error) return { ok: false, text: describeHttpError("OpenAI", res.status, data.error && data.error.message) };
-        var text = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
-        if (data.choices && data.choices[0] && data.choices[0].finish_reason === "length") text = (text || "") + "\n\n[Cut off at the maximum length.]";
-        var u = data.usage || {};
-        return { ok: true, text: text || "OpenAI sent back an empty answer.", ms: ms, inTok: u.prompt_tokens, outTok: u.completion_tokens };
-      } catch (err) {
-        return { ok: false, text: "Couldn't reach OpenAI. Check your connection and try again.\n\n(" + err.message + ")" };
-      }
-    }
-
-    async function askAnthropic(key) {
-      var start = performance.now();
-      var body = { model: els.anModel.value.trim(), max_tokens: maxTokens(), messages: convo.anthropic };
-      if (sysEl.value.trim()) body.system = sysEl.value.trim();
-      try {
-        var res = await fetch("https://api.anthropic.com/v1/messages", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-api-key": key,
-            "anthropic-version": "2023-06-01",
-            "anthropic-dangerous-direct-browser-access": "true"
-          },
-          body: JSON.stringify(body)
-        });
-        var data = await res.json().catch(function () { return {}; });
-        var ms = performance.now() - start;
-        if (!res.ok || data.type === "error") return { ok: false, text: describeHttpError("Anthropic", res.status, data.error && data.error.message) };
-        if (data.stop_reason === "refusal") return { ok: true, text: "The model declined to answer this question.", ms: ms };
-        // Responses can include thinking blocks; only show the text blocks.
-        var text = (data.content || []).filter(function (b) { return b.type === "text"; }).map(function (b) { return b.text; }).join("\n\n");
-        if (data.stop_reason === "max_tokens") text += "\n\n[Cut off at the maximum length.]";
-        var u = data.usage || {};
-        return { ok: true, text: text || "Anthropic sent back an empty answer.", ms: ms, inTok: u.input_tokens, outTok: u.output_tokens };
-      } catch (err) {
-        return { ok: false, text: "Couldn't reach Anthropic. Check your connection and try again.\n\n(" + err.message + ")" };
-      }
-    }
-
-    async function run(provider, key, prompt) {
-      var out = provider === "openai" ? els.oaOut : els.anOut;
-      var statEl = document.getElementById(provider + "-stats");
-      if (!key) { setOut(out, "Skipped: no " + (provider === "openai" ? "OpenAI" : "Anthropic") + " key.", "empty"); statEl.textContent = ""; return { ok: false, skipped: true, text: "(skipped: no key)" }; }
-      setOut(out, "Waiting for " + (provider === "openai" ? "OpenAI" : "Anthropic") + "…", "loading");
-      statEl.textContent = "";
-      convo[provider].push({ role: "user", content: prompt });
-      var r = provider === "openai" ? await askOpenAI(key) : await askAnthropic(key);
-      if (r.ok) convo[provider].push({ role: "assistant", content: r.text });
-      else convo[provider].pop();   // don't keep a question that got no answer
-      setOut(out, r.text);
-      statEl.textContent = stats(r);
-      return r;
-    }
-
-    async function send() {
-      var prompt = els.prompt.value.trim();
-      if (!prompt) { els.prompt.focus(); ToolKit.announce("Type a question first."); return; }
-      var oa = els.oaKey.value.trim(), an = els.anKey.value.trim();
-      els.send.disabled = true;
-      ToolKit.announce("Sending…");
-      var results;
-      if (!oa && !an) {
-        setOut(els.oaOut, "Thinking…", "loading"); setOut(els.anOut, "Thinking…", "loading");
-        await new Promise(function (r) { setTimeout(r, 600); });
-        var demo = "Demo mode: no API key was entered, so no model was called.\n\nYour question was:\n“" + prompt + "”\n\nAdd a key above to get a real answer.";
-        setOut(els.oaOut, demo); setOut(els.anOut, demo);
-        results = [{ ok: false, text: "(demo mode)" }, { ok: false, text: "(demo mode)" }];
-      } else {
-        results = await Promise.all([run("openai", oa, prompt), run("anthropic", an, prompt)]);
-      }
-      turns.push({ q: prompt, oa: results[0], an: results[1], oaModel: els.oaModel.value.trim(), anModel: els.anModel.value.trim() });
-      renderLog();
-      els.prompt.value = "";
-      els.send.disabled = false;
-      document.getElementById("turns").textContent = turns.length + " question" + (turns.length === 1 ? "" : "s") + " so far";
-      els.send.textContent = "Ask a follow-up";
-      ToolKit.announce("Answers ready.");
-      els.prompt.focus();
-    }
-
-    function renderLog() {
-      var log = document.getElementById("log");
-      document.getElementById("log-empty").hidden = turns.length > 0;
-      log.innerHTML = "";
-      turns.forEach(function (t, i) {
-        var d = document.createElement("div"); d.className = "turn";
-        var h = document.createElement("h3"); h.textContent = "Question " + (i + 1); d.appendChild(h);
-        var q = document.createElement("p"); q.className = "q"; q.textContent = t.q; d.appendChild(q);
-        var pair = document.createElement("div"); pair.className = "pair";
-        [["OpenAI · " + t.oaModel, t.oa], ["Anthropic · " + t.anModel, t.an]].forEach(function (x) {
-          var a = document.createElement("div"); a.className = "a";
-          var b = document.createElement("b"); b.textContent = x[0] + (stats(x[1]) ? " · " + stats(x[1]) : "");
-          a.appendChild(b); a.appendChild(document.createTextNode(x[1].text)); pair.appendChild(a);
-        });
-        d.appendChild(pair); log.appendChild(d);
-      });
-    }
-
-    function markdown() {
-      var md = "# Model comparison\n\n";
-      if (sysEl.value.trim()) md += "**System prompt:** " + sysEl.value.trim() + "\n\n";
-      turns.forEach(function (t, i) {
-        md += "## Question " + (i + 1) + "\n\n" + t.q + "\n\n";
-        md += "### OpenAI (" + t.oaModel + ")" + (stats(t.oa) ? " · " + stats(t.oa) : "") + "\n\n" + t.oa.text + "\n\n";
-        md += "### Anthropic (" + t.anModel + ")" + (stats(t.an) ? " · " + stats(t.an) : "") + "\n\n" + t.an.text + "\n\n";
-      });
-      return md.trim() + "\n";
-    }
-
-    els.send.addEventListener("click", send);
-    els.prompt.addEventListener("keydown", function (e) {
-      if ((e.metaKey || e.ctrlKey) && e.key === "Enter") { e.preventDefault(); send(); }
-    });
-    document.getElementById("reset").addEventListener("click", function () {
-      convo = { openai: [], anthropic: [] }; turns = []; renderLog();
-      setOut(els.oaOut, "The answer will appear here.", "empty"); setOut(els.anOut, "The answer will appear here.", "empty");
-      document.getElementById("openai-stats").textContent = ""; document.getElementById("anthropic-stats").textContent = "";
-      document.getElementById("turns").textContent = "New conversation"; els.send.textContent = "Ask both";
-      ToolKit.announce("Started a new conversation."); els.prompt.focus();
-    });
-    document.querySelectorAll("[data-copy]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var el = btn.dataset.copy === "openai" ? els.oaOut : els.anOut;
-        ToolKit.copyText(el.classList.contains("empty") ? "" : el.textContent, btn);
-      });
-    });
-    document.getElementById("copy-md").addEventListener("click", function () { ToolKit.copyText(turns.length ? markdown() : "", this); });
-    document.getElementById("download-md").addEventListener("click", function () {
-      if (!turns.length) { ToolKit.announce("Ask a question first."); return; }
-      var blob = new Blob([markdown()], { type: "text/markdown" });
-      var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "model-comparison.md";
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
-    });
-  </script>
-  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bc1c0bc20ae642aaaed526b3de055796"}'></script><!-- End Cloudflare Web Analytics -->
-<script defer src="../assets/js/share.js?v=4.0.5.5"></script>
 </body>
 </html>

@@ -12,31 +12,6 @@
     "date": "2026-01-15"
   },
   {
-    "id": "context-engine",
-    "title": "Portable Context Engine",
-    "description": "Reusable instruction profiles with variables, defaults, templates, and Markdown/XML/plain output.",
-    "tags": [
-      "Context Engineering",
-      "Prompting"
-    ],
-    "url": "tools/context-engine.html",
-    "featured": true,
-    "date": "2026-03-19"
-  },
-  {
-    "id": "ai-aggregator",
-    "title": "Multi-Model Workspace",
-    "description": "Side-by-side OpenAI and Anthropic answers with follow-ups, timings, token counts, and Markdown export.",
-    "tags": [
-      "Context Engineering",
-      "Prompting",
-      "Workflows"
-    ],
-    "url": "tools/ai-aggregator.html",
-    "featured": true,
-    "date": "2026-01-15"
-  },
-  {
     "id": "context-window-optimizer",
     "title": "Context Window Optimizer",
     "description": "Section-by-section context budget planner with fit, monthly cost, and trimming advice.",
@@ -64,11 +39,10 @@
   },
   {
     "id": "nanobanana-json-compiler",
-    "title": "NanoBanana Compiler",
+    "title": "Architecture Diagram Builder",
     "description": "Architecture diagram builder with live preview and SVG, Mermaid, JSON, and image-prompt export.",
     "tags": [
-      "Context Engineering",
-      "Prompting",
+      "Architecture",
       "Diagrams"
     ],
     "url": "tools/nanobanana-json-compiler.html",
@@ -77,8 +51,8 @@
   },
   {
     "id": "prompt-matrix-evaluator",
-    "title": "Prompt Matrix Evaluator",
-    "description": "Prompt linter and tightener with a quality checklist and monthly savings estimate.",
+    "title": "Prompt Workbench",
+    "description": "Check a prompt for gaps and filler, compare two versions, and keep reusable instruction profiles. Three tabs: Check, Compare, Reuse.",
     "tags": [
       "Context Engineering",
       "Prompting",
@@ -110,32 +84,6 @@
       "Workflows"
     ],
     "url": "tools/agentic-backpressure-throttle.html",
-    "featured": true,
-    "date": "2026-01-15"
-  },
-  {
-    "id": "claude-context-engine-premium",
-    "title": "Claude Context Engine",
-    "description": "Rewrites messy context into a tighter prompt via a hosted model, masking secrets first.",
-    "tags": [
-      "Context Engineering",
-      "Claude",
-      "Prompting"
-    ],
-    "url": "tools/claude_context_engine_premium.html",
-    "featured": true,
-    "date": "2026-01-15"
-  },
-  {
-    "id": "token-conscious-diff-stager",
-    "title": "Prompt Diff & Stager",
-    "description": "Inline and side-by-side prompt diffs, placeholders, and exportable snapshots.",
-    "tags": [
-      "Context Engineering",
-      "Prompting",
-      "Workflows"
-    ],
-    "url": "tools/token-conscious-diff-stager.html",
     "featured": true,
     "date": "2026-01-15"
   }

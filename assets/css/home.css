@@ -949,3 +949,4 @@ html.js.motion .reveal.in { opacity: 1; transform: none; }
 @media (max-width: 700px) {
   .cases { grid-template-columns: 1fr; }
 }
+.card .shot-og img { object-position: center; }
