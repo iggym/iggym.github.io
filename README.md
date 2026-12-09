@@ -25,6 +25,10 @@ Public files are in `assets/resume/`. The site links the 2-page PDF first.
 
 Details are in `resume/README.md`. Do not put a phone number or email address in those files.
 
+## Newsletter
+
+The site's only signup is a LinkedIn newsletter, so the site itself collects no data. Paste the newsletter URL in one place: `NEWSLETTER` near the top of `assets/js/share.js`. Until it is set, the same links point to the LinkedIn profile and ask people to follow for the monthly AI brief. Once it is set, they become "Get the monthly AI brief" subscribe links. The links appear in the share bar on every page, the homepage contact card, `/now`, the Toolbox and the Price Watch.
+
 ## AI model prices
 
 `assets/data/model-prices.json` is the one list of model prices. The AI Price Watch page, the AI agent cost & ROI calculator and the AI Adoption Kit all read it. To update prices, edit the JSON (`as_of`, `models`, `changes`, `sources`), then run:

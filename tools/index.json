@@ -24,6 +24,18 @@
     "date": "2026-12-09"
   },
   {
+    "id": "ai-policy-generator",
+    "title": "AI policy generator",
+    "description": "A ready-to-edit AI acceptable-use policy for staff and plain-English wording that tells customers how you use AI.",
+    "tags": [
+      "AI adoption",
+      "Policy"
+    ],
+    "url": "tools/ai-policy-generator.html",
+    "featured": true,
+    "date": "2026-12-09"
+  },
+  {
     "id": "agent-readiness",
     "title": "Agent readiness scorecard",
     "description": "16 questions on scope, access, testing and operations. Get a score, your readiness level and the five fixes that matter most.",
