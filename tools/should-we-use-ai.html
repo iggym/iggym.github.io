@@ -118,6 +118,7 @@
           <button type="button" class="btn btn-quiet btn-small" id="link">Copy a share link</button>
           <span class="meta" id="status" role="status"></span>
         </div>
+        <p class="hint" style="margin-top:0.9rem"><a id="kit" href="ai-adoption-kit.html"><strong>Turn this into a one-page plan →</strong></a> The AI Adoption Kit carries your answers over and adds cost, readiness and a brief.</p>
       </section>
     </div>
   </main>
@@ -249,6 +250,7 @@
     [["why", r.why], ["risks", r.risks], ["steps", r.steps]].forEach(function (pair) {
       var ul = $(pair[0]); ul.innerHTML = ""; pair[1].forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
     });
+    $("kit").href = "ai-adoption-kit.html" + encode(s) + "&step=1";
     try { localStorage.setItem("should-we-use-ai", JSON.stringify(s)); } catch (e) {}
   }
   function summary() {

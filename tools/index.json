@@ -1,5 +1,17 @@
 [
   {
+    "id": "ai-adoption-kit",
+    "title": "AI Adoption Kit",
+    "description": "Five short steps from 'should we use AI for this?' to a one-page plan: verdict, cost and value, readiness, a brief, and checks. Print or save as PDF.",
+    "tags": [
+      "AI adoption",
+      "Agents"
+    ],
+    "url": "tools/ai-adoption-kit.html",
+    "featured": true,
+    "date": "2026-12-09"
+  },
+  {
     "id": "agent-readiness",
     "title": "Agent readiness scorecard",
     "description": "16 questions on scope, access, testing and operations. Get a score, your readiness level and the five fixes that matter most.",

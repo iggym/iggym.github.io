@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://tally.so; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://tally.so; frame-src https://tally.so; object-src 'none'; base-uri 'self'; form-action 'self' https://tally.so">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Adoption Kit — Iggy Mwangi</title>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://iggym.github.io/tools/ai-adoption-kit.html">
+  <meta property="og:title" content="AI Adoption Kit — Iggy Mwangi">
+  <meta property="og:description" content="Go from &quot;should we use AI for this?&quot; to a one-page plan in five steps: verdict, monthly cost and value, readiness, a brief for the agent, and how you will check it. Print it or save as PDF. Free, runs in your browser.">
+  <meta property="og:image" content="https://iggym.github.io/assets/img/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://iggym.github.io/assets/img/social-card.png">
+  <meta name="description" content="Go from &quot;should we use AI for this?&quot; to a one-page plan in five steps: verdict, monthly cost and value, readiness, a brief for the agent, and how you will check it. Print it or save as PDF. Free, runs in your browser.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f8f7f4">
+  <script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/source-sans-3-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/fraunces-normal-300-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/dm-mono-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/fonts.css?v=4.0.5.5">
+  <link rel="stylesheet" href="../assets/css/tool.css?v=4.0.5.5">
+  <link rel="stylesheet" href="../assets/css/site-map.css?v=4.0.5.5">
+  <style>
+    .steps-nav { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; padding: 0; list-style: none; counter-reset: s; }
+    .steps-nav button { font: inherit; font-weight: 600; font-size: 0.92rem; border: 1px solid var(--line-strong); background: var(--bg-raise); color: var(--ink); border-radius: 999px; padding: 0.35rem 0.85rem; cursor: pointer; }
+    .steps-nav button[aria-current="step"] { background: var(--ink); color: var(--bg-raise); border-color: var(--ink); }
+    .steps-nav button.done::after { content: " ✓"; color: var(--ok); }
+    .step[hidden] { display: none; }
+    .q { border: 1px solid var(--line); border-radius: 0.8rem; padding: 0.7rem 0.9rem; margin: 0 0 0.7rem; background: var(--bg); }
+    .q legend { font-weight: 650; }
+    .opts { display: grid; gap: 0.1rem; }
+    .nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 0.7rem; }
+    input[type="number"] { width: 100%; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line-strong); border-radius: 0.5rem; padding: 0.5rem 0.6rem; min-height: 44px; }
+    textarea.short { min-height: 4.5rem; font-family: var(--sans); font-size: 1rem; }
+    .yn { display: grid; grid-template-columns: 1fr auto; gap: 0.4rem 1rem; align-items: center; padding: 0.5rem 0; border-top: 1px solid var(--line); }
+    .yn p { margin: 0; } .yn small { display: block; color: var(--muted); }
+    .seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 999px; overflow: hidden; }
+    .seg label { padding: 0.35rem 0.7rem; cursor: pointer; font-weight: 600; font-size: 0.9rem; }
+    .seg input { position: absolute; opacity: 0; pointer-events: none; }
+    .seg label:has(input:checked) { background: var(--ink); color: var(--bg-raise); }
+    .seg label:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: -2px; }
+    .stepper { display: flex; justify-content: space-between; gap: 0.5rem; margin-top: 1rem; }
+    .live { border-radius: 0.7rem; padding: 0.7rem 0.9rem; margin: 0 0 0.8rem; background: var(--bg); border: 1px solid var(--line); }
+    .v-go { background: var(--ok-bg); } .v-check { background: var(--info-bg); } .v-pilot { background: var(--warn-bg); } .v-no { background: var(--bad-bg); }
+    #plan { font-size: 0.98rem; }
+    #plan h2 { font-family: var(--serif); font-size: 1.6rem; margin: 0 0 0.2rem; }
+    #plan h3 { font-size: 1.02rem; margin: 1rem 0 0.3rem; }
+    #plan ul, #plan ol { margin: 0.2rem 0; padding-left: 1.2rem; } #plan p { margin: 0.2rem 0; }
+    #plan .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin: 0.6rem 0; }
+    #plan .kpis div { border: 1px solid var(--line); border-radius: 0.5rem; padding: 0.4rem 0.6rem; }
+    #plan .kpis span { display: block; font-size: 0.8rem; color: var(--muted); }
+    #plan pre { white-space: pre-wrap; font-family: var(--mono); font-size: 0.85rem; background: var(--bg); border: 1px solid var(--line); border-radius: 0.5rem; padding: 0.6rem; margin: 0.3rem 0; }
+    @media (max-width: 700px) { .nums, #plan .kpis { grid-template-columns: 1fr 1fr; } .yn { grid-template-columns: 1fr; } }
+    @media print {
+      body > *:not(main), .tool-intro, .steps-nav, .step, .stepper, .no-print, .iggy-share { display: none !important; }
+      #plan-wrap { display: block !important; border: 0; box-shadow: none; padding: 0; }
+      #plan { font-size: 9pt; line-height: 1.35; } #plan .kpis div { border-color: #999; padding: 0.2rem 0.5rem; }
+      #plan h2 { font-size: 16pt; } #plan h3 { margin: 0.45rem 0 0.15rem; font-size: 10pt; }
+      #plan pre { font-size: 8pt; padding: 0.35rem; } #plan .live { padding: 0.35rem 0.6rem; margin: 0.3rem 0; }
+      @page { margin: 11mm; }
+    }
+  </style>
+  <link rel="canonical" href="https://iggym.github.io/tools/ai-adoption-kit.html">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AI Adoption Kit", "description": "Go from \"should we use AI for this?\" to a one-page plan in five steps: verdict, monthly cost and value, readiness, a brief for the agent, and how you will check it. Print it or save as PDF. Free, runs in your browser.", "url": "https://iggym.github.io/tools/ai-adoption-kit.html", "applicationCategory": "BrowserApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Iggy Mwangi"}}</script>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+  <script defer src="../assets/js/sw-register.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="tool-top">
+    <a href="../#tools">← All tools</a>
+    <div class="top-right">
+      <a class="site" href="../">Iggy Mwangi</a>
+      <button type="button" class="site-map-btn" data-site-map hidden>
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>
+        <span class="sm-btn-label">Explore</span>
+      </button>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" hidden>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        <span class="sr-only">Dark mode</span>
+      </button>
+    </div>
+  </header>
+
+
+  <main id="main" class="tool-main" tabindex="-1">
+    <div class="tool-intro">
+      <h1>AI Adoption Kit</h1>
+      <p class="lede">Go from “should we use AI for this?” to a one-page plan your team can act on, in five short steps and about ten minutes. Pick one task, and at the end you get a plan to print, save as a PDF, or share with a link.</p>
+      <p class="tags"><span class="tag tag-local">Stays on your device</span> <span class="tag tag-saved">Remembers your work</span></p>
+      <details class="how">
+        <summary>What you’ll do</summary>
+        <ol>
+          <li><strong>Task:</strong> describe it and get a verdict.</li>
+          <li><strong>Cost:</strong> what an agent would cost a month, and what it’s worth.</li>
+          <li><strong>Readiness:</strong> eight checks before real users see it.</li>
+          <li><strong>Brief:</strong> write down the goal, limits and approval points.</li>
+          <li><strong>Checks:</strong> who owns it and how you’ll know it works.</li>
+        </ol>
+        <p>Everything runs in this browser tab, with fixed rules you can read in the page source. No AI is called and nothing is sent anywhere.</p>
+      </details>
+    </div>
+    <nav aria-label="Steps"><ol class="steps-nav" id="nav"></ol></nav>
+    <div class="grid-2">
+      <div>
+        <section class="panel step" data-step="0" aria-labelledby="h0">
+          <h2 id="h0" class="panel-title">1. The task</h2>
+          <div class="field"><label for="name">What task are you thinking of handing to AI?</label><input type="text" id="name" autocomplete="off" placeholder="e.g. Answer refund emails from customers"></div>
+          <div class="nums">
+            <div class="field"><label for="freq">Times a week</label><input type="number" id="freq" min="0" step="1"></div>
+            <div class="field"><label for="mins">Minutes each</label><input type="number" id="mins" min="0" step="1"></div>
+            <div class="field"><label for="rate">Cost per hour ($)</label><input type="number" id="rate" min="0" step="1"></div>
+          </div>
+          <div id="questions"></div>
+        </section>
+        <section class="panel step" data-step="1" aria-labelledby="h1" hidden>
+          <h2 id="h1" class="panel-title">2. Cost and value</h2>
+          <p class="hint">Runs a month and review time come from step 1. Pick the size of model; the plan shows the cheapest and dearest option too.</p>
+          <div class="field"><label for="model">Model</label><select id="model"></select></div>
+          <div class="nums">
+            <div class="field"><label for="calls">Model calls per run</label><input type="number" id="calls" min="1" step="1"></div>
+            <div class="field"><label for="tin">Input tokens per call</label><input type="number" id="tin" min="0" step="100"></div>
+            <div class="field"><label for="tout">Output tokens per call</label><input type="number" id="tout" min="0" step="50"></div>
+            <div class="field"><label for="build">One-off setup cost ($)</label><input type="number" id="build" min="0" step="500"></div>
+            <div class="field"><label for="fixed">Other monthly costs ($)</label><input type="number" id="fixed" min="0" step="10"></div>
+          </div>
+          <p class="hint">Not sure about tokens? A one-page email is about 500. For more control, use the full <a href="agent-cost-roi.html">cost &amp; ROI calculator</a>.</p>
+        </section>
+        <section class="panel step" data-step="2" aria-labelledby="h2" hidden>
+          <h2 id="h2" class="panel-title">3. Readiness</h2>
+          <p class="hint">Answer for how you plan to run it. The full <a href="agent-readiness.html">readiness scorecard</a> has 16 checks.</p>
+          <div id="ready"></div>
+        </section>
+        <section class="panel step" data-step="3" aria-labelledby="h3" hidden>
+          <h2 id="h3" class="panel-title">4. The brief</h2>
+          <p class="hint">Write it the way you’d brief a new teammate. Short is fine.</p>
+          <div class="field"><label for="goal">Goal: what should it achieve?</label><textarea class="short" id="goal"></textarea></div>
+          <div class="field"><label for="done">Done looks like: how do you know a result is right?</label><textarea class="short" id="done"></textarea></div>
+          <div class="field"><label for="tools">It may use: systems, documents and tools</label><textarea class="short" id="tools"></textarea></div>
+          <div class="field"><label for="never">It must never</label><textarea class="short" id="never"></textarea></div>
+          <div class="field"><label for="ask">Ask a person before</label><textarea class="short" id="ask"></textarea></div>
+        </section>
+        <section class="panel step" data-step="4" aria-labelledby="h4" hidden>
+          <h2 id="h4" class="panel-title">5. Owner and checks</h2>
+          <div class="field"><label for="owner">Who owns the results? (name or role)</label><input type="text" id="owner" autocomplete="off" placeholder="e.g. Support team lead"></div>
+          <div class="nums">
+            <div class="field"><label for="sample">Results reviewed each week</label><input type="number" id="sample" min="0" step="1"></div>
+            <div class="field"><label for="target">Target: % accepted without edits</label><input type="number" id="target" min="0" max="100" step="5"></div>
+            <div class="field"><label for="weeks">Pilot length (weeks)</label><input type="number" id="weeks" min="1" step="1"></div>
+          </div>
+          <div class="field"><label for="stop">Stop the pilot if</label><textarea class="short" id="stop"></textarea></div>
+        </section>
+        <div class="stepper no-print">
+          <button type="button" class="btn btn-quiet" id="prev">← Back</button>
+          <button type="button" class="btn" id="next">Next →</button>
+        </div>
+        <div class="row no-print" style="margin-top:0.8rem">
+          <button type="button" class="btn btn-quiet btn-small" id="example">Fill with an example</button>
+          <button type="button" class="btn btn-quiet btn-small" id="reset">Start over</button>
+        </div>
+      </div>
+      <section class="panel" id="plan-wrap" aria-labelledby="plan-title" aria-live="polite">
+        <div class="row-between no-print">
+          <h2 id="plan-title" class="panel-title">Your one-page plan</h2>
+          <div class="row">
+            <button type="button" class="btn btn-small" id="print">Print or save PDF</button>
+            <button type="button" class="btn btn-quiet btn-small" id="copy">Copy as text</button>
+            <button type="button" class="btn btn-quiet btn-small" id="link">Copy a share link</button>
+          </div>
+        </div>
+        <p class="meta no-print" id="status" role="status"></p>
+        <div id="plan"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="tool-foot">
+    <p>Everything stays in this browser tab, and your answers are saved in this browser for next time. A share link carries your answers after the #, which browsers don’t send to any server. This is general guidance, not legal advice.</p>
+    <p>Found a problem? <a href="https://github.com/iggym/iggym.github.io/issues" rel="noopener">Open an issue on GitHub</a>.</p>
+    <p>Page views are counted by Cloudflare Web Analytics. It never receives what you type.</p>
+  </footer>
+
+  <script src="../assets/js/theme.js?v=4.0.5.5"></script>
+  <script defer src="../assets/js/site-map.js?v=4.0.5.5"></script>
+  <script>
+(function () {
+  "use strict";
+  var Q = [
+    { id: "kind", q: "What kind of work is it?", opts: [
+      ["text", "Writing, rewriting or summarising text"],
+      ["docs", "Reading documents or forms and pulling out details"],
+      ["answers", "Answering questions from information you already have"],
+      ["numbers", "Calculations, totals or reports from numbers"],
+      ["people", "Judging people: hiring, firing, credit, discipline"],
+      ["physical", "Physical or in-person work"] ] },
+    { id: "harm", q: "If the result is wrong, what happens?", opts: [
+      ["0", "Nothing much. Easy to redo"],
+      ["1", "Annoying. Someone has to fix it"],
+      ["2", "It costs money or upsets a customer"],
+      ["3", "Legal, safety, health or someone’s livelihood is at stake"] ] },
+    { id: "check", q: "How long would it take a person to check the result?", opts: [
+      ["0", "Seconds. You can see at a glance if it’s right"],
+      ["1", "A few minutes"],
+      ["2", "About as long as doing it from scratch"],
+      ["3", "We couldn’t really tell if it was wrong"] ] },
+    { id: "examples", q: "Do you have examples of the work done well?", opts: [
+      ["2", "Yes, plenty"], ["1", "A few"], ["0", "None written down"] ] },
+    { id: "private", q: "Does it use private information?", opts: [
+      ["0", "No"], ["1", "Some customer or staff details"], ["2", "Yes: health, money, legal or ID records"] ] },
+    { id: "pattern", q: "Does it follow the same pattern each time?", opts: [
+      ["2", "Yes, nearly always the same"], ["1", "Mostly, with exceptions"], ["0", "Every case is different"] ] }
+  ];
+  var MODELS = [
+    ["claude-fable-5-2", "Claude Fable 5.2", 8, 40],
+    ["claude-opus-5-5", "Claude Opus 5.5", 4, 20],
+    ["claude-sonnet-5-5", "Claude Sonnet 5.5", 2, 10],
+    ["claude-haiku-5-5", "Claude Haiku 5.5", 0.10, 0.50],
+    ["gpt-6.2-astra", "GPT-6.2 Astra", 8, 40],
+    ["gpt-6.2-sol", "GPT-6.2 Sol", 2, 10],
+    ["gpt-6-luna", "GPT-6 Luna", 0.10, 0.50],
+    ["gemini-4-carbon", "Gemini 4 Carbon", 4, 20],
+    ["gemini-3.8-flash", "Gemini 3.8 Flash (doubles 1 Jan 2027)", 0.75, 3.75],
+    ["gemini-3.5-flash-lite", "Gemini 3.5 Flash-Lite", 0.30, 2.50],
+    ["custom", "Custom prices", 1, 5]
+  ];
+
+  var READY = [
+    ["approval", "A person approves anything irreversible", "Sending, paying, deleting or publishing waits for a click.", "Add an approval step before anything irreversible."],
+    ["access", "It gets its own limited access", "Its own accounts, scoped to this task. Never an admin login.", "Give it its own scoped accounts; remove shared or admin logins."],
+    ["tests", "You have 20 real examples to test it on", "Including hard and unusual cases, with the right answer.", "Collect 20 real past cases, with the right answer for each."],
+    ["autocheck", "Results are checked automatically before use", "Format, required facts and banned content, checked by software.", "Add automatic checks on format and required facts."],
+    ["logs", "Every run is logged", "You can see what it saw and did, and replay it.", "Turn on logging of every step, with a run ID."],
+    ["limits", "Each run has a cost and step limit", "A stuck loop can’t run up a bill.", "Set a maximum number of steps and spend per run."],
+    ["fallback", "There’s a plan for outages and rate limits", "Work queues up or goes to a person.", "Decide what happens when the AI service is down: queue it or hand it to a person."],
+    ["kill", "You can switch it off in minutes", "A kill switch, and a way back to the old process.", "Add a kill switch and keep the old process ready."]
+  ];
+  var TOK = { text: [2500, 700], docs: [3500, 400], answers: [4000, 400], numbers: [3000, 500], people: [4000, 500], physical: [1500, 300] };
+  var DEF = { step: 0, name: "", freq: 40, mins: 10, rate: 45, kind: "text", harm: "1", check: "1", examples: "1", private: "0", pattern: "1",
+    model: "claude-sonnet-5-5", calls: 2, tin: 2500, tout: 700, build: 3000, fixed: 50,
+    approval: null, access: null, tests: null, autocheck: null, logs: null, limits: null, fallback: null, kill: null,
+    goal: "", done: "", tools: "", never: "", ask: "", owner: "", sample: 20, target: 80, weeks: 4, stop: "" };
+  var EX = { step: 4, name: "Answer refund emails from customers", freq: 120, mins: 6, rate: 38, kind: "answers", harm: "2", check: "0", examples: "2", private: "1", pattern: "1",
+    model: "claude-sonnet-5-5", calls: 2, tin: 4000, tout: 400, build: 6000, fixed: 100,
+    approval: 2, access: 1, tests: 2, autocheck: 0, logs: 2, limits: 0, fallback: 1, kill: 1,
+    goal: "Draft a reply to each refund request that follows our refund policy, in our tone.",
+    done: "The reply quotes the right policy rule, states the refund amount and timing, and needs no edits before sending.",
+    tools: "The refund policy document, the order lookup (read-only), the help-desk draft folder.",
+    never: "Send an email, issue a refund, or promise anything the policy doesn’t allow.",
+    ask: "Any refund over $200, any angry or legal-sounding message, anything it isn’t sure about.",
+    owner: "Support team lead", sample: 25, target: 80, weeks: 4, stop: "Fewer than 6 in 10 drafts are usable by week 2, or any wrong promise reaches a customer." };
+  var STEPS = ["Task", "Cost", "Readiness", "Brief", "Checks"];
+  var $ = function (id) { return document.getElementById(id); };
+  var st = {};
+
+  // Build step 1 questions
+  Q.forEach(function (item) {
+    var fs = document.createElement("fieldset"); fs.className = "q";
+    var lg = document.createElement("legend"); lg.textContent = item.q; fs.appendChild(lg);
+    var box = document.createElement("div"); box.className = "opts";
+    item.opts.forEach(function (o) {
+      var lab = document.createElement("label"); lab.className = "check";
+      var inp = document.createElement("input"); inp.type = "radio"; inp.name = item.id; inp.value = o[0];
+      lab.appendChild(inp); lab.appendChild(document.createTextNode(o[1])); box.appendChild(lab);
+    });
+    fs.appendChild(box); $("questions").appendChild(fs);
+  });
+  MODELS.filter(function (m) { return m[0] !== "custom"; }).forEach(function (m) { var o = document.createElement("option"); o.value = m[0]; o.textContent = m[1] + " ($" + m[2] + " / $" + m[3] + " per million tokens)"; $("model").appendChild(o); });
+  READY.forEach(function (r) {
+    var row = document.createElement("div"); row.className = "yn"; row.setAttribute("role", "group");
+    var p = document.createElement("p"); p.id = "r-" + r[0]; p.textContent = r[1]; var sm = document.createElement("small"); sm.textContent = r[2]; p.appendChild(sm);
+    row.setAttribute("aria-labelledby", p.id);
+    var seg = document.createElement("div"); seg.className = "seg";
+    [["2", "Yes"], ["1", "Planned"], ["0", "No"]].forEach(function (o) {
+      var lab = document.createElement("label"); var inp = document.createElement("input"); inp.type = "radio"; inp.name = r[0]; inp.value = o[0];
+      lab.appendChild(inp); lab.appendChild(document.createTextNode(o[1])); seg.appendChild(lab);
+    });
+    row.appendChild(p); row.appendChild(seg); $("ready").appendChild(row);
+  });
+  STEPS.forEach(function (name, i) {
+    var li = document.createElement("li"); var b = document.createElement("button"); b.type = "button"; b.textContent = (i + 1) + ". " + name;
+    b.addEventListener("click", function () { go(i); }); li.appendChild(b); $("nav").appendChild(li);
+  });
+
+  var TEXT = ["name", "goal", "done", "tools", "never", "ask", "owner", "stop", "model", "kind"];
+  function read() {
+    var s = { step: st.step || 0 };
+    Object.keys(DEF).forEach(function (k) {
+      if (k === "step") return;
+      var radios = document.querySelectorAll('input[type="radio"][name="' + k + '"]');
+      if (radios.length) { var c = document.querySelector('input[name="' + k + '"]:checked'); s[k] = c ? (READY.some(function (r) { return r[0] === k; }) ? +c.value : c.value) : DEF[k]; return; }
+      var el = $(k); if (!el) return;
+      s[k] = TEXT.indexOf(k) >= 0 ? el.value : (+el.value || 0);
+    });
+    return s;
+  }
+  function write(s) {
+    s = Object.assign({}, DEF, s);
+    Object.keys(s).forEach(function (k) {
+      var radios = document.querySelectorAll('input[type="radio"][name="' + k + '"]');
+      if (radios.length) { radios.forEach(function (r) { r.checked = s[k] !== null && String(r.value) === String(s[k]); }); return; }
+      var el = $(k); if (el) el.value = s[k];
+    });
+    st.step = s.step || 0;
+  }
+  function judge(s) {
+    var harm = +s.harm, check = +s.check, ex = +s.examples, priv = +s.private, pat = +s.pattern;
+    var why = [], risks = [], steps = [], v;
+    var keepShare = [0.3, 0.5, 0.9, 1][check];
+    if (s.kind === "physical") {
+      v = ["v-no", "Not an AI job", "AI can help with the paperwork around physical work, but not the work itself."];
+      why.push("The task happens in the physical world, where today’s AI tools can’t act.");
+      steps.push("Look at the admin around the task instead: scheduling, notes, write-ups. Run those through this check.");
+      keepShare = 1;
+    } else if (s.kind === "people") {
+      v = ["v-no", "Not yet: keep people in charge", "Use AI to organise information, never to make the call about a person."];
+      why.push("Decisions about people carry legal and fairness duties, and AI can repeat hidden bias in past decisions.");
+      risks.push("Discrimination claims and rules on automated decisions, such as NYC’s AEDT law, the Colorado AI Act and the EU AI Act.");
+      steps.push("Use AI only to summarise or organise documents, with a person reading the originals before any decision.");
+      keepShare = 0.9;
+    } else if (s.kind === "numbers") {
+      v = ["v-pilot", "Use regular software first", "Spreadsheets and reporting tools are exact. AI is good at explaining numbers, not producing them."];
+      why.push("Language models can get arithmetic wrong in ways that look right.");
+      steps.push("Automate the calculation with a spreadsheet, a query or a reporting tool.");
+      steps.push("Then use AI to write the plain-English commentary on the finished numbers.");
+      keepShare = Math.max(keepShare, 0.6);
+    } else if (check === 3 && harm >= 2) {
+      v = ["v-no", "Not yet", "Mistakes would be costly and nobody could reliably spot them."];
+      why.push("A wrong answer would matter, and you said a person couldn’t tell when it’s wrong.");
+      steps.push("First write down what a correct result looks like, so a person can check it in minutes.");
+      steps.push("Then run this check again.");
+    } else {
+      var score = 3 + ex + pat - harm - priv - check + (s.kind === "answers" ? -0.5 : 0);
+      if (harm === 3 && check >= 1) score = Math.min(score, 1);
+      if (score >= 3.5) v = ["v-go", "Yes: start this week", "A good fit. Let AI do the first draft and have a person glance over each result."];
+      else if (score >= 1.5) v = ["v-check", "Yes, with a person checking every result", "Worth doing, as long as nothing goes out without a person’s approval."];
+      else v = ["v-pilot", "Pilot it carefully first", "Try it on past examples before real work, and measure how often it’s right."];
+      if (s.kind === "text") why.push("Writing and summarising text is what today’s AI does best.");
+      if (s.kind === "docs") why.push("Pulling details out of documents is a strong fit, especially for forms that look alike.");
+      if (s.kind === "answers") why.push("Answering from your own information works well when the AI is given that information, rather than relying on what it remembers.");
+      why.push(["Checking takes seconds, so most of the time saved is real.", "Checking takes a few minutes, which still saves time on longer tasks.", "Checking takes as long as the work, so the savings are small.", "Nobody could easily spot a wrong result, which limits how much you can trust it."][check]);
+      if (ex === 2) why.push("You have plenty of good examples to show the AI what “good” looks like.");
+      if (ex === 0) why.push("There are no written examples of good work yet, so results will be less consistent.");
+      if (pat === 0) why.push("Every case is different, so expect more misses.");
+      steps.push("Collect 10 recent real examples, including a few hard ones.");
+      steps.push("Run them through an AI assistant with your best example attached, and compare its answers with what your team actually did.");
+      steps.push(score >= 3.5 ? "If at least 8 of 10 are right or need only small edits, use it on live work, with a person giving each result a quick check." : "Keep a person approving every result for the first month, and track how many need fixing.");
+    }
+    if (harm >= 2) risks.push("A wrong answer reaching a customer. Keep a person approving anything that goes out.");
+    if (priv >= 1) risks.push(priv === 2 ? "Sensitive records. Use a business AI plan that doesn’t train on your data, and check your legal and contract duties before you start." : "Customer or staff details. Use a business AI plan that doesn’t train on your data.");
+    if (check >= 2) risks.push("Checking eats the savings. Make the check easier with a clear checklist of what a correct result looks like.");
+    if (pat === 0) risks.push("Unusual cases. Tell the AI to flag when it isn’t sure, and send those to a person.");
+    if (!risks.length) risks.push("Over-trust. Spot-check a few results every week, even when things look fine.");
+    var hours = s.freq * s.mins * 52 / 60 * (1 - keepShare);
+    return { v: v, why: why, risks: risks, steps: steps, hours: hours, money: hours * s.rate, keep: keepShare };
+  }
+
+
+  function price(id) { return MODELS.filter(function (m) { return m[0] === id; })[0] || MODELS[2]; }
+  function runCost(s, m) { return s.calls * (s.tin * m[2] + s.tout * m[3]) / 1e6 * 1.1; }
+  var usd = function (n) { var a = Math.abs(n), f = a >= 100 ? 0 : a >= 1 ? 2 : 3; return (n < 0 ? "−$" : "$") + a.toLocaleString(undefined, { minimumFractionDigits: f, maximumFractionDigits: f }); };
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function lines(t) { return t.split(/\n|;\s*/).map(function (x) { return x.trim(); }).filter(Boolean); }
+
+  function compute(s) {
+    var j = judge(s);
+    var runs = Math.round(s.freq * 52 / 12);
+    var reviewMin = s.mins * j.keep;
+    var m = price(s.model);
+    var per = runCost(s, m), model = per * runs;
+    var value = Math.max(s.mins - reviewMin, 0) * s.rate / 60 * runs;
+    var net = value - model - s.fixed;
+    var costs = MODELS.filter(function (x) { return x[0] !== "custom"; }).map(function (x) { return runCost(s, x) * runs; });
+    var rs = READY.map(function (r) { return s[r[0]]; }), answered = rs.filter(function (v) { return v !== null; }).length;
+    var score = rs.reduce(function (a, v) { return a + (v || 0); }, 0);
+    var gates = (s.approval === 0 || s.access === 0 || s.tests === 0);
+    var level = !answered ? "Not assessed yet" : score >= 14 && !gates ? "Ready for real users, with monitoring" : score >= 9 && !gates ? "Ready for a small pilot with a person checking every result" : "Not ready yet: fix the items below first";
+    var fixes = READY.filter(function (r) { return s[r[0]] !== null && s[r[0]] < 2; }).sort(function (a, b) { return s[a[0]] - s[b[0]]; }).map(function (r) { return r[3]; });
+    return { j: j, runs: runs, reviewMin: reviewMin, m: m, per: per, model: model, value: value, net: net, lo: Math.min.apply(null, costs), hi: Math.max.apply(null, costs), score: score, answered: answered, level: level, fixes: fixes };
+  }
+
+  var last;
+  function render() {
+    var s = read(); s.step = st.step; var c = compute(s); last = { s: s, c: c };
+    var title = s.name.trim() || "Untitled task";
+    var h = [];
+    h.push("<h2>AI plan: " + esc(title) + "</h2>");
+    h.push('<p class="meta">' + new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }) + (s.owner ? " · Owner: " + esc(s.owner) : "") + "</p>");
+    h.push('<div class="live ' + c.j.v[0] + '"><strong>' + esc(c.j.v[1]) + ".</strong> " + esc(c.j.v[2]) + "</div>");
+    h.push('<div class="kpis"><div><span>Runs a month</span>' + c.runs.toLocaleString() + "</div><div><span>Model cost a month</span>" + usd(c.model) + "</div><div><span>Value a month</span>" + usd(c.value) + '</div><div><span>Net a month</span>' + usd(c.net) + "</div></div>");
+    h.push("<p>" + esc(c.m[1]) + " at " + usd(c.per) + " a run. Across 10 current models the same work costs " + usd(c.lo) + " to " + usd(c.hi) + " a month. " +
+      (c.net > 0 && s.build ? "Setup of " + usd(s.build) + " pays back in " + (s.build / c.net < 1 ? "under a month" : (s.build / c.net).toFixed(1) + " months") + "." : c.net <= 0 ? "At these numbers it does not pay for itself." : "") +
+      " A person still spends about " + Math.round(c.j.keep * 100) + "% of today’s time checking.</p>");
+    h.push("<h3>Why</h3><ul>" + c.j.why.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>");
+    h.push("<h3>Readiness: " + c.score + " / 16</h3><p>" + esc(c.level) + ".</p>");
+    if (c.fixes.length) h.push("<ol>" + c.fixes.slice(0, 4).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ol>");
+    var brief = [["Goal", s.goal], ["Done looks like", s.done], ["It may use", s.tools], ["It must never", s.never], ["Ask a person before", s.ask]].filter(function (x) { return x[1].trim(); });
+    h.push("<h3>The brief</h3>" + (brief.length ? "<pre>" + brief.map(function (x) { return x[0] + ": " + esc(x[1].trim()); }).join("\n") + "</pre>" : '<p class="hint">Fill in step 4.</p>'));
+    h.push("<h3>Risks to watch</h3><ul>" + c.j.risks.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>");
+    var plan = c.j.steps.slice();
+    plan.push("Run a " + s.weeks + "-week pilot. Each week, review " + s.sample + " results and record how many were accepted without edits. Target: " + s.target + "%.");
+    if (s.stop.trim()) plan.push("Stop the pilot if: " + s.stop.trim());
+    plan.push("At the end, decide with the numbers: expand, adjust, or stop.");
+    h.push("<h3>Next steps</h3><ol>" + plan.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ol>");
+    h.push('<p class="meta">Made with the free AI Adoption Kit at iggym.github.io/tools/ai-adoption-kit.html. Prices are list prices as of 9 Dec 2026.</p>');
+    $("plan").innerHTML = h.join("");
+    document.querySelectorAll(".step").forEach(function (el) { el.hidden = +el.dataset.step !== st.step; });
+    document.querySelectorAll("#nav button").forEach(function (b, i) { if (i === st.step) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); b.classList.toggle("done", stepDone(s, i)); });
+    $("prev").disabled = st.step === 0; $("next").textContent = st.step === 4 ? "Print or save PDF" : "Next →";
+    try { localStorage.setItem("ai-adoption-kit", JSON.stringify(s)); } catch (e) {}
+  }
+  function stepDone(s, i) {
+    return i === 0 ? !!s.name.trim() : i === 1 ? !!s.model : i === 2 ? READY.every(function (r) { return s[r[0]] !== null; }) : i === 3 ? !!(s.goal.trim() && s.done.trim()) : !!s.owner.trim();
+  }
+  function go(i) { st.step = Math.max(0, Math.min(4, i)); render(); var el = document.querySelector('.step[data-step="' + st.step + '"] h2'); if (el) { el.setAttribute("tabindex", "-1"); el.focus({ preventScroll: false }); } }
+  function text() { return $("plan").innerText; }
+  function encode(s) { return "#" + Object.keys(s).map(function (k) { return k + "=" + encodeURIComponent(s[k] === null ? "" : s[k]); }).join("&"); }
+  function decode() {
+    if (location.hash.length < 3) return null; var s = {};
+    location.hash.slice(1).split("&").forEach(function (kv) { var i = kv.indexOf("="); if (i < 1) return; var k = kv.slice(0, i), v = decodeURIComponent(kv.slice(i + 1)); if (!(k in DEF)) return;
+      s[k] = TEXT.indexOf(k) >= 0 || typeof DEF[k] === "string" ? v : v === "" ? null : +v; });
+    return s;
+  }
+  function flash(t) { $("status").textContent = t; setTimeout(function () { $("status").textContent = ""; }, 2500); }
+  function copy(t, msg) { if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { flash(msg); }, function () { flash("Copy failed"); }); }
+
+  var saved = null; try { saved = JSON.parse(localStorage.getItem("ai-adoption-kit")); } catch (e) {}
+  write(decode() || saved || DEF);
+  var prevKind = read().kind;
+  document.querySelector("main").addEventListener("input", function () { render(); });
+  document.querySelector("main").addEventListener("change", function (e) {
+    if (e.target.name === "kind" && e.target.value !== prevKind) { prevKind = e.target.value; var t = TOK[prevKind]; $("tin").value = t[0]; $("tout").value = t[1]; }
+    render();
+  });
+  $("prev").addEventListener("click", function () { go(st.step - 1); });
+  $("next").addEventListener("click", function () { if (st.step === 4) window.print(); else go(st.step + 1); });
+  $("example").addEventListener("click", function () { write(EX); prevKind = EX.kind; render(); });
+  $("reset").addEventListener("click", function () { write(DEF); history.replaceState(null, "", location.pathname); render(); });
+  $("print").addEventListener("click", function () { window.print(); });
+  $("copy").addEventListener("click", function () { copy(text(), "Plan copied"); });
+  $("link").addEventListener("click", function () { history.replaceState(null, "", encode(last.s)); copy(location.href, "Link copied"); });
+  render();
+})();
+  </script>
+  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bc1c0bc20ae642aaaed526b3de055796"}'></script><!-- End Cloudflare Web Analytics -->
+<script defer src="../assets/js/share.js?v=4.0.5.5"></script>
+</body>
+</html>
