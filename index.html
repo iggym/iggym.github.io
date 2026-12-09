@@ -53,7 +53,7 @@
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
         <a href="#writing">Writing</a>
-        <a href="#tools">Tools</a>
+        <a href="tools/">Toolbox</a>
         <a href="sites/">Sites</a>
         <a href="assets/resume/iggy-resume-2page.pdf">Résumé</a>
       </div>
@@ -147,7 +147,7 @@
         <li>
           <a href="#tools">
             <strong>Use a free tool</strong>
-            <span>Tidy up a prompt, build a test set, or plan an agent. Runs in your browser.</span>
+            <span>Claim a flight refund, brief an AI agent, or test a prompt. 23 free tools that run in your browser.</span>
           </a>
         </li>
         <li>
@@ -371,7 +371,7 @@
     <section id="tools" class="section" aria-labelledby="tools-title">
       <div class="section-head">
         <h2 id="tools-title"><span class="sec-num" aria-hidden="true">04</span>Tools</h2>
-        <p>Each tool is a single page you can use right away. Every card says where your text goes, so you can choose the ones that fit your privacy needs.</p>
+        <p>Free tools for technical and non-technical people alike. Each is a single page you can use right away, with no sign-up, and every card says where your text goes.</p>
       </div>
 
       <details class="explainer">
@@ -393,26 +393,58 @@
         <ul>
           <li><span class="tag tag-local">Stays on your device</span> Your text is processed in this browser tab and not sent anywhere.</li>
           <li><span class="tag tag-saved">Remembers your work</span> Saves to this browser’s storage so it’s there next visit. Clear your site data to remove it.</li>
-          <li><span class="tag tag-key">Needs your API key</span> Sends your prompt to OpenAI or Anthropic using a key you supply.</li>
-          <li><span class="tag tag-server">Sends text to a server</span> Your text goes to a server I run, which passes it to a hosted model.</li>
         </ul>
       </div>
 
-      <div class="filters" id="tool-filters" role="group" aria-label="Show tools that" hidden>
-        <span class="filters-label" aria-hidden="true">Show:</span>
-        <button type="button" data-filter="all" aria-pressed="true">All tools</button>
-        <button type="button" data-filter="tag-local" aria-pressed="false">Stay on your device</button>
-        <button type="button" data-filter="tag-key" aria-pressed="false">Use your API key</button>
-        <button type="button" data-filter="tag-server" aria-pressed="false">Send text to a server</button>
-        <span class="filters-count" id="filter-count" role="status"></span>
-      </div>
 
-      <h3 class="group-title">Improve a prompt</h3>
+      <h3 class="group-title">For everyday life and business</h3>
       <ul class="cards">
         <li class="card">
-          <div class="shot"><img class="shot-light" src="assets/img/tools/prompt-matrix-evaluator-light.jpg" alt="Screenshot of Prompt Matrix Evaluator scoring a prompt" width="600" height="375" loading="lazy" decoding="async"><img class="shot-dark" src="assets/img/tools/prompt-matrix-evaluator-dark.jpg" alt="Screenshot of Prompt Matrix Evaluator scoring a prompt" width="600" height="375" loading="lazy" decoding="async"></div>
-          <h4><a href="tools/prompt-matrix-evaluator.html">Prompt Matrix Evaluator</a></h4>
-          <p>Checks a prompt for a clear task, output format, length limit, audience, vague words, and contradictions, then cuts the filler and shows what that saves per month at your volume. A good first tool to try.</p>
+          <div class="shot shot-og"><img src="p/flight-refund-claim/og.jpg" alt="" width="600" height="315" loading="lazy" decoding="async"></div>
+          <h4><a href="p/flight-refund-claim/">Flight refund claim</a></h4>
+          <p>Flight cancelled or badly delayed? See what US DOT and EU rules say you may be owed, your deadline, and a claim letter.</p>
+          <p class="tags"><span class="tag tag-local">Stays on your device</span></p>
+        </li>
+        <li class="card">
+          <div class="shot shot-og"><img src="p/bank-outage-kit/og.jpg" alt="" width="600" height="315" loading="lazy" decoding="async"></div>
+          <h4><a href="p/bank-outage-kit/">Bank outage kit</a></h4>
+          <p>When your bank goes down: which bills are at risk, how much cash you can reach, and letters to get fees reversed.</p>
+          <p class="tags"><span class="tag tag-local">Stays on your device</span></p>
+        </li>
+        <li class="card">
+          <div class="shot shot-og"><img src="p/equity-deadline-clock/og.jpg" alt="" width="600" height="315" loading="lazy" decoding="async"></div>
+          <h4><a href="p/equity-deadline-clock/">Equity deadline clock</a></h4>
+          <p>Got startup equity? Date your 83(b) deadline, option exercise window and ISO cutoff, and add them to your calendar.</p>
+          <p class="tags"><span class="tag tag-local">Stays on your device</span></p>
+        </li>
+      </ul>
+      <h3 class="group-title">For working with AI agents</h3>
+      <ul class="cards">
+        <li class="card">
+          <div class="shot shot-og"><img src="p/small-task-ramp/og.jpg" alt="" width="600" height="315" loading="lazy" decoding="async"></div>
+          <h4><a href="p/small-task-ramp/">Small task ramp</a></h4>
+          <p>New to AI agents? List the jobs you do and get a four-week plan for what to hand off first.</p>
+          <p class="tags"><span class="tag tag-local">Stays on your device</span></p>
+        </li>
+        <li class="card">
+          <div class="shot shot-og"><img src="p/handoff-brief/og.jpg" alt="" width="600" height="315" loading="lazy" decoding="async"></div>
+          <h4><a href="p/handoff-brief/">Handoff brief</a></h4>
+          <p>Brief a bot like a teammate: goal, what done looks like, limits and approval points, scored for completeness.</p>
+          <p class="tags"><span class="tag tag-local">Stays on your device</span></p>
+        </li>
+        <li class="card">
+          <div class="shot shot-og"><img src="p/agent-work-receipt/og.jpg" alt="" width="600" height="315" loading="lazy" decoding="async"></div>
+          <h4><a href="p/agent-work-receipt/">Agent work receipt</a></h4>
+          <p>Don’t take “done” on faith. Record what the agent says it did, the proof, and how to undo it.</p>
+          <p class="tags"><span class="tag tag-local">Stays on your device</span></p>
+        </li>
+      </ul>
+      <h3 class="group-title">For engineers building AI systems</h3>
+      <ul class="cards">
+        <li class="card">
+          <div class="shot"><img class="shot-light" src="assets/img/tools/prompt-matrix-evaluator-light.jpg" alt="Screenshot of Prompt Workbench scoring a prompt" width="600" height="375" loading="lazy" decoding="async"><img class="shot-dark" src="assets/img/tools/prompt-matrix-evaluator-dark.jpg" alt="Screenshot of Prompt Workbench scoring a prompt" width="600" height="375" loading="lazy" decoding="async"></div>
+          <h4><a href="tools/prompt-matrix-evaluator.html">Prompt Workbench</a></h4>
+          <p>Three tabs in one tool. <strong>Check</strong> a prompt for a clear task, format, audience, vague words and contradictions, and see what cutting the filler saves. <strong>Compare</strong> two versions side by side. <strong>Reuse</strong> instruction profiles with variables. A good first tool to try.</p>
           <p class="tags"><span class="tag tag-local">Stays on your device</span> <span class="tag tag-saved">Remembers your work</span></p>
         </li>
         <li class="card">
@@ -422,59 +454,21 @@
           <p class="tags"><span class="tag tag-local">Stays on your device</span> <span class="tag tag-saved">Remembers your work</span></p>
         </li>
         <li class="card">
+          <div class="shot"><img class="shot-light" src="assets/img/tools/deterministic-agent-stateboard-light.jpg" alt="Screenshot of Agent Stateboard sketching agent steps" width="600" height="375" loading="lazy" decoding="async"><img class="shot-dark" src="assets/img/tools/deterministic-agent-stateboard-dark.jpg" alt="Screenshot of Agent Stateboard sketching agent steps" width="600" height="375" loading="lazy" decoding="async"></div>
+          <h4><a href="tools/deterministic-agent-stateboard.html">Agent Stateboard</a></h4>
+          <p>Sketch an AI agent as a fixed list of steps, each with a check and a limit on retries. Simulate failures, then export a spec, a diagram, or starter Python code.</p>
+          <p class="tags"><span class="tag tag-local">Stays on your device</span> <span class="tag tag-saved">Remembers your work</span></p>
+        </li>
+        <li class="card">
           <div class="shot"><img class="shot-light" src="assets/img/tools/context-extractor-light.jpg" alt="Screenshot of Context Extractor pulling goals and decisions from a chat" width="600" height="375" loading="lazy" decoding="async"><img class="shot-dark" src="assets/img/tools/context-extractor-dark.jpg" alt="Screenshot of Context Extractor pulling goals and decisions from a chat" width="600" height="375" loading="lazy" decoding="async"></div>
           <h4><a href="tools/context-extractor.html">Context Extractor</a></h4>
           <p>Paste a long chat or notes and get the goals, rules, decisions, open questions, and key facts. Untick or re-sort any item, then copy a ready-made handoff prompt for a fresh chat.</p>
           <p class="tags"><span class="tag tag-local">Stays on your device</span> <span class="tag tag-saved">Remembers your work</span></p>
         </li>
         <li class="card">
-          <div class="shot"><img class="shot-light" src="assets/img/tools/claude_context_engine_premium-light.jpg" alt="Screenshot of Claude Context Engine rewriting notes into a prompt" width="600" height="375" loading="lazy" decoding="async"><img class="shot-dark" src="assets/img/tools/claude_context_engine_premium-dark.jpg" alt="Screenshot of Claude Context Engine rewriting notes into a prompt" width="600" height="375" loading="lazy" decoding="async"></div>
-          <h4><a href="tools/claude_context_engine_premium.html">Claude Context Engine</a></h4>
-          <p>Rewrites messy logs, code, or notes into a tighter prompt using a hosted model. Secrets, emails, and phone numbers are masked before anything is sent, and you can preview exactly what goes out.</p>
-          <p class="tags"><span class="tag tag-server">Sends text to a server</span></p>
-        </li>
-      </ul>
-
-      <h3 class="group-title">Build, reuse, and compare prompts</h3>
-      <ul class="cards">
-        <li class="card">
-          <div class="shot"><img class="shot-light" src="assets/img/tools/context-engine-light.jpg" alt="Screenshot of Portable Context Engine with reusable instruction profiles" width="600" height="375" loading="lazy" decoding="async"><img class="shot-dark" src="assets/img/tools/context-engine-dark.jpg" alt="Screenshot of Portable Context Engine with reusable instruction profiles" width="600" height="375" loading="lazy" decoding="async"></div>
-          <h4><a href="tools/context-engine.html">Portable Context Engine</a></h4>
-          <p>Reusable instruction profiles with fill-in variables and defaults, six starter templates, and Markdown, XML, or plain-text output for any AI chat or system prompt.</p>
-          <p class="tags"><span class="tag tag-local">Stays on your device</span> <span class="tag tag-saved">Remembers your work</span></p>
-        </li>
-        <li class="card">
-          <div class="shot"><img class="shot-light" src="assets/img/tools/token-conscious-diff-stager-light.jpg" alt="Screenshot of Prompt Diff and Stager comparing two prompt versions" width="600" height="375" loading="lazy" decoding="async"><img class="shot-dark" src="assets/img/tools/token-conscious-diff-stager-dark.jpg" alt="Screenshot of Prompt Diff and Stager comparing two prompt versions" width="600" height="375" loading="lazy" decoding="async"></div>
-          <h4><a href="tools/token-conscious-diff-stager.html">Prompt Diff &amp; Stager</a></h4>
-          <p>Compare two prompt versions inline or side by side, fill in placeholders, and keep snapshots you can export, import, and roll back to.</p>
-          <p class="tags"><span class="tag tag-local">Stays on your device</span> <span class="tag tag-saved">Remembers your work</span></p>
-        </li>
-        <li class="card">
-          <div class="shot"><img class="shot-light" src="assets/img/tools/nanobanana-json-compiler-light.jpg" alt="Screenshot of NanoBanana Compiler showing an architecture diagram" width="600" height="375" loading="lazy" decoding="async"><img class="shot-dark" src="assets/img/tools/nanobanana-json-compiler-dark.jpg" alt="Screenshot of NanoBanana Compiler showing an architecture diagram" width="600" height="375" loading="lazy" decoding="async"></div>
-          <h4><a href="tools/nanobanana-json-compiler.html">NanoBanana Compiler</a></h4>
-          <p>Describe components and connections to get a live architecture diagram. Download it as SVG, paste Mermaid into your docs, or copy a prompt for an image model.</p>
-          <p class="tags"><span class="tag tag-local">Stays on your device</span> <span class="tag tag-saved">Remembers your work</span></p>
-        </li>
-        <li class="card">
-          <div class="shot"><img class="shot-light" src="assets/img/tools/ai-aggregator-light.jpg" alt="Screenshot of Multi-Model Workspace comparing model answers" width="600" height="375" loading="lazy" decoding="async"><img class="shot-dark" src="assets/img/tools/ai-aggregator-dark.jpg" alt="Screenshot of Multi-Model Workspace comparing model answers" width="600" height="375" loading="lazy" decoding="async"></div>
-          <h4><a href="tools/ai-aggregator.html">Multi-Model Workspace</a></h4>
-          <p>Ask OpenAI and Anthropic models the same question side by side, with follow-ups, a shared system prompt, response times, token counts, and a Markdown export.</p>
-          <p class="tags"><span class="tag tag-key">Needs your API key</span></p>
-        </li>
-      </ul>
-
-      <h3 class="group-title">Plan and design AI systems</h3>
-      <ul class="cards">
-        <li class="card">
           <div class="shot"><img class="shot-light" src="assets/img/tools/context-window-optimizer-light.jpg" alt="Screenshot of Context Window Optimizer budgeting a request" width="600" height="375" loading="lazy" decoding="async"><img class="shot-dark" src="assets/img/tools/context-window-optimizer-dark.jpg" alt="Screenshot of Context Window Optimizer budgeting a request" width="600" height="375" loading="lazy" decoding="async"></div>
           <h4><a href="tools/context-window-optimizer.html">Context Window Optimizer</a></h4>
           <p>Plan how much text fits in one request. Budget each part of the prompt, check there’s room for the reply, see the monthly cost, and find what to cut first.</p>
-          <p class="tags"><span class="tag tag-local">Stays on your device</span> <span class="tag tag-saved">Remembers your work</span></p>
-        </li>
-        <li class="card">
-          <div class="shot"><img class="shot-light" src="assets/img/tools/deterministic-agent-stateboard-light.jpg" alt="Screenshot of Agent Stateboard sketching agent steps" width="600" height="375" loading="lazy" decoding="async"><img class="shot-dark" src="assets/img/tools/deterministic-agent-stateboard-dark.jpg" alt="Screenshot of Agent Stateboard sketching agent steps" width="600" height="375" loading="lazy" decoding="async"></div>
-          <h4><a href="tools/deterministic-agent-stateboard.html">Agent Stateboard</a></h4>
-          <p>Sketch an AI agent as a fixed list of steps, each with a check and a limit on retries. Simulate failures, then export a spec, a diagram, or starter Python code.</p>
           <p class="tags"><span class="tag tag-local">Stays on your device</span> <span class="tag tag-saved">Remembers your work</span></p>
         </li>
         <li class="card">
@@ -484,6 +478,7 @@
           <p class="tags"><span class="tag tag-local">Stays on your device</span> <span class="tag tag-saved">Remembers your work</span></p>
         </li>
       </ul>
+      <p class="site-more"><a class="button button-quiet" href="tools/">Open the full Toolbox: 23 free tools <span aria-hidden="true">→</span></a></p>
     </section>
 
     <section id="writing" class="section" aria-labelledby="writing-title">

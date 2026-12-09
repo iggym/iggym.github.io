@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://tally.so; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://tally.so; frame-src https://tally.so; object-src 'none'; base-uri 'self'; form-action 'self' https://tally.so">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tools — Iggy Mwangi</title>
-  <meta name="description" content="Eleven browser tools by Iggy Mwangi for prompts, evals, context, and agent workflows. This is the HTML index for /tools/.">
+  <title>Toolbox — free tools by Iggy Mwangi</title>
+  <meta name="description" content="23 free browser tools by Iggy Mwangi: flight refunds, bank outages, equity deadlines, AI agent handoffs, prompts, evals and agent workflows. No sign-up.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://iggym.github.io/tools/">
-  <meta property="og:title" content="Tools — Iggy Mwangi">
-  <meta property="og:description" content="Eleven browser tools for prompts, evals, context, and agent workflows.">
+  <meta property="og:title" content="Toolbox — free tools by Iggy Mwangi">
+  <meta property="og:description" content="23 free browser tools for everyday money and outage problems, working with AI agents, and building AI systems.">
   <meta property="og:image" content="https://iggym.github.io/assets/img/social-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="color-scheme" content="light dark">
@@ -23,6 +23,13 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
   <script defer src="../assets/js/sw-register.js"></script>
+  <style>
+    .tb-jump{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.5rem}.tb-jump a{border:1px solid var(--line-strong,#bbb);border-radius:999px;padding:.3rem .8rem;text-decoration:none;color:inherit;font-weight:600;font-size:.92rem}
+    .tool-main section{margin:2rem 0}.tb-intro{color:var(--muted);margin:.2rem 0 1rem}
+    .tb-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:.8rem}
+    .tb-grid a{display:flex;flex-direction:column;gap:.35rem;height:100%;box-sizing:border-box;padding:.9rem 1rem;border:1px solid var(--line,#ddd);border-radius:12px;text-decoration:none;color:inherit;background:var(--bg-raise,transparent)}
+    .tb-grid a:hover,.tb-grid a:focus-visible{border-color:var(--accent,currentColor)}.tb-grid span{color:var(--muted);font-size:.95rem;line-height:1.45}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
@@ -42,22 +49,51 @@
     </div>
   </header>
   <main id="main" class="tool-main" tabindex="-1">
-    <h1>Tools</h1>
-    <p class="lede">Eleven single-page tools. Each one says where your text goes. The homepage shows the same list with screenshots.</p>
-    <ul class="rows">
-      <li><a href="prompt-matrix-evaluator.html">Prompt Matrix Evaluator</a></li>
-      <li><a href="eval-set-builder.html">Eval Set Builder</a></li>
-      <li><a href="context-extractor.html">Context Extractor</a></li>
-      <li><a href="claude_context_engine_premium.html">Claude Context Engine</a></li>
-      <li><a href="context-engine.html">Portable Context Engine</a></li>
-      <li><a href="token-conscious-diff-stager.html">Prompt Diff &amp; Stager</a></li>
-      <li><a href="nanobanana-json-compiler.html">NanoBanana Compiler</a></li>
-      <li><a href="ai-aggregator.html">Multi-Model Workspace</a></li>
-      <li><a href="context-window-optimizer.html">Context Window Optimizer</a></li>
-      <li><a href="deterministic-agent-stateboard.html">Agent Stateboard</a></li>
-      <li><a href="agentic-backpressure-throttle.html">Rate Limit Planner</a></li>
-    </ul>
-    <p><a href="../#tools">Open the annotated list on the homepage</a></p>
+    <h1>Toolbox</h1>
+    <p class="lede">Free tools that run in your browser. Nothing to install, no sign-up, and your text stays on your device unless a tool says otherwise. Start with the section that fits you.</p>
+    <nav class="tb-jump" aria-label="Toolbox sections"><a href="#everyday">For everyday life and business</a><a href="#agents">For working with AI agents</a><a href="#engineers">For engineers</a></nav>
+    <section aria-labelledby="everyday">
+      <h2 id="everyday">For everyday life and business</h2>
+      <p class="tb-intro">No technical background needed. Money, deadlines and outages, worked out for you.</p>
+      <ul class="tb-grid">
+      <li><a href="../p/flight-refund-claim/"><strong>Flight refund claim</strong><span>Flight cancelled or badly delayed? See what US DOT and EU rules say you may be owed, your deadline, and a claim letter.</span></a></li>
+      <li><a href="../p/bank-outage-kit/"><strong>Bank outage kit</strong><span>When your bank goes down: which bills are at risk, how much cash you can reach, and letters to get fees reversed.</span></a></li>
+      <li><a href="../p/equity-deadline-clock/"><strong>Equity deadline clock</strong><span>Got startup equity? Date your 83(b) deadline, option exercise window and ISO cutoff, and add them to your calendar.</span></a></li>
+      <li><a href="../p/safe-ownership-map/"><strong>SAFE ownership map</strong><span>Founders: see who owns what after your SAFEs convert in a priced round. Export the cap table as CSV.</span></a></li>
+      <li><a href="../p/outage-cost-clock/"><strong>Outage cost clock</strong><span>Small business hit by an outage? Check whether it’s them or you, count what it cost, and request a service credit.</span></a></li>
+      <li><a href="../p/downtime-budget/"><strong>Downtime budget</strong><span>What your 99.9% uptime promise really allows, which SLA credit you’ve earned, and a claim letter.</span></a></li>
+      <li><a href="../p/trados-payout/"><strong>Who gets paid in a startup sale</strong><span>Step through a real $60M sale where common stockholders got $0, and see why the payout order matters.</span></a></li>
+      <li><a href="../p/script-blast-radius/"><strong>Script blast radius</strong><span>Paste your web page’s HTML and see every outside company that can run code on it, plus a starter security policy.</span></a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="agents">
+      <h2 id="agents">For working with AI agents</h2>
+      <p class="tb-intro">For anyone starting to hand real work to an AI agent: what to delegate, how to brief it, and how to check its work.</p>
+      <ul class="tb-grid">
+      <li><a href="../p/small-task-ramp/"><strong>Small task ramp</strong><span>New to AI agents? List the jobs you do and get a four-week plan for what to hand off first.</span></a></li>
+      <li><a href="../p/handoff-brief/"><strong>Handoff brief</strong><span>Brief a bot like a teammate: goal, what done looks like, limits and approval points, scored for completeness.</span></a></li>
+      <li><a href="../p/agent-work-receipt/"><strong>Agent work receipt</strong><span>Don’t take “done” on faith. Record what the agent says it did, the proof, and how to undo it.</span></a></li>
+      <li><a href="../p/agent-access-map/"><strong>Agent access map</strong><span>List the accounts a bot would sign into and get the riskiest ranked, with a least-privilege checklist.</span></a></li>
+      <li><a href="../p/read-it-to-me/"><strong>Read it to me</strong><span>Turn a long agent report into labelled decisions, dates and money, read aloud, with an action checklist.</span></a></li>
+      <li><a href="../p/agent-usage-pace/"><strong>Agent usage pace</strong><span>Two readings of your weekly usage meter tell you whether you’ll run out before the reset.</span></a></li>
+      <li><a href="../p/agent-sandbox-bill/"><strong>Agent sandbox bill</strong><span>Break down what an AI agent sandbox costs: CPU, memory and idle time.</span></a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="engineers">
+      <h2 id="engineers">For engineers</h2>
+      <p class="tb-intro">For people building AI systems: prompts, evals, context, agent workflows and capacity.</p>
+      <ul class="tb-grid">
+      <li><a href="../tools/prompt-matrix-evaluator.html"><strong>Prompt Workbench</strong><span>Check a prompt for gaps and filler, compare versions side by side, and save reusable instruction profiles. Three tabs, one tool.</span></a></li>
+      <li><a href="../tools/eval-set-builder.html"><strong>Eval Set Builder</strong><span>Turn a prompt into a test set with checks, paste outputs, and export to JSON Lines, promptfoo or pytest.</span></a></li>
+      <li><a href="../tools/deterministic-agent-stateboard.html"><strong>Agent Stateboard</strong><span>Design an agent as fixed steps with checks and retry limits, simulate failures, export a spec or Python.</span></a></li>
+      <li><a href="../tools/context-extractor.html"><strong>Context Extractor</strong><span>Turn a long chat into goals, rules, decisions and open questions, then hand it off to a fresh chat.</span></a></li>
+      <li><a href="../tools/context-window-optimizer.html"><strong>Context Window Optimizer</strong><span>Budget each part of a request, check it fits, see the monthly cost and what to cut first.</span></a></li>
+      <li><a href="../tools/agentic-backpressure-throttle.html"><strong>Rate Limit Planner</strong><span>Check your traffic against API rate limits, keep urgent requests fast, and see how long a backlog takes to clear.</span></a></li>
+      <li><a href="../tools/nanobanana-json-compiler.html"><strong>Architecture Diagram Builder</strong><span>Describe components and connections, get a live diagram, and export SVG or Mermaid.</span></a></li>
+      <li><a href="../p/quorum-failover/"><strong>Quorum failover</strong><span>Place database nodes in zones, knock them out, and see exactly when writes freeze.</span></a></li>
+      </ul>
+    </section>
+    <p>Built by Iggy Mwangi, an AI systems architect. Need one of these for your team, or a tool that doesn’t exist yet? <a href="https://www.linkedin.com/in/iggym" rel="noopener">Message me on LinkedIn</a>.</p>
   </main>
   <script defer src="../assets/js/theme.js?v=4.0.5.5"></script>
   <script defer src="../assets/js/site-map.js?v=4.0.5.5"></script>
