@@ -199,5 +199,6 @@ if(!RENDER && !document.documentElement.classList.contains('og')){
 setTime(0);
 Promise.race([(document.fonts&&document.fonts.ready)||Promise.resolve(),new Promise(r=>setTimeout(r,800))]).then(()=>{fit();window.__ready=true;if(!RENDER)play();});
 </script>
+<script defer src="../../assets/js/share.js?v=4.0.5.5"></script>
 </body>
 </html>
