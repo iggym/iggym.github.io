@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://tally.so; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://tally.so; frame-src https://tally.so; object-src 'none'; base-uri 'self'; form-action 'self' https://tally.so">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Price Watch — Iggy Mwangi</title>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://iggym.github.io/tools/ai-price-watch.html">
+  <meta property="og:title" content="AI Price Watch — Iggy Mwangi">
+  <meta property="og:description" content="List prices for Claude, GPT and Gemini models per million tokens, the cost of 1,000 typical requests, and upcoming price changes, with sources and an RSS feed. Updated as prices change.">
+  <meta property="og:image" content="https://iggym.github.io/assets/img/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://iggym.github.io/assets/img/social-card.png">
+  <meta name="description" content="List prices for Claude, GPT and Gemini models per million tokens, the cost of 1,000 typical requests, and upcoming price changes, with sources and an RSS feed. Updated as prices change.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f8f7f4">
+  <script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/source-sans-3-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/fraunces-normal-300-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/dm-mono-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/fonts.css?v=4.0.5.5">
+  <link rel="stylesheet" href="../assets/css/tool.css?v=4.0.5.5">
+  <link rel="stylesheet" href="../assets/css/site-map.css?v=4.0.5.5">
+  <style>
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    th, td { text-align: left; padding: 0.5rem 0.55rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+    td.n, th.n { text-align: right; font-family: var(--mono); white-space: nowrap; }
+    td small { display: block; color: var(--warn); font-size: 0.85rem; }
+    .filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.8rem; }
+    .changes { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
+    .changes li { border: 1px solid var(--line); border-radius: 0.7rem; padding: 0.7rem 0.9rem; background: var(--bg); }
+    .changes time { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); }
+    .changes .soon { border-color: var(--warn); background: var(--warn-bg); }
+    .changes strong { display: block; margin: 0.15rem 0; }
+    .changes p { margin: 0; color: var(--muted); }
+    .wide { overflow-x: auto; }
+  </style>
+  <link rel="canonical" href="https://iggym.github.io/tools/ai-price-watch.html">
+  <link rel="alternate" type="application/atom+xml" title="AI Price Watch" href="ai-price-watch.xml">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AI Price Watch", "description": "List prices for Claude, GPT and Gemini models per million tokens, the cost of 1,000 typical requests, and upcoming price changes, with sources and an RSS feed. Updated as prices change.", "url": "https://iggym.github.io/tools/ai-price-watch.html", "applicationCategory": "BrowserApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Iggy Mwangi"}}</script>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+  <script defer src="../assets/js/sw-register.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="tool-top">
+    <a href="../#tools">← All tools</a>
+    <div class="top-right">
+      <a class="site" href="../">Iggy Mwangi</a>
+      <button type="button" class="site-map-btn" data-site-map hidden>
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>
+        <span class="sm-btn-label">Explore</span>
+      </button>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" hidden>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        <span class="sr-only">Dark mode</span>
+      </button>
+    </div>
+  </header>
+
+
+  <main id="main" class="tool-main" tabindex="-1">
+    <div class="tool-intro">
+      <h1>AI Price Watch</h1>
+      <p class="lede">List prices for the main Claude, GPT and Gemini models in one table, with the changes coming up so your budget isn’t surprised. Updated as prices change. The cost calculators on this site read from the same list.</p>
+      <p class="meta">Prices as of <time id="asof" datetime="2026-12-09">9 Dec 2026</time> · <a href="ai-price-watch.xml">Follow changes by RSS</a></p>
+    </div>
+    <div class="grid-2">
+      <section class="panel" aria-labelledby="t-title">
+        <h2 id="t-title" class="panel-title">Prices per million tokens</h2>
+        <p class="hint">Sorted by the cost of 1,000 typical requests (2,000 tokens in, 500 out, which is about a page and a half in and a third of a page out). Standard tier. Batch and caching discounts are extra.</p>
+        <div class="filters" role="group" aria-label="Show provider" id="filters">
+          <button type="button" class="btn btn-small" aria-pressed="true" data-p="all">All</button>
+          <button type="button" class="btn btn-quiet btn-small" aria-pressed="false" data-p="Anthropic">Anthropic</button>
+          <button type="button" class="btn btn-quiet btn-small" aria-pressed="false" data-p="OpenAI">OpenAI</button>
+          <button type="button" class="btn btn-quiet btn-small" aria-pressed="false" data-p="Google">Google</button>
+        </div>
+        <div class="wide">
+          <table>
+            <thead><tr><th>Model</th><th>Tier</th><th class="n">Input</th><th class="n">Output</th><th class="n">1,000 requests</th></tr></thead>
+            <tbody id="rows"><tr data-p="Anthropic"><td>Claude Haiku 5.5<small>Higher rates above 100K-token prompts</small></td><td>Small</td><td class="n">$0.10</td><td class="n">$0.50</td><td class="n">$0.45</td></tr>
+              <tr data-p="OpenAI"><td>GPT-6 Luna<small></small></td><td>Small</td><td class="n">$0.10</td><td class="n">$0.50</td><td class="n">$0.45</td></tr>
+              <tr data-p="Google"><td>Gemini 3.5 Flash-Lite<small></small></td><td>Small</td><td class="n">$0.30</td><td class="n">$2.50</td><td class="n">$1.85</td></tr>
+              <tr data-p="Google"><td>Gemini 3.8 Flash<small>Doubles to $1.50 / $7.50 on 1 Jan 2027</small></td><td>Small</td><td class="n">$0.75</td><td class="n">$3.75</td><td class="n">$3.38</td></tr>
+              <tr data-p="OpenAI"><td>GPT-5.4 Mini<small></small></td><td>Small</td><td class="n">$0.75</td><td class="n">$4.50</td><td class="n">$3.75</td></tr>
+              <tr data-p="Google"><td>Gemini 4 Hydrogen<small></small></td><td>Mid</td><td class="n">$1.50</td><td class="n">$7.50</td><td class="n">$6.75</td></tr>
+              <tr data-p="Anthropic"><td>Claude Sonnet 5.5<small></small></td><td>Mid</td><td class="n">$2.00</td><td class="n">$10.00</td><td class="n">$9.00</td></tr>
+              <tr data-p="OpenAI"><td>GPT-6.2 Sol<small></small></td><td>Mid</td><td class="n">$2.00</td><td class="n">$10.00</td><td class="n">$9.00</td></tr>
+              <tr data-p="Google"><td>Gemini 4 Neon<small></small></td><td>Mid</td><td class="n">$3.00</td><td class="n">$15.00</td><td class="n">$13.50</td></tr>
+              <tr data-p="Anthropic"><td>Claude Opus 5.5<small></small></td><td>Top</td><td class="n">$4.00</td><td class="n">$20.00</td><td class="n">$18.00</td></tr>
+              <tr data-p="Google"><td>Gemini 4 Carbon<small></small></td><td>Top</td><td class="n">$4.00</td><td class="n">$20.00</td><td class="n">$18.00</td></tr>
+              <tr data-p="Anthropic"><td>Claude Fable 5.2<small></small></td><td>Top</td><td class="n">$8.00</td><td class="n">$40.00</td><td class="n">$36.00</td></tr>
+              <tr data-p="OpenAI"><td>GPT-6.2 Astra<small></small></td><td>Top</td><td class="n">$8.00</td><td class="n">$40.00</td><td class="n">$36.00</td></tr></tbody>
+          </table>
+        </div>
+        <p class="hint" style="margin-top:0.8rem">Sources, opened on the as-of date: <a href="https://costgoat.com/pricing/claude-api" rel="noopener">Claude API pricing (costgoat.com)</a>, <a href="https://costgoat.com/pricing/openai-api" rel="noopener">OpenAI API pricing (costgoat.com)</a>, <a href="https://www.maximem.ai/blog/gemini-api-pricing-2026" rel="noopener">Gemini API pricing 2026 (maximem.ai)</a>. Your contract price may differ; check the provider before you budget.</p>
+      </section>
+      <div class="stack">
+        <section class="panel" aria-labelledby="c-title">
+          <h2 id="c-title" class="panel-title">Changes, upcoming and recent</h2>
+          <ul class="changes"><li class="soon"><time datetime="2027-01-22">Coming 22 Jan 2027</time> · Anthropic<strong>Claude Opus 4.5 retires</strong><p>Move workloads to Claude Opus 5.5 ($4 / $20), which is cheaper than Opus 4.5 ($5 / $25).</p></li>
+            <li class="soon"><time datetime="2027-01-01">Coming 1 Jan 2027</time> · Google<strong>Gemini 3.8 Flash and 3.6 Flash prices double</strong><p>From $0.75 / $3.75 to $1.50 / $7.50 per million tokens. A Flash-heavy workload costs twice as much from this date.</p></li>
+            <li><time datetime="2026-12-01">1 Dec 2026</time> · Google<strong>Gemini 4 Carbon and Argon leave introductory pricing</strong><p>From $2 / $10 to $4 / $20 per million tokens.</p></li>
+            <li><time datetime="2026-12-01">1 Dec 2026</time> · Google<strong>Old Gemini 2.5 model names now route to newer models</strong><p>gemini-2.5-pro requests are served and billed as Gemini 3.8 Flash; gemini-2.5-flash as Gemini 3.5 Flash-Lite.</p></li></ul>
+        </section>
+        <section class="panel" aria-labelledby="u-title">
+          <h2 id="u-title" class="panel-title">Use these prices</h2>
+          <ul>
+            <li><a href="agent-cost-roi.html">AI agent cost &amp; ROI calculator</a>: price your own agent on every model.</li>
+            <li><a href="ai-adoption-kit.html">AI Adoption Kit</a>: a one-page plan, including monthly cost.</li>
+            <li><a href="context-window-optimizer.html">Context Window Optimizer</a>: how much fits in one request.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="tool-foot">
+    <p>This page is static: nothing you do here is recorded. Prices come from the public price trackers listed under the table, and are not a quote.</p>
+    <p>Found a problem? <a href="https://github.com/iggym/iggym.github.io/issues" rel="noopener">Open an issue on GitHub</a>.</p>
+    <p>Page views are counted by Cloudflare Web Analytics. It never receives what you type.</p>
+  </footer>
+
+  <script src="../assets/js/theme.js?v=4.0.5.5"></script>
+  <script defer src="../assets/js/site-map.js?v=4.0.5.5"></script>
+  <script>
+(function () {
+  "use strict";
+  var btns = document.querySelectorAll("#filters button");
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      btns.forEach(function (x) { var on = x === b; x.setAttribute("aria-pressed", on); x.className = "btn btn-small" + (on ? "" : " btn-quiet"); });
+      document.querySelectorAll("#rows tr").forEach(function (tr) { tr.hidden = b.dataset.p !== "all" && tr.dataset.p !== b.dataset.p; });
+    });
+  });
+})();
+  </script>
+  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bc1c0bc20ae642aaaed526b3de055796"}'></script><!-- End Cloudflare Web Analytics -->
+<script defer src="../assets/js/share.js?v=4.0.5.5"></script>
+</body>
+</html>

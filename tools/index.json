@@ -12,6 +12,18 @@
     "date": "2026-12-09"
   },
   {
+    "id": "ai-price-watch",
+    "title": "AI Price Watch",
+    "description": "List prices for Claude, GPT and Gemini models, the cost of 1,000 typical requests, and upcoming price changes, with an RSS feed.",
+    "tags": [
+      "AI adoption",
+      "Cost"
+    ],
+    "url": "tools/ai-price-watch.html",
+    "featured": true,
+    "date": "2026-12-09"
+  },
+  {
     "id": "agent-readiness",
     "title": "Agent readiness scorecard",
     "description": "16 questions on scope, access, testing and operations. Get a score, your readiness level and the five fixes that matter most.",

@@ -73,7 +73,7 @@
           <li><strong>Model cost per run</strong> = model calls × (input tokens × input price + output tokens × output price) × (1 + retry rate). Cached input is billed at 10% of the input price, which is typical for prompt caching.</li>
           <li><strong>Value per run</strong> = (minutes a person saves − minutes a person spends reviewing) × hourly cost ÷ 60.</li>
           <li><strong>Net per month</strong> = runs × (value − model cost) − fixed monthly costs. Payback = build cost ÷ net per month.</li>
-          <li>Prices are list prices per million tokens as of 9 December 2026, from public price trackers. They change often and your contract may differ, so check your provider’s pricing page. You can type your own prices with “Custom”.</li>
+          <li>Prices are list prices per million tokens as of <span data-asof>9 Dec 2026</span>, from public price trackers. The <a href="ai-price-watch.html">AI Price Watch</a> lists them with sources and upcoming changes. They change often and your contract may differ, so check your provider’s pricing page. You can type your own prices with “Custom”.</li>
           <li>Not sure about tokens? A token is about ¾ of an English word, so a one-page email is about 500 tokens.</li>
         </ul>
       </details>
@@ -146,7 +146,7 @@
   </main>
 
   <footer class="tool-foot">
-    <p>Everything is calculated in this browser tab. Your last inputs are saved in this browser. Prices are list prices as of 9 December 2026 and are not a quote: check your provider before you budget.</p>
+    <p>Everything is calculated in this browser tab. Your last inputs are saved in this browser. Prices are list prices as of <span data-asof>9 Dec 2026</span> and are not a quote: check your provider before you budget.</p>
     <p>Found a problem? <a href="https://github.com/iggym/iggym.github.io/issues" rel="noopener">Open an issue on GitHub</a>.</p>
     <p>Page views are counted by Cloudflare Web Analytics. It never receives what you type.</p>
   </footer>
@@ -179,6 +179,13 @@
   var KEYS = ["model", "pin", "pout", "runs", "calls", "tin", "tout", "cache", "retry", "saved", "review", "rate", "fixed", "build"];
   var $ = function (id) { return document.getElementById(id); };
   var sel = $("model");
+  function rebuildModels() {
+    var cur = sel.value; sel.innerHTML = "";
+    MODELS.forEach(function (m) { var o = document.createElement("option"); o.value = m[0]; o.textContent = m[0] === "custom" ? m[1] : m[1] + "  ($" + m[2] + " / $" + m[3] + ")"; sel.appendChild(o); });
+    if (cur && MODELS.some(function (m) { return m[0] === cur; })) sel.value = cur;
+    else if (cur) { sel.value = "claude-sonnet-5-5"; }
+    if (sel.value !== "custom" && $("pin")) { $("pin").value = price(sel.value)[2]; $("pout").value = price(sel.value)[3]; }
+  }
   MODELS.forEach(function (m) { var o = document.createElement("option"); o.value = m[0]; o.textContent = m[0] === "custom" ? m[1] : m[1] + "  ($" + m[2] + " / $" + m[3] + ")"; sel.appendChild(o); });
   Object.keys(PRESETS).forEach(function (name) {
     var b = document.createElement("button"); b.type = "button"; b.className = "btn btn-quiet btn-small"; b.textContent = name;
@@ -246,7 +253,7 @@
       "Model cost: " + usd(l.per) + " per run, " + usd(l.model, 0) + " a month.",
       "Value of time saved: " + usd(l.value, 0) + " a month (" + Math.round(l.hours) + " hours).",
       "Net: " + usd(l.net, 0) + " a month after " + usd(l.s.fixed, 0) + " other costs. Payback on " + usd(l.s.build, 0) + " build: " + $("payback").textContent + ".",
-      "", "List prices as of 9 Dec 2026. Made with " + location.href.split("#")[0]].join("\n");
+      "", "List prices as of " + ASOF + ". Made with " + location.href.split("#")[0]].join("\n");
   }
   function encode(s) { return "#" + KEYS.map(function (k) { return k + "=" + encodeURIComponent(s[k]); }).join("&"); }
   function decode() {
@@ -262,6 +269,20 @@
   document.querySelector("main").addEventListener("input", render);
   $("copy").addEventListener("click", function () { copy(summary(), "Summary copied"); });
   $("link").addEventListener("click", function () { var h = encode(last.s); history.replaceState(null, "", h); copy(location.href, "Link copied"); });
+
+  // Prices: the list above is the fallback; assets/data/model-prices.json is the source of truth (also used by the Price Watch).
+  var ASOF = "9 Dec 2026";
+  function fmtDate(iso) { var d = new Date(iso + "T12:00:00"); return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); }
+  fetch("../assets/data/model-prices.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || !d.models || !d.models.length) return;
+    var custom = MODELS.filter(function (m) { return m[0] === "custom"; });
+    var list = d.models.map(function (m) { return [m.id, m.name, m.in, m.out]; });
+    MODELS.splice.apply(MODELS, [0, MODELS.length].concat(list, custom));
+    ASOF = fmtDate(d.as_of);
+    document.querySelectorAll("[data-asof]").forEach(function (el) { el.textContent = ASOF; });
+    if (typeof rebuildModels === "function") rebuildModels();
+    render();
+  }).catch(function () {});
   render();
 })();
   </script>

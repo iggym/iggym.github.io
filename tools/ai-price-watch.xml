@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>AI Price Watch: model price changes</title>
+  <link href="https://iggym.github.io/tools/ai-price-watch.html"/>
+  <link rel="self" href="https://iggym.github.io/tools/ai-price-watch.xml"/>
+  <id>https://iggym.github.io/tools/ai-price-watch.html</id>
+  <updated>2026-12-09T12:00:00Z</updated>
+  <author><name>Iggy Mwangi</name></author>
+  <entry>
+    <title>Anthropic: Claude Opus 4.5 retires (22 Jan 2027)</title>
+    <id>https://iggym.github.io/tools/ai-price-watch.html#2027-01-22-claude-opus-4-5-retires</id>
+    <link href="https://iggym.github.io/tools/ai-price-watch.html"/>
+    <updated>2026-12-09T12:00:00Z</updated>
+    <summary>Move workloads to Claude Opus 5.5 ($4 / $20), which is cheaper than Opus 4.5 ($5 / $25).</summary>
+  </entry>
+  <entry>
+    <title>Google: Gemini 3.8 Flash and 3.6 Flash prices double (1 Jan 2027)</title>
+    <id>https://iggym.github.io/tools/ai-price-watch.html#2027-01-01-gemini-3-8-flash-and-3-6-flash-prices-double</id>
+    <link href="https://iggym.github.io/tools/ai-price-watch.html"/>
+    <updated>2026-12-09T12:00:00Z</updated>
+    <summary>From $0.75 / $3.75 to $1.50 / $7.50 per million tokens. A Flash-heavy workload costs twice as much from this date.</summary>
+  </entry>
+  <entry>
+    <title>Google: Gemini 4 Carbon and Argon leave introductory pricing (1 Dec 2026)</title>
+    <id>https://iggym.github.io/tools/ai-price-watch.html#2026-12-01-gemini-4-carbon-and-argon-leave-introductory-pricing</id>
+    <link href="https://iggym.github.io/tools/ai-price-watch.html"/>
+    <updated>2026-12-09T12:00:00Z</updated>
+    <summary>From $2 / $10 to $4 / $20 per million tokens.</summary>
+  </entry>
+  <entry>
+    <title>Google: Old Gemini 2.5 model names now route to newer models (1 Dec 2026)</title>
+    <id>https://iggym.github.io/tools/ai-price-watch.html#2026-12-01-old-gemini-2-5-model-names-now-route-to-newer-models</id>
+    <link href="https://iggym.github.io/tools/ai-price-watch.html"/>
+    <updated>2026-12-09T12:00:00Z</updated>
+    <summary>gemini-2.5-pro requests are served and billed as Gemini 3.8 Flash; gemini-2.5-flash as Gemini 3.5 Flash-Lite.</summary>
+  </entry>
+</feed>
