@@ -17,8 +17,9 @@
       { name: "What brings you here?", href: "#start", desc: "Hire, use a tool, or read." },
       { name: "Try it: make a prompt clearer", href: "#demo", desc: "Paste a prompt and get a score, a fix list, and a clearer rewrite." }
     ] },
-    { title: "Tools", note: "26 free, single-page tools", items: [
+    { title: "Tools", note: "27 free, single-page tools", items: [
       { name: "The full Toolbox", href: "tools/", desc: "Everyday money and outage tools, AI agent helpers, and engineer tools.", tag: "local" },
+      { name: "AI Adoption Kit", href: "tools/ai-adoption-kit.html", desc: "Five steps to a one-page AI plan you can print or share.", tag: "local" },
       { name: "Should we use AI for this?", href: "tools/should-we-use-ai.html", desc: "Describe one task and answer six plain questions.", tag: "local" },
       { name: "AI agent cost & ROI calculator", href: "tools/agent-cost-roi.html", desc: "What an agent costs a month, what it is worth, and when it pays back, with every major model compared at December 2026 list prices.", tag: "local" },
       { name: "Agent readiness scorecard", href: "tools/agent-readiness.html", desc: "16 questions on scope, access, testing and operations.", tag: "local" },
