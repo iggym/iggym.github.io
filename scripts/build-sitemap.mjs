@@ -17,6 +17,7 @@ const pages = [
   entry('index.html'),
   entry('sites/index.html'),
   entry('now/index.html'),
+  entry('work/index.html'),
   entry('contact/index.html'),
   entry('resume/index.html'),
   ...readdirSync(join(root, 'tools')).filter((f) => f.endsWith('.html')).sort().map((f) => entry('tools/' + f)),
