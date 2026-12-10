@@ -8,10 +8,9 @@
   var title = (document.querySelector('meta[property="og:title"]') || {}).content || document.title;
   var isHome = location.pathname === '/' || location.pathname === '/index.html';
   var LI = 'https://www.linkedin.com/in/iggym';
-  // SINGLE CONFIG SPOT for the newsletter: paste the LinkedIn newsletter URL here. While it is empty,
-  // every newsletter link stays hidden. Pages can add <a data-newsletter hidden> to get the link.
-  // While it is empty, the links point to the LinkedIn profile and ask people to follow for the brief.
-  var NEWSLETTER = '';
+  // SINGLE CONFIG SPOT for the newsletter (LinkedIn newsletter subscribe URL). Pages add
+  // <a data-newsletter hidden> to get the link. If emptied, links fall back to the LinkedIn profile.
+  var NEWSLETTER = 'https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7536776700773257216';
   var BRIEF_URL = NEWSLETTER || LI;
   var BRIEF_LABEL = NEWSLETTER ? 'Get the monthly AI brief' : 'Follow on LinkedIn for the monthly AI brief';
   document.querySelectorAll('[data-newsletter]').forEach(function (a) {
