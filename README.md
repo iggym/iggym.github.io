@@ -12,7 +12,7 @@ The site is static HTML, CSS, and JavaScript on GitHub Pages. There is no framew
 
 The public contact path is X ([https://x.com/iggym](https://x.com/iggym)) and GitHub ([https://github.com/iggym](https://github.com/iggym)) until a Tally form exists.
 
-Paste the form URL in one place: `window.IGGY_TALLY_URL` in `assets/js/tally-config.js`. The contact section, `/contact/`, and `/now/` read that value. The content security policy already allows `https://tally.so` for the embed and form action. Do not add an email address or a phone number.
+The form URL lives in one place: `window.IGGY_TALLY_URL` in `assets/js/tally-config.js` (currently https://tally.so/r/aO6b92). The "Work with me / get in touch" buttons on the homepage contact card and `/work/` link to the same form directly, so they work without JavaScript. The contact section, `/contact/`, and `/now/` read that value. The content security policy already allows `https://tally.so` for the embed and form action. Do not add an email address or a phone number.
 
 ## Résumés
 
@@ -27,7 +27,7 @@ Details are in `resume/README.md`. Do not put a phone number or email address in
 
 ## Newsletter
 
-The site's only signup is a LinkedIn newsletter, so the site itself collects no data. Paste the newsletter URL in one place: `NEWSLETTER` near the top of `assets/js/share.js`. Until it is set, the same links point to the LinkedIn profile and ask people to follow for the monthly AI brief. Once it is set, they become "Get the monthly AI brief" subscribe links. The links appear in the share bar on every page, the homepage contact card, `/now`, the Toolbox and the Price Watch.
+The site's only signup is a LinkedIn newsletter, so the site itself collects no data. The newsletter URL lives in one place: `NEWSLETTER` near the top of `assets/js/share.js` (the static `href` on each `data-newsletter` link is the no-JavaScript fallback). If it is ever emptied, the links point to the LinkedIn profile and ask people to follow for the monthly AI brief. The links appear in the share bar on every page, the homepage contact card, `/now`, the Toolbox and the Price Watch.
 
 ## AI model prices
 
