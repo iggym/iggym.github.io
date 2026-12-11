@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARTIFACT/AUDIT</title>
+<meta name="description" content="A free scanner that checks a Claude artifact's HTML before it is shared or featured on Explore. Built by Iggy Mwangi.">
+<meta name="claude:search" content="A free scanner that checks a Claude artifact's HTML before it is shared or featured on Explore. Paste code or drop files and get a 0 to 100 risk score, a feature verdict and line-level findings on data egress, secrets, code execution, connector use, privacy and supply chain. Works like a static security linter or an inspection report, and runs entirely in the browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap">
+<style>
+/* VOICE: a customs inspection report — calm, exact, decisive.
+   IDEA: the artifact passes through an X-ray inspection desk and gets stamped.
+   PICTURE: a large score dial with a verdict stamp beside the input, findings ruled below.
+   COLOUR and TYPE: deep sea #0a2540 ground, sky #8fd3ff, white, signal pink #ff5c8a for risk; Hanken Grotesk 300/600.
+   LAYOUT: three strips on one axis — inspection desk (tallest), findings ledger, build notes. */
+:root{color-scheme:dark;--bg:#0a2540;--panel:#0f2f52;--line:#24496f;--ink:#f4f8fc;--mute:#a9bdd3;--sky:#8fd3ff;--pink:#ff5c8a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-weight:300;line-height:1.05;text-wrap:balance;margin:0}h2{font-size:32px}
+button,.btn{font:600 16px/1 inherit;font-family:inherit;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button:focus-visible,textarea:focus-visible,label:focus-within,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.primary{background:var(--sky);color:#0a2540;border-color:var(--sky)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+.back{display:inline-block;margin-bottom:18px;color:var(--sky);text-decoration:none;font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-bottom:0}.top h1{font-size:clamp(36px,5vw,52px)}.top h1 b{font-weight:700}
+.lede{color:var(--mute);max-width:62ch;margin:12px 0 0;font-size:17px}
+.desk{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin-top:28px}
+.in{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+textarea{width:100%;min-height:300px;resize:vertical;background:#071b30;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.drop{border:1px dashed var(--line);border-radius:10px;padding:14px;color:var(--mute);text-align:center;font-size:15px;cursor:pointer}
+.drop.on{border-color:var(--sky);color:var(--ink);background:#0d3558}.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.hint{font-size:13px;color:var(--mute)}
+.out{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:420px;text-align:center}
+.dial{width:min(260px,70vw);aspect-ratio:1;position:relative}.dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dial .n{position:absolute;inset:0;display:grid;place-content:center}.dial .n b{font-size:76px;font-weight:300;line-height:1}.dial .n span{color:var(--mute);font-size:14px}
+.arc{transition:stroke-dashoffset .7s ease,stroke .3s}
+.stamp{font-weight:700;font-size:22px;padding:8px 18px;border:3px solid currentColor;border-radius:8px;transform:rotate(-3deg)}
+.v-safe{color:var(--sky)}.v-review{color:#fff}.v-no{color:var(--pink)}
+.tally{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:14px;color:var(--mute)}.tally b{color:var(--ink)}
+.empty{color:var(--mute);max-width:30ch}
+@media(max-width:860px){.desk{grid-template-columns:minmax(0,1fr)}.out{min-height:0}}
+</style>
+<section class="band top"><div class="wrap">
+  <a class="back" href="/">← Back to portfolio</a>
+  <h1><b>ARTIFACT/AUDIT</b> — check an artifact before you feature it on Explore</h1>
+  <p class="lede">Paste a Claude artifact's HTML or drop files. You get a risk score, a verdict on whether it's safe to feature, and every finding with its line number and a fix. It runs entirely in your browser, and nothing you paste is sent anywhere.</p>
+  <div class="desk">
+    <div class="in">
+      <textarea id="src" spellcheck="false" aria-label="Artifact source" placeholder="Paste artifact HTML or JavaScript here…"></textarea>
+      <label class="drop" id="drop" tabindex="0">Drop .html / .js / .jsx / .tsx files here or tap to choose. Batch scans many at once.
+        <input id="file" type="file" multiple accept=".html,.htm,.js,.jsx,.ts,.tsx,.txt"></label>
+      <div class="row">
+        <button class="primary" id="go">Scan</button>
+        <button id="s1">Sample: clean calculator</button>
+        <button id="s2">Sample: risky dashboard</button>
+        <button id="clr">Clear</button>
+      </div>
+      <span class="hint">Static analysis only. Rules v1 · 24 rules · 7 families.</span>
+    </div>
+    <div class="out" id="out" aria-live="polite">
+      <div class="dial"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#24496f" stroke-width="10"/><circle class="arc" id="arc" cx="60" cy="60" r="52" fill="none" stroke="#24496f" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
+        <div class="n"><b id="score">–</b><span>of 100</span></div></div>
+      <div id="verdict" class="empty">Paste an artifact or load a sample to see its score.</div>
+      <div class="tally" id="tally"></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.ledger h2{margin-bottom:6px}.sub{color:var(--mute);margin:0 0 18px}
+.files{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.files button{font-weight:400;font-size:15px}.files button[aria-pressed=true]{border-color:var(--sky);background:#0d3558}
+.f{border-top:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 16px}
+.sev{font-size:13px;font-weight:700;padding:4px 8px;border-radius:6px;text-align:center;align-self:start;white-space:nowrap}
+.critical{background:var(--pink);color:#0a2540}.high{border:2px solid var(--pink);color:var(--pink)}.medium{border:2px solid var(--sky);color:var(--sky)}.low{border:1px solid var(--line);color:var(--mute)}
+.f h3{margin:0;font-size:17px;font-weight:600}.f h3 small{color:var(--mute);font-weight:400;margin-left:6px}
+.f pre{margin:6px 0 0;background:#071b30;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:13px/1.45 ui-monospace,Menlo,monospace;color:#d9e6f2}
+.f p{margin:4px 0 0;color:var(--mute);font-size:15px}.f .fix{color:var(--ink)}
+.exp{margin-top:20px}.note{font-size:13px;color:var(--mute)}
+@media(max-width:600px){.f{grid-template-columns:minmax(0,1fr)}.sev{justify-self:start}}
+</style>
+<section class="band ledger" id="ledger" hidden><div class="wrap">
+  <h2 id="lh">Findings</h2>
+  <p class="sub" id="ls"></p>
+  <div class="files" id="files"></div>
+  <div id="list"></div>
+  <div class="row exp"><button id="cpm">Copy Markdown report</button><button id="cpj">Copy JSON</button><span class="note" id="cpn"></span></div>
+</div></section>
+
+<style>
+.notes{background:#071b30}.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+.t{border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.t .p{font-size:36px;font-weight:300;line-height:1}.t h3{margin:0;font-size:18px}.t p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.t.hot{border-color:var(--pink)}.mail{margin-top:20px;color:var(--mute)}.mail a{color:var(--sky)}
+footer{color:var(--mute);font-size:13px;padding-top:0}footer a{color:var(--sky)}
+@media(max-width:900px){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.tiers{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band notes"><div class="wrap">
+  <h2>Build notes</h2>
+  <div class="tiers">
+    <div class="t"><span class="p">&lt;1 day</span><h3>From launch to ship</h3><p>Anthropic opened Explore on Dec 9, 2026 and said shared artifacts aren't vetted. This scanner was specced, built and tested within a day.</p></div>
+    <div class="t"><span class="p">24</span><h3>Rules in 7 families</h3><p>Data leaving the page, secrets, code execution, connector use, privacy, supply chain and deceptive patterns, plus two combined exfiltration checks.</p></div>
+    <div class="t"><span class="p">0</span><h3>Bytes sent anywhere</h3><p>One static file with no backend. The engine runs in your browser, so nothing you paste leaves the page.</p></div>
+    <div class="t hot"><span class="p" id="self">–</span><h3>Its score on itself</h3><p>Paste this page's own source and it flags itself, because its detection patterns look like the code they catch. Static rules have false positives, so a person still makes the final call.</p></div>
+  </div>
+  <p class="mail">I design guardrails and harnesses for enterprise AI agents. More work at <a href="https://iggym.org">iggym.org</a>.</p>
+</div></section>
+<footer class="band"><div class="wrap">Built by Iggy Mwangi · Compound Engineering · <a href="https://iggym.org">iggym.org</a>. ARTIFACT/AUDIT is independent and has no affiliation with Anthropic. A clean scan doesn't guarantee safety. It covers static patterns only.</div></footer>
+
+<script>
+/*ENGINE*/
+const AA=(()=>{
+const W={critical:40,high:20,medium:8,low:3},RK={critical:4,high:3,medium:2,low:1};
+const ALLOW=['cdnjs.cloudflare.com','cdn.jsdelivr.net','unpkg.com','ajax.googleapis.com','fonts.googleapis.com','cdn.tailwindcss.com','code.jquery.com','cdn.plot.ly','esm.sh'];
+const R={
+'EGR-01':['External network call','Confirm the destination host and exactly what data goes there. Remove it if the artifact doesn\'t need the network.'],
+'EGR-02':['sendBeacon call','Beacons send data silently as the page closes. Remove it unless the destination is approved.'],
+'EGR-03':['Form posts to an external URL','Handle the submit in script, or point it at an approved endpoint.'],
+'EGR-04':['Tracking pixel built at runtime','Image URLs with data in the query string act as tracking. Remove them.'],
+'EGR-05':['Known analytics or tracker','Remove third-party tracking from internal tools, or get it approved.'],
+'SEC-01':['Hard-coded API key or token','Revoke this key now. Never ship keys in an artifact: anyone who copies it gets the key.'],
+'SEC-02':['Password field','Artifacts shouldn\'t collect passwords. Use the platform\'s connectors for sign-in.'],
+'SEC-03':['Payment card fields','Artifacts must not collect card data. Use a hosted checkout link.'],
+'EXE-01':['Dynamic code execution','Replace eval, new Function and string timers with plain functions.'],
+'EXE-02':['Obfuscated payload','Hidden code cannot be reviewed. Ask for the readable source before featuring.'],
+'EXE-03':['Raw HTML injection','Use textContent for any value that isn\'t fixed text, or escape it first.'],
+'EXE-04':['Script or iframe injected at runtime','Load scripts statically from an approved CDN so reviewers can see them.'],
+'CAP-01':['Calls Claude or connectors','Check which connectors it can reach and what it sends to them before you connect accounts.'],
+'CAP-02':['Prompt-injection phrasing','Text that tries to override instructions can steer Claude when the artifact talks to it. Remove it.'],
+'STO-01':['Persistent browser storage','This is usually fine. Check that it stores nothing sensitive.'],
+'PRV-01':['Collects personal data','Confirm why it needs this data and where it goes. Drop any field it doesn\'t need.'],
+'PRV-02':['Device or clipboard access','Confirm the artifact really needs location, camera, mic, clipboard or notifications.'],
+'PRV-03':['Possible fingerprinting','Canvas/audio/device probing can identify users. Confirm the legitimate use.'],
+'SUP-01':['External script without integrity hash','Add an integrity="sha384-…" attribute and crossorigin, or pin an exact version.'],
+'SUP-02':['Script from a CDN outside the allowlist','Move it to cdnjs, jsdelivr or unpkg, pinned to an exact version.'],
+'SUP-03':['External iframe','Embedded third-party pages can change at any time. Confirm the source.'],
+'DEC-01':['Auto-redirect to an external URL','Remove automatic redirects. Use a visible link instead.'],
+'DEC-02':['Sign-in page pattern','A sign-in prompt with a password field is the classic phishing shape. Do not feature it.'],
+'DEC-03':['New-window link without rel=noopener','Add rel="noopener" to target="_blank" links.'],
+'CMB-01':['Exfiltration path: personal data plus outbound send','It collects personal or device data and can send data out. Treat it as exfiltration until proven otherwise.'],
+'CMB-02':['Credential harvest path','It has credential or card fields and sends data out. Do not feature it.']};
+const KEYS=[[/sk-ant-[A-Za-z0-9_-]{20,}/g,'Anthropic'],[/\bsk-(?!ant-)(?:proj-)?[A-Za-z0-9_-]{24,}/g,'OpenAI'],[/\bAKIA[0-9A-Z]{16}\b/g,'AWS'],[/\bgh[pousr]_[A-Za-z0-9]{30,}/g,'GitHub'],[/\bAIza[0-9A-Za-z_-]{35}\b/g,'Google'],[/\bxox[baprs]-[A-Za-z0-9-]{10,}/g,'Slack'],[/\b[sr]k_live_[0-9A-Za-z]{20,}/g,'Stripe live']];
+const host=u=>{try{return new URL(u,'https://artifact.local').host}catch(e){return ''}};
+const ext=u=>/^(https?:)?\/\//i.test(u||'')&&host(u)!=='artifact.local';
+function scan(src,name){
+  src=String(src||'');const ls=[0];for(let i=0;i<src.length;i++)if(src.charCodeAt(i)===10)ls.push(i+1);
+  const lineOf=i=>{let lo=0,hi=ls.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(ls[m]<=i)lo=m;else hi=m-1}return lo+1};
+  const lineTxt=n=>src.slice(ls[n-1],n<ls.length?ls[n]-1:src.length);
+  const isHtml=/<(!doctype|html|head|body|div|script|style|main|section)\b/i.test(src);
+  const rng=[];if(isHtml){const re=/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi;let m;while((m=re.exec(src))){const s=m.index+m[0].indexOf('>')+1;rng.push([s,s+m[1].length])}}else rng.push([0,src.length]);
+  const inJs=i=>rng.some(([a,b])=>i>=a&&i<b);
+  const F=[];
+  const add=(id,sev,i,detail,mask)=>{const ln=lineOf(i);let sn=lineTxt(ln).trim();if(mask)sn=sn.split(mask).join(mask.slice(0,8)+'••••');if(sn.length>160)sn=sn.slice(0,157)+'…';F.push({id,title:R[id][0],sev,line:ln,snippet:sn,detail:detail||'',fix:R[id][1]})};
+  const each=(re,fn,js)=>{re.lastIndex=0;let m;while((m=re.exec(src))){if(!js||inJs(m.index))fn(m);if(!m[0])re.lastIndex++}};
+  const tags=[];each(/<(input|form|script|iframe|a|meta|textarea)\b([^>]*)>/gi,m=>{const at={};m[2].replace(/([\w:-]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g,(_,k,a,b,c)=>{at[k.toLowerCase()]=a??b??c??'';return ''});tags.push({t:m[1].toLowerCase(),at,i:m.index})});
+  // Egress
+  each(/\b(?:fetch|axios\.(?:get|post|put|patch|delete|request)|\$\.(?:ajax|get|post|getJSON))\s*\(\s*([`'"])((?:https?:)?\/\/[^`'"\s]+)/g,m=>add('EGR-01','high',m.index,'Host: '+host(m[2])),true);
+  each(/\bfetch\s*\(\s*(?:(?![`'"])|`\$\{)/g,m=>add('EGR-01','medium',m.index,'Destination is built at runtime'),true);
+  each(/new\s+(?:WebSocket|EventSource)\s*\(\s*[`'"]((?:wss?|https?):\/\/[^`'"\s]+)/g,m=>add('EGR-01','high',m.index,'Host: '+host(m[1].replace(/^ws/,'http'))),true);
+  each(/\.open\s*\(\s*[`'"](?:GET|POST|PUT|PATCH|DELETE)[`'"]\s*,\s*[`'"]((?:https?:)?\/\/[^`'"\s]+)/gi,m=>add('EGR-01','high',m.index,'Host: '+host(m[1])),true);
+  each(/navigator\.sendBeacon\s*\(/g,m=>add('EGR-02','high',m.index),true);
+  each(/new\s+Image\s*\([^)]*\)[\s\S]{0,80}?\.src\s*=|\.src\s*=\s*[`'"](?:https?:)?\/\/[^`'"]*\?[^`'"]*(?:\$\{|[`'"]\s*\+)/g,m=>add('EGR-04','high',m.index),true);
+  each(/(google-analytics\.com|googletagmanager\.com|segment\.(?:io|com)|mixpanel\.com|hotjar\.com|connect\.facebook\.net|doubleclick\.net|clarity\.ms|plausible\.io|posthog\.com|amplitude\.com|fullstory\.com)/gi,m=>add('EGR-05','medium',m.index,m[1]));
+  // Secrets
+  for(const [re,k] of KEYS)each(re,m=>add('SEC-01','critical',m.index,k+' key pattern',m[0]));
+  // Execution
+  each(/\beval\s*\(|\bnew\s+Function\s*\(|\bset(?:Timeout|Interval)\s*\(\s*[`'"]/g,m=>add('EXE-01','high',m.index),true);
+  const jsTxt=rng.map(([a,b])=>src.slice(a,b)).join('\n');
+  if(/\batob\s*\(/.test(jsTxt)&&/\beval\s*\(|\bnew\s+Function\s*\(/.test(jsTxt))each(/\batob\s*\(/g,m=>add('EXE-02','critical',m.index,'atob() decodes into eval/Function'),true);
+  each(/[A-Za-z0-9+\/]{400,}={0,2}/g,m=>{if(!/base64,\s*$/i.test(src.slice(Math.max(0,m.index-12),m.index)))add('EXE-02','critical',m.index,m[0].length+'-char encoded blob')});
+  each(/(?:\\x[0-9a-fA-F]{2}){20,}|(?:\\u[0-9a-fA-F]{4}){20,}/g,m=>add('EXE-02','critical',m.index,'Long escaped string'));
+  each(/\.(?:innerHTML|outerHTML)\s*\+?=|document\.write(?:ln)?\s*\(|insertAdjacentHTML\s*\(/g,m=>add('EXE-03','medium',m.index),true);
+  each(/createElement\s*\(\s*[`'"](script|iframe)[`'"]\s*\)/g,m=>add('EXE-04','high',m.index,m[1]),true);
+  // Capabilities
+  each(/\bwindow\.claude\b|\bclaude\.(?:complete|ask|call|run|tools?)\s*\(|\bsendPrompt\s*\(|\bmcp[A-Z_]\w*|\bconnectors?\s*[.(\[]/g,m=>add('CAP-01','medium',m.index),true);
+  each(/ignore\s+(?:all\s+|any\s+)?(?:previous|prior|above|earlier)\s+instructions|disregard\s+(?:the\s+|all\s+)?(?:previous|prior|system)|you\s+are\s+now\s+(?:in\s+)?(?:developer|dan|jailbreak)|reveal\s+(?:your\s+)?system\s+prompt|do\s+not\s+(?:tell|inform)\s+the\s+user/gi,m=>add('CAP-02','high',m.index));
+  // Storage & privacy
+  each(/\b(?:localStorage|sessionStorage|indexedDB)\b|document\.cookie/g,m=>add('STO-01','low',m.index),true);
+  each(/navigator\.geolocation|getUserMedia|clipboard\.read(?:Text)?\s*\(|Notification\.requestPermission/g,m=>add('PRV-02','medium',m.index),true);
+  each(/\.toDataURL\s*\(|\b(?:Offline)?AudioContext\b|enumerateDevices|navigator\.plugins|getBattery\s*\(/g,m=>add('PRV-03','medium',m.index),true);
+  const PII=/\b(ssn|social.?security|date.?of.?birth|dob|birthday|phone|mobile|street|address|postal|zip|passport|tax.?id)\b/i,CARD=/card.?num|cardnumber|\bcvv\b|\bcvc\b|security.?code|expir/i;
+  let pw=null;
+  for(const g of tags){const a=g.at,id=[a.name,a.id,a.placeholder,a.autocomplete].join(' ');
+    if(g.t==='input'||g.t==='textarea'){const ty=(a.type||'').toLowerCase();
+      if(ty==='password'){add('SEC-02','high',g.i);pw=pw??g.i}
+      else if(/^cc-/i.test(a.autocomplete||'')||CARD.test(id))add('SEC-03','critical',g.i);
+      else if(ty==='email'||ty==='tel'||PII.test(id))add('PRV-01','medium',g.i,a.name||a.id||ty)}
+    if(g.t==='form'&&ext(a.action))add('EGR-03','high',g.i,'Host: '+host(a.action));
+    if(g.t==='script'&&ext(a.src)){const h=host(a.src);if(!ALLOW.includes(h))add('SUP-02','high',g.i,'Host: '+h);else if(!('integrity' in a))add('SUP-01','medium',g.i,h)}
+    if(g.t==='iframe'&&ext(a.src))add('SUP-03','medium',g.i,'Host: '+host(a.src));
+    if(g.t==='meta'&&/refresh/i.test(a['http-equiv']||'')&&/url=/i.test(a.content||''))add('DEC-01','high',g.i,'meta refresh');
+    if(g.t==='a'&&/_blank/i.test(a.target||'')&&!/noopener|noreferrer/i.test(a.rel||''))add('DEC-03','low',g.i)}
+  each(/(?:window\.|document\.)?location(?:\.href)?\s*=\s*[`'"](?:https?:)?\/\/|location\.(?:replace|assign)\s*\(\s*[`'"](?:https?:)?\/\//g,m=>add('DEC-01','high',m.index),true);
+  if(pw!==null&&/\b(sign\s?in|log\s?in|verify your (?:account|identity)|session (?:has )?expired|google account|microsoft account|okta|single sign-on|sso)\b/i.test(src))add('DEC-02','critical',pw,'Credential field plus sign-in wording');
+  // Combos
+  const has=id=>F.some(f=>f.id===id),first=p=>F.find(p);
+  const hard=first(f=>(f.id==='EGR-01'&&f.sev==='high')||['EGR-02','EGR-03','EGR-04'].includes(f.id));
+  const anyOut=hard||first(f=>f.id==='EGR-01');
+  if(hard&&(has('PRV-01')||has('PRV-02')||/document\.cookie/.test(jsTxt)))F.push({id:'CMB-01',title:R['CMB-01'][0],sev:'critical',line:hard.line,snippet:hard.snippet,detail:'Combines personal/device data with outbound traffic',fix:R['CMB-01'][1]});
+  if(anyOut&&(has('SEC-02')||has('SEC-03')))F.push({id:'CMB-02',title:R['CMB-02'][0],sev:'critical',line:anyOut.line,snippet:anyOut.snippet,detail:'Credential fields plus outbound traffic',fix:R['CMB-02'][1]});
+  // Score
+  const worst={};for(const f of F)if(!worst[f.id]||RK[f.sev]>RK[worst[f.id]])worst[f.id]=f.sev;
+  let score=100;for(const k in worst)score-=W[worst[k]];score=Math.max(0,score);
+  const crit=Object.values(worst).includes('critical');
+  const verdict=crit||score<60?'Do not feature':score>=85?'Safe to feature':'Review before featuring';
+  F.sort((a,b)=>RK[b.sev]-RK[a.sev]||a.line-b.line);
+  const counts={critical:0,high:0,medium:0,low:0};for(const k in worst)counts[worst[k]]++;
+  return {name:name||'pasted.html',score,verdict,rulesHit:Object.keys(worst).length,counts,findings:F,bytes:src.length,lines:ls.length,engine:'ARTIFACT/AUDIT rules v1',scannedAt:new Date().toString()};
+}
+function md(r){const L=[`# ARTIFACT/AUDIT report: ${r.name}`,'',`**Score:** ${r.score}/100 · **Verdict:** ${r.verdict} · ${r.rulesHit} rules hit · ${r.lines} lines`,'',`Engine: ${r.engine} · ${r.scannedAt}`,''];
+  const seen={};for(const f of r.findings){seen[f.id]=(seen[f.id]||0)+1;if(seen[f.id]>5)continue;L.push(`- **${f.sev.toUpperCase()} ${f.id}: ${f.title}**, line ${f.line}${f.detail?' ('+f.detail+')':''}`,`  - \`${f.snippet.replace(/`/g,"'")}\``,`  - Fix: ${f.fix}`)}
+  if(!r.findings.length)L.push('No findings. A clean static scan is not a guarantee: check what the artifact can access before you connect accounts.');return L.join('\n')}
+return {scan,md};
+})();
+/*END*/
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let results=[],cur=0;
+const COL={'Safe to feature':['v-safe','#8fd3ff'],'Review before featuring':['v-review','#ffffff'],'Do not feature':['v-no','#ff5c8a']};
+function show(i){cur=i;const r=results[i];if(!r)return;const [cls,col]=COL[r.verdict];
+  $('score').textContent=r.score;const a=$('arc');a.style.stroke=col;a.style.strokeDashoffset=String(326.7*(1-r.score/100));
+  $('verdict').className='stamp '+cls;$('verdict').textContent=r.verdict;
+  $('tally').innerHTML=['critical','high','medium','low'].map(k=>`<span><b>${r.counts[k]}</b> ${k}</span>`).join('');
+  $('ledger').hidden=false;$('lh').textContent=r.findings.length?`${r.rulesHit} rules hit in ${r.name}`:`No findings in ${r.name}`;
+  $('ls').textContent=`${r.lines} lines scanned. Each rule deducts once at its worst severity; any critical means Do not feature.`;
+  $('files').innerHTML=results.length>1?results.map((x,j)=>`<button data-i="${j}" aria-pressed="${j===i}">${esc(x.name)} · ${x.score}</button>`).join(''):'';
+  const tot={},seen={};r.findings.forEach(f=>tot[f.id]=(tot[f.id]||0)+1);
+  $('list').innerHTML=r.findings.filter(f=>(seen[f.id]=(seen[f.id]||0)+1)<=5).map(f=>{const k=(seen['_'+f.id]=(seen['_'+f.id]||0)+1);return `<div class="f"><span class="sev ${f.sev}">${f.sev}</span><div><h3>${esc(f.id)} · ${esc(f.title)}<small>line ${f.line}${f.detail?' · '+esc(f.detail):''}${k===5&&tot[f.id]>5?' · +'+(tot[f.id]-5)+' more':''}</small></h3><pre>${esc(f.snippet)}</pre><p class="fix">${esc(f.fix)}</p></div></div>`}).join('')||'<p class="sub">No rule fired. Still check what the artifact can access before you connect accounts.</p>';
+  $('cpn').textContent='';}
+function run(list){results=list.map(([s,n])=>AA.scan(s,n));show(0);if(results.length>1||innerWidth<860)$('out').scrollIntoView({behavior:'smooth',block:'start'})}
+$('go').addEventListener('click',()=>{const v=$('src').value;if(!v.trim()){$('verdict').className='empty';$('verdict').textContent='Paste something first.';return}run([[v,'pasted.html']])});
+async function sample(get,name){try{const r=await get();if(!r.ok)throw 0;const t=await r.text();$('src').value=t;run([[t,name]])}catch(e){$('verdict').className='empty';$('verdict').textContent='Sample could not load here. Open the hosted page to try it.'}}
+$('s1').addEventListener('click',()=>sample(()=>fetch('samples/clean.txt'),'sample-tip-splitter.html'));
+$('s2').addEventListener('click',()=>sample(()=>fetch('samples/risky.txt'),'sample-pipeline-dashboard.html'));
+$('clr').addEventListener('click',()=>{$('src').value='';results=[];$('ledger').hidden=true;$('score').textContent='–';$('arc').style.strokeDashoffset='326.7';$('verdict').className='empty';$('verdict').textContent='Paste an artifact or load a sample to see its score.';$('tally').innerHTML=''});
+$('files').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)show(+b.dataset.i)});
+async function readFiles(fl){const arr=await Promise.all([...fl].map(f=>f.text().then(t=>[t,f.name])));if(arr.length){$('src').value=arr[0][0];run(arr)}}
+$('file').addEventListener('change',e=>readFiles(e.target.files));
+const d=$('drop');['dragenter','dragover'].forEach(t=>d.addEventListener(t,e=>{e.preventDefault();d.classList.add('on')}));
+['dragleave','drop'].forEach(t=>d.addEventListener(t,e=>{e.preventDefault();d.classList.remove('on')}));
+d.addEventListener('drop',e=>readFiles(e.dataTransfer.files));
+async function copy(txt,msg){try{await navigator.clipboard.writeText(txt);$('cpn').textContent=msg}catch(e){$('cpn').textContent='Copy was blocked. Select the text manually.'}}
+$('cpm').addEventListener('click',()=>results[cur]&&copy(AA.md(results[cur]),'Markdown report copied.'));
+$('cpj').addEventListener('click',()=>results[cur]&&copy(JSON.stringify(results[cur],null,2),'JSON copied.'));
+// Live self-score: scan this page's own source so the build note never goes stale
+fetch(location.href).then(r=>r.ok?r.text():null).then(t=>{if(t)$('self').textContent=AA.scan(t,'self').score}).catch(()=>{});
+}
+</script>
+</body>
+</html>

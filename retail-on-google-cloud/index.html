@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retail on Google Cloud: architectures for the store, the club and the app</title>
+<meta name="description" content="Retail reference architectures on Google Cloud, an edge-or-cloud sizing tool for store computer vision, and a sourced timeline of how the largest retailers built their platforms. By Iggy Mwangi.">
+<meta property="og:title" content="Retail on Google Cloud: architectures for the store, the club and the app">
+<meta property="og:description" content="Seven retail reference architectures, an edge-or-cloud sizing tool and a sourced retail tech timeline. By Iggy Mwangi.">
+<meta name="claude:search" content="Iggy Mwangi's retail Google Cloud architecture portfolio: seven interactive reference architectures (demand forecasting, scan and go with computer vision exit, shelf and inventory intelligence, member personalization and agentic commerce, hybrid multi-cloud store platform, associate and partner agents, MLOps platform), an edge-or-cloud sizing calculator for store camera workloads, and a sourced timeline of public Walmart and Sam's Club technology milestones. Dark gradient hero, white rounded cards, layered architecture diagrams.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iggym.github.io/retail-on-google-cloud/">
+<meta property="og:image" content="https://iggym.github.io/assets/img/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@iggym">
+<meta name="twitter:title" content="Retail on Google Cloud: architectures for the store, the club and the app">
+<meta name="twitter:description" content="Seven retail reference architectures, an edge-or-cloud sizing tool and a sourced retail tech timeline. By Iggy Mwangi.">
+<link rel="canonical" href="https://iggym.github.io/retail-on-google-cloud/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<script defer src="../assets/js/sw-register.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Retail on Google Cloud: architectures for the store, the club and the app", "description": "Retail reference architectures on Google Cloud, an edge-or-cloud sizing tool for store computer vision, and a sourced timeline of how the largest retailers built their platforms. By Iggy Mwangi.", "url": "https://iggym.github.io/retail-on-google-cloud/", "author": {"@type": "Person", "name": "Iggy Mwangi", "url": "https://iggym.github.io/"}}</script>
+<style>
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:500 800;font-display:swap;src:url("fonts/bricolage-grotesque-latin.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/inter-latin.woff2") format("woff2")}
+</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f5fb,#0b0d17);--card:light-dark(#ffffff,#141827);--ink:light-dark(#121527,#eceefa);--mute:light-dark(#5d6178,#a3a8c3);--teal:light-dark(#5b3ff0,#a593ff);--tealbg:#0b0d17;--rule:light-dark(#e6e4f0,#262b42);--soft:light-dark(#efedf8,#1c2134);--acc:light-dark(#e2471f,#ff8a5c);--lime:#c6f432;--g1:#6d4aff;--g2:#18c5c0;--g3:#ff7a45;--shadow:0 1px 2px rgb(18 21 39/.06),0 8px 28px rgb(18 21 39/.07)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:80px}
+h1,h2,h3,.big,.figs strong,.tile b{font-family:"Bricolage Grotesque",Inter,system-ui,sans-serif;letter-spacing:-.02em}
+h1,h2,h3{font-weight:800;line-height:1.02;margin:0}
+h1{font-size:clamp(40px,7.4vw,88px)}h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:8px}h3{font-size:20px;font-weight:700;margin:20px 0 6px;letter-spacing:-.01em}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+header.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--tealbg);color:#fff}
+header.hero::before{content:"";position:absolute;inset:-30%;z-index:-1;background:radial-gradient(40% 50% at 18% 30%,rgb(109 74 255/.55),transparent 70%),radial-gradient(35% 45% at 82% 20%,rgb(24 197 192/.45),transparent 70%),radial-gradient(40% 50% at 70% 95%,rgb(255 122 69/.45),transparent 70%);animation:drift 18s ease-in-out infinite alternate}
+header.hero::after{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgb(255 255 255/.06) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255/.06) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(#000,transparent 85%)}
+@keyframes drift{to{transform:translate(4%,-3%) rotate(6deg) scale(1.08)}}
+.hero .wrap{padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(28px,4vw,44px)}
+.kicker{display:inline-flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.kicker span{font:600 13px Inter,sans-serif;padding:6px 12px;border-radius:99px;background:rgb(255 255 255/.1);border:1px solid rgb(255 255 255/.18);color:#e9e7ff}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#c6f432,#18c5c0 45%,#ff9a6b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{max-width:62ch;color:#cfd2ea;font-size:clamp(16px,1.6vw,19px);margin:18px 0 28px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tile{display:block;text-decoration:none;color:#fff;padding:16px 18px;border-radius:18px;background:rgb(255 255 255/.07);border:1px solid rgb(255 255 255/.14);backdrop-filter:blur(8px);transition:transform .2s,background .2s,border-color .2s}
+.tile:hover{transform:translateY(-3px);background:rgb(255 255 255/.12)}
+.tile[aria-current=true]{background:#fff;color:#121527;border-color:#fff}
+.tile i{font:700 12px Inter,sans-serif;font-style:normal;opacity:.7;letter-spacing:.08em}
+.tile b{display:block;font-size:21px;font-weight:700;margin:4px 0 2px;line-height:1.15}
+.tile small{font-size:13px;opacity:.78}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:26px;color:#cfd2ea;font-size:14px}
+.stats strong{font:800 22px "Bricolage Grotesque",sans-serif;color:var(--lime);margin-right:6px}
+nav.tabs{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+nav.tabs a{flex:none;color:var(--mute);text-decoration:none;padding:9px 16px;border-radius:99px;font-weight:600;font-size:14px}
+nav.tabs a[aria-current=true]{background:var(--ink);color:var(--bg)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main .wrap{padding-top:32px;padding-bottom:56px}
+section[hidden]{display:none}
+.eyebrow{font:700 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+.lede{color:var(--mute);max-width:72ch;margin:4px 0 22px;font-size:17px}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:22px;padding:20px clamp(16px,2.4vw,26px);box-shadow:var(--shadow)}
+.panel.result{position:sticky;top:76px}
+@media(max-width:900px){.panel.result{position:static}}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.row:last-child{border-bottom:0}
+.row b{font-weight:600}
+.row>.big{font-size:30px!important;align-self:start;min-width:2.2em;text-align:center;padding:4px 8px;border-radius:12px;background:var(--soft)}
+.small{font-size:13px;color:var(--mute)}
+.sl{display:grid;grid-template-columns:7.5em minmax(0,1fr) 1.6em;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+input[type=range]{width:100%;accent-color:var(--teal);height:28px}
+label.chk{display:flex;gap:8px;align-items:center;font-size:14px;min-height:32px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--teal)}
+input[type=number],select,input[type=text]{font:16px Inter,sans-serif;padding:9px 12px;border:1px solid var(--rule);border-radius:12px;background:var(--card);color:var(--ink);width:100%;min-height:44px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;transition:transform .15s}
+button:hover{transform:translateY(-1px)}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+button.hot{border:0;color:#121527;background:linear-gradient(90deg,#c6f432,#7ef0c4 50%,#ffb38f)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;padding:7px 0;font-size:14px}
+.track{background:var(--soft);height:16px;border-radius:99px;overflow:hidden}
+.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--g1),var(--g2));transform-origin:left}
+.fill.alt{background:linear-gradient(90deg,#ff9a6b,var(--g3))}
+.intro .fill{animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.wave{margin:18px 0 6px;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--teal)}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--mute);margin:2px 4px 2px 0}
+.tag.warn{background:light-dark(#ffece4,#3a2014);color:var(--acc)}
+.big{font-size:clamp(48px,7vw,84px);font-weight:800;line-height:.95;background:linear-gradient(90deg,var(--g1),var(--g2) 60%,var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:12px 0 18px}
+.figs div{background:var(--soft);border-radius:16px;padding:12px 14px}
+.figs strong{display:block;font-size:28px;font-weight:800;line-height:1.1}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--rule);vertical-align:top}th{font-weight:600;color:var(--mute);font-size:13px}
+td input{min-height:38px;padding:6px}
+.q{border-bottom:1px solid var(--rule);padding:14px 0}
+.q p{margin:4px 0}
+.q .area{font-size:12px;color:var(--teal);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 20px}
+.note{background:var(--soft);padding:14px 16px;border-radius:16px;font-size:14px;margin:14px 0;border-left:4px solid var(--g2)}
+#v-notes .grid>div:first-child{background:var(--card);border:1px solid var(--rule);border-radius:22px;padding:6px clamp(16px,2.4vw,26px) 20px;box-shadow:var(--shadow)}
+footer{border-top:1px solid var(--rule);color:var(--mute);font-size:13px}
+footer .wrap{padding-top:18px;padding-bottom:30px}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+.toast.on{opacity:1}
+dialog{border:0;border-radius:22px;padding:18px;max-width:min(720px,94vw);background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgb(0 0 0/.35)}
+dialog::backdrop{background:rgb(11 13 23/.6);backdrop-filter:blur(4px)}
+dialog img{width:100%;height:auto;border-radius:14px;display:block}
+dialog textarea{width:100%;min-height:96px;font:14px/1.5 Inter,sans-serif;padding:10px 12px;border:1px solid var(--rule);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical}
+@media(prefers-reduced-motion:reduce){header.hero::before,.intro .fill{animation:none}.toast,.tile,button{transition:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}.bar{grid-template-columns:minmax(0,8em) minmax(0,1fr) 3em}.row>.big{font-size:24px!important}}
+
+.layers{display:grid;gap:0}
+.layer{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--soft)}
+.layer>span{font:700 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.layer .chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;font-weight:600;padding:5px 10px;border-radius:99px;background:var(--card);border:1px solid var(--rule)}
+.layer.edge{background:linear-gradient(90deg,rgb(255 122 69/.16),var(--soft))}
+.layer.ai{background:linear-gradient(90deg,rgb(109 74 255/.16),var(--soft))}
+.layer.data{background:linear-gradient(90deg,rgb(24 197 192/.16),var(--soft))}
+.arrow{height:18px;display:grid;place-items:center;color:var(--mute);font-size:13px;line-height:1}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.pick button{background:var(--card);color:var(--ink);border:1px solid var(--rule)}
+.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+ul.tight{margin:6px 0 0;padding-left:20px}ul.tight li{margin:4px 0}
+.mine{border-left:4px solid var(--g3);background:var(--soft);padding:12px 14px;border-radius:14px;margin-top:14px;font-size:15px}
+.mine b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:4px}
+.tl{display:grid;gap:10px}
+.ev{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:14px;padding:14px 16px;border-radius:18px;background:var(--card);border:1px solid var(--rule);box-shadow:var(--shadow)}
+.ev .yr{font:800 24px "Bricolage Grotesque",sans-serif;background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ev p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.ev a{font-size:13px}
+sup a{text-decoration:none;font-size:11px;font-weight:700}
+@media(max-width:600px){.layer{grid-template-columns:minmax(0,1fr);gap:6px}.ev{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style></head>
+<body>
+<header class="hero"><div class="wrap">
+<div class="kicker"><span>Retail</span><span>Google Cloud</span><span>Store edge to agents</span></div>
+<h1>Retail on <em>Google Cloud.</em></h1>
+<p class="sub">Architectures for the store, the club and the app, from an engineer who ran machine learning in production at Sam's Club. Seven reference designs, a sizing tool for store computer vision, and a sourced look at how the largest retailers built their platforms.</p>
+<div class="tiles">
+<a class="tile" href="#arch"><i>01</i><b>Reference architectures</b><small>Seven retail designs, layer by layer</small></a>
+<a class="tile" href="#edge"><i>02</i><b>Edge or cloud?</b><small>Size camera workloads across a store fleet</small></a>
+<a class="tile" href="#field"><i>03</i><b>Field notes</b><small>A sourced timeline of retail platforms</small></a>
+<a class="tile" href="#me"><i>04</i><b>Who built this</b><small>Sam's Club MLOps to production AI</small></a>
+</div>
+<div class="stats"><span><strong>10 PB</strong>of data a day at the largest US retailer<sup><a href="#s7">7</a></sup></span><span><strong>23%</strong>faster club exits with computer vision<sup><a href="#s5">5</a></sup></span><span><strong>7</strong>reference designs</span></div>
+</div></header>
+<span id="arch"></span><span id="edge"></span><span id="field"></span><span id="me"></span>
+<nav class="tabs" aria-label="Sections"><div class="wrap">
+<a href="#arch">Architectures</a><a href="#edge">Edge or cloud</a><a href="#field">Field notes</a><a href="#me">About</a>
+</div></nav>
+<main><div class="wrap">
+
+<section id="v-arch">
+<div class="eyebrow">01 · Reference architectures</div>
+<h2>Seven retail systems, designed on Google Cloud</h2>
+<p class="lede">Pick a system to see its layers from the store to the decision, the design calls that matter, and what public retail programs show about scale. These are my reference designs, not any company's internal architecture.</p>
+<div class="pick" id="aPick" role="group" aria-label="Choose a system"></div>
+<div class="grid">
+<div class="panel"><h3 style="margin-top:0" id="aName"></h3><p class="small" id="aProb"></p><div class="layers" id="aLayers"></div></div>
+<div class="panel result"><h3 style="margin-top:0">Design calls</h3><ul class="tight" id="aDec"></ul><h3>What public programs show</h3><ul class="tight" id="aScale"></ul><div class="mine" id="aMine"></div>
+<div class="btns"><button id="aCopy" class="ghost">Copy this design</button></div></div>
+</div>
+</section>
+
+<section id="v-edge" hidden>
+<div class="eyebrow">02 · Edge or cloud?</div>
+<h2>Should store cameras stream to the cloud, or think at the edge?</h2>
+<p class="lede">Computer vision at the exit, the shelf or the self-checkout makes a lot of video. Put in your fleet and see how much data moves each day, how fast a decision comes back, and where inference should run.</p>
+<div class="grid">
+<div class="panel">
+<div class="cols">
+<div><label class="small" for="eStores">Stores or clubs</label><input type="number" id="eStores" min="1" value="600"></div>
+<div><label class="small" for="eCams">Cameras per store</label><input type="number" id="eCams" min="1" value="40"></div>
+<div><label class="small" for="eFps">Frames per second analyzed, per camera</label><input type="number" id="eFps" min="0.1" step="0.5" value="2"></div>
+<div><label class="small" for="eKb">Size per frame (KB)</label><input type="number" id="eKb" min="1" value="150"></div>
+<div><label class="small" for="eHrs">Hours open per day</label><input type="number" id="eHrs" min="1" max="24" value="14"></div>
+<div><label class="small" for="eUp">Store uplink (Mbps)</label><input type="number" id="eUp" min="1" value="200"></div>
+<div><label class="small" for="eTarget">Decision needed within (ms)</label><input type="number" id="eTarget" min="50" step="50" value="1500"></div>
+<div><label class="small" for="eRtt">Store to cloud round trip (ms)</label><input type="number" id="eRtt" min="1" value="60"></div>
+<div><label class="small" for="eShare">Frames still sent to cloud with edge inference (%)</label><input type="number" id="eShare" min="0" max="100" step="0.5" value="2"></div>
+</div>
+<label class="chk" style="margin-top:10px"><input type="checkbox" id="eOff" checked>Must keep working if the store's internet drops</label>
+</div>
+<div class="panel result">
+<div class="big" id="eVerdict"></div>
+<p class="lede" id="eWhy"></p>
+<div id="eBars"></div>
+<div class="figs" id="eFigs"></div>
+<div class="btns"><button id="eCopy" class="ghost">Copy sizing</button></div>
+<p class="small">Sizing math only; codecs, motion triggers and model size change the real numbers. On Google Cloud, store-edge inference usually means Google Distributed Cloud connected or GKE clusters in the store, managed as one fleet with the cloud.</p>
+</div>
+</div>
+</section>
+
+<section id="v-field" hidden>
+<div class="eyebrow">03 · Field notes</div>
+<h2>How the largest retailers built their platforms</h2>
+<p class="lede">A timeline from public sources: company tech blogs, press releases and trade press. Each card links to where the fact comes from.</p>
+<div class="tl" id="fTl"></div>
+<h3>Patterns worth copying</h3>
+<ul class="tight">
+<li><b>Abstract the clouds.</b> One developer platform over two public clouds, a private cloud and store edge lets teams ship without caring where it runs.<sup><a href="#s1">1</a></sup></li>
+<li><b>Put latency-critical work in the store.</b> Checkout and pricing are named as edge workloads.<sup><a href="#s1">1</a></sup></li>
+<li><b>Build one ML platform, not many.</b> A shared platform that deploys models in minutes pays back in developer time.<sup><a href="#s3">3</a></sup></li>
+<li><b>Keep a human in the loop at the door.</b> Exit computer vision flags carts to an associate instead of stopping every member.<sup><a href="#s5">5</a></sup></li>
+<li><b>Few front doors for agents.</b> A small set of super agents for customers, associates, partners and developers, each backed by specialist agents.<sup><a href="#s9">9</a></sup></li>
+</ul>
+<h3 id="srcH">Sources</h3>
+<ol class="small" id="srcs"><li id="s1"><a href="https://www.infoworld.com/article/3666468/how-walmart-abstracts-its-hybrid-cloud-for-developers.html" rel="noopener">InfoWorld: How Walmart abstracts its hybrid cloud for developers (July 2022)</a></li><li id="s2"><a href="https://medium.com/walmartglobaltech/building-a-machine-learning-based-demand-forecasting-platform-d8c0841c1f07" rel="noopener">Walmart Global Tech: Building an ML-based demand forecasting platform (Oct 2020)</a></li><li id="s3"><a href="https://siliconangle.com/2024/07/30/walmart-element-cloud-ai-platform-speed-cutting-costs-supercloud7/" rel="noopener">SiliconANGLE: Walmart Element cloud AI platform (July 2024)</a></li><li id="s4"><a href="https://finance.yahoo.com/news/walmart-ai-push-drives-google-221552882.html" rel="noopener">WWD via Yahoo Finance: Walmart&#x27;s AI push drives Google Cloud deeper (Oct 2021)</a></li><li id="s5"><a href="https://tech.walmart.com/content/walmart-global-tech/en_us/blog/post/sams-club-ai-exit-technology.html" rel="noopener">Walmart Global Tech: Sam&#x27;s Club AI-powered exit technology (Apr 2024)</a></li><li id="s6"><a href="https://tech.walmart.com/content/walmart-global-tech/en_us/blog/post/skip-the-checkout-line-with-scan-and-go-at-sams-club.html" rel="noopener">Walmart Global Tech: The evolution of Scan &amp; Go (Jan 2024)</a></li><li id="s7"><a href="https://tech.walmart.com/content/walmart-global-tech/en_us/blog/post/inside-the-network-powering-walmart.html" rel="noopener">Walmart Global Tech: Inside the network powering Walmart (Sept 2025)</a></li><li id="s8"><a href="https://corporate.walmart.com/news/2026/01/11/walmart-and-google-turn-ai-discovery-into-effortless-shopping-experiences" rel="noopener">Walmart: Walmart and Google turn AI discovery into effortless shopping (Jan 2026)</a></li><li id="s9"><a href="https://tech.walmart.com/content/walmart-global-tech/en_us/blog/post/all-in-on-agents.html" rel="noopener">Walmart Global Tech: All in on agents (July 2025)</a></li><li id="s10"><a href="https://techcrunch.com/2018/10/28/walmarts-test-store-for-new-technology-sams-club-now-opens-next-week-in-dallas" rel="noopener">TechCrunch: Sam&#x27;s Club Now test store opens in Dallas (Oct 2018)</a></li><li id="s11"><a href="https://techcrunch.com/2019/03/04/sams-club-to-test-new-scan-go-system-that-uses-computer-vision-instead-of-barcodes" rel="noopener">TechCrunch: Sam&#x27;s Club tests computer vision Scan &amp; Go (Mar 2019)</a></li><li id="s12"><a href="https://corporate.walmart.com/about/samsclub/news/2022/10/20/sams-club-finalizes-national-deployment-of-inventory-scan-brain-corp-becomes-the-worlds-largest-supplier-of-robotic-inventory-scanners" rel="noopener">Walmart: Sam&#x27;s Club finalizes national deployment of Inventory Scan (Oct 2022)</a></li><li id="s13"><a href="https://www.ktvu.com/news/sams-club-phasing-out-checkouts-betting-big-ai-shopping" rel="noopener">KTVU: Sam&#x27;s Club phasing out checkouts, betting on AI (Apr 2025)</a></li></ol>
+</section>
+
+<section id="v-me" hidden>
+<div class="eyebrow">04 · Who built this</div>
+<h2>Iggy Mwangi</h2>
+<div class="grid">
+<div class="panel">
+<p>I am an AI and cloud architect in Dallas with 25 years in enterprise engineering, including four years running machine learning in production for retail at Sam's Club.</p>
+<ul class="tight">
+<li><b>Sam's Club, 2017 to 2021:</b> owned the MLOps lifecycle for retail forecasting, computer vision and real-time analytics, from data checks to deployment, monitoring and lifecycle management.</li>
+<li><b>Apple:</b> modernization with Terraform and Pulumi that cut compute about 30%.</li>
+<li><b>VynixAI, 2025 to now:</b> production AI across Gemini, Claude, GPT and Mistral; cost-aware routing cut LLM spend 27%, and an evaluation harness cut RAG hallucinations 38%.</li>
+</ul>
+<p class="small">More work, tools and my résumé at <a href="/">iggym.github.io</a>.</p>
+</div>
+<div class="panel"><h3 style="margin-top:0">How I work with a retail team</h3>
+<ul class="tight"><li>Start from one store or club and one number, such as exit time, out-of-stocks or forecast error.</li><li>Decide edge or cloud per workload, not per program.</li><li>Ship the platform pieces once: pipelines, model registry, monitoring, evaluation.</li><li>Keep associates in the loop where a model touches members or money.</li></ul></div>
+</div>
+</section>
+
+</div></main>
+<footer><div class="wrap">Portfolio work by Iggy Mwangi. Reference designs are my own and do not describe any company's internal systems. Facts about retailers come only from the public sources listed. Independent; not affiliated with or endorsed by Google, Walmart, Sam's Club or any consulting firm. Google Cloud, Gemini and the other product names are trademarks of their owners, named here only to describe the work.</div></footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)};
+const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('Copied')}catch(e){toast('Copy was blocked by the browser')}};
+const SRC=[
+['s1','InfoWorld: How Walmart abstracts its hybrid cloud for developers (July 2022)','https://www.infoworld.com/article/3666468/how-walmart-abstracts-its-hybrid-cloud-for-developers.html'],
+['s2','Walmart Global Tech: Building an ML-based demand forecasting platform (Oct 2020)','https://medium.com/walmartglobaltech/building-a-machine-learning-based-demand-forecasting-platform-d8c0841c1f07'],
+['s3','SiliconANGLE: Walmart Element cloud AI platform (July 2024)','https://siliconangle.com/2024/07/30/walmart-element-cloud-ai-platform-speed-cutting-costs-supercloud7/'],
+['s4','WWD via Yahoo Finance: Walmart\'s AI push drives Google Cloud deeper (Oct 2021)','https://finance.yahoo.com/news/walmart-ai-push-drives-google-221552882.html'],
+['s5','Walmart Global Tech: Sam\'s Club AI-powered exit technology (Apr 2024)','https://tech.walmart.com/content/walmart-global-tech/en_us/blog/post/sams-club-ai-exit-technology.html'],
+['s6','Walmart Global Tech: The evolution of Scan & Go (Jan 2024)','https://tech.walmart.com/content/walmart-global-tech/en_us/blog/post/skip-the-checkout-line-with-scan-and-go-at-sams-club.html'],
+['s7','Walmart Global Tech: Inside the network powering Walmart (Sept 2025)','https://tech.walmart.com/content/walmart-global-tech/en_us/blog/post/inside-the-network-powering-walmart.html'],
+['s8','Walmart: Walmart and Google turn AI discovery into effortless shopping (Jan 2026)','https://corporate.walmart.com/news/2026/01/11/walmart-and-google-turn-ai-discovery-into-effortless-shopping-experiences'],
+['s9','Walmart Global Tech: All in on agents (July 2025)','https://tech.walmart.com/content/walmart-global-tech/en_us/blog/post/all-in-on-agents.html'],
+['s10','TechCrunch: Sam\'s Club Now test store opens in Dallas (Oct 2018)','https://techcrunch.com/2018/10/28/walmarts-test-store-for-new-technology-sams-club-now-opens-next-week-in-dallas'],
+['s11','TechCrunch: Sam\'s Club tests computer vision Scan & Go (Mar 2019)','https://techcrunch.com/2019/03/04/sams-club-to-test-new-scan-go-system-that-uses-computer-vision-instead-of-barcodes'],
+['s12','Walmart: Sam\'s Club finalizes national deployment of Inventory Scan (Oct 2022)','https://corporate.walmart.com/about/samsclub/news/2022/10/20/sams-club-finalizes-national-deployment-of-inventory-scan-brain-corp-becomes-the-worlds-largest-supplier-of-robotic-inventory-scanners'],
+['s13','KTVU: Sam\'s Club phasing out checkouts, betting on AI (Apr 2025)','https://www.ktvu.com/news/sams-club-phasing-out-checkouts-betting-big-ai-shopping']];
+const ref=id=>{const i=SRC.findIndex(s=>s[0]===id);return `<sup><a href='#${id}'>${i+1}</a></sup>`};
+const L=(n,c,k)=>({n,c,k});
+const ARCH=[
+{id:'fc',n:'Demand forecasting and replenishment',p:'Forecast sales for every item in every store and turn it into orders before the shelf runs empty.',
+ layers:[L('Sources',['Point of sale','E-commerce orders','Promotions and prices','Weather and events']),L('Ingest',['Pub/Sub','Dataflow','Storage Transfer']),L('Data',['BigQuery','Cloud Storage','Dataplex'],'data'),L('Train',['Vertex AI Pipelines','BigQuery ML','GKE with GPUs'],'ai'),L('Serve',['Batch predictions to BigQuery','Cloud Composer schedules']),L('Act',['Replenishment orders','Looker for planners'])],
+ dec:['Separate model tracks for fast movers, long tail, seasonal events and new items; one model never fits all.','Backtest a full year before switching a department over.','Run forecasts as batch jobs on a schedule; save real-time serving for the few places that need it.','Keep the feature tables in BigQuery so analysts and models read the same numbers.'],
+ sc:[['Walmart\'s forecasting platform launched on U.S. meat and produce in 2018, moved to the cloud in 2019 and covered all key U.S. departments by 2020.','s2'],['Backtests showed about 300 bps accuracy gain in the U.S. and 500 bps internationally.','s2'],['BigQuery improved Walmart\'s processing time 23% and helped close the books in 3 days instead of 5.','s4']],
+ mine:'At Sam\'s Club I owned the MLOps lifecycle for retail forecasting models, and automated the data-quality workflows that ended manual patching of the pipelines.'},
+{id:'sg',n:'Scan and go with a computer vision exit',p:'Members scan and pay in the app, and cameras at the door confirm the cart matches the receipt without a manual check.',
+ layers:[L('Store edge',['Exit cameras','Google Distributed Cloud connected','Edge inference on GKE'],'edge'),L('App',['Mobile app','Cloud Run APIs','Apigee']),L('Transactions',['Spanner for carts and receipts','Pub/Sub events'],'data'),L('Models',['Vertex AI training','Model Registry','Labeling queue for new items'],'ai'),L('Associate',['Exit associate app with flagged carts']),L('Observe',['Cloud Monitoring','BigQuery for exit analytics'])],
+ dec:['Run detection at the edge so the door keeps working when the store\'s internet drops.','Match carts to open receipts per club, not across the fleet, to keep the search small.','Send only hard cases and new items to the cloud for labeling and retraining.','Flag to an associate; never stop a member on a model\'s word alone.'],
+ sc:[['Sam\'s Club\'s exit system matches carts to receipts in seconds and was live at more than 120 clubs by April 2024, with members leaving 23% faster.','s5'],['Its models are trained on millions of item images, and new inventory is queued for labeling.','s5'],['Scan & Go launched in 2016 and passed 9.6 million downloads by 2024.','s6'],['In 2025 Sam\'s Club said it would phase out traditional checkouts across its clubs.','s13']],
+ mine:'At Sam\'s Club I ran MLOps for computer vision and real-time analytics models: data checks, deployment, monitoring and lifecycle management.'},
+{id:'sh',n:'Shelf and inventory intelligence',p:'Robots or fixed cameras photograph the aisles so the store knows what is missing, misplaced or mispriced.',
+ layers:[L('Capture',['Robot scanners','Fixed shelf cameras'],'edge'),L('Land',['Cloud Storage','Pub/Sub']),L('See',['Vertex AI vision models','Document AI for price labels'],'ai'),L('Compare',['BigQuery: planogram, price file, on-hand'],'data'),L('Act',['Tasks to associate devices','Looker scorecards'])],
+ dec:['Compare what the camera sees against three truths: the planogram, the price file and on-hand counts.','Push one clear task to an associate, not a dashboard.','Measure success in fixed out-of-stocks and price errors, not images processed.'],
+ sc:[['By October 2022, Inventory Scan towers on almost 600 Sam\'s Club floor scrubbers reported product location, planogram compliance, stock levels and price accuracy.','s12'],['The 2018 Sam\'s Club Now test store in Dallas planned a system of over 700 cameras for inventory and layout.','s10']],
+ mine:'My Sam\'s Club work kept data integrity pipelines and computer vision models predictable in production, which is what makes shelf data trustworthy.'},
+{id:'pz',n:'Member personalization and agentic commerce',p:'Know each member across app, web and club, and let them shop through assistants, including ones outside the retailer\'s own app.',
+ layers:[L('Signals',['App and web events','Club purchases','Membership data']),L('Profile',['BigQuery member 360','Vertex AI Feature Store'],'data'),L('Rank',['Vertex AI Search for commerce','Recommendations models'],'ai'),L('Converse',['Gemini on Vertex AI','Agent Builder','Grounding on catalog and inventory'],'ai'),L('Commerce',['Cart and checkout APIs','Open agent commerce protocols'])],
+ dec:['Ground every answer in live price and inventory; a confident wrong price costs trust.','Ask members to link accounts before using purchase history.','Route simple questions to small models; it is most of the traffic and most of the bill.'],
+ sc:[['In January 2026 Walmart and Google announced shopping with Walmart and Sam\'s Club inside Gemini, through the Universal Commerce Protocol, with linked-account personalization.','s8'],['The 2018 Sam\'s Club Now app pre-filled shopping lists with machine learning on purchase history.','s10']],
+ mine:'At VynixAI, cost-aware routing across Gemini, Claude, GPT and Mistral cut LLM spend 27%, and an evaluation harness cut RAG hallucinations 38%.'},
+{id:'hy',n:'Hybrid multi-cloud store platform',p:'One way to build and run software across public clouds, a private cloud and thousands of stores.',
+ layers:[L('Developers',['Internal developer portal','Golden paths and templates']),L('Fleet',['GKE Enterprise fleet','Config Sync','Policy Controller']),L('Clouds',['Google Cloud regions','Second public cloud','Private cloud'],'data'),L('Store edge',['Google Distributed Cloud connected','Local services for checkout and pricing'],'edge'),L('Network',['Cloud Interconnect','Store WAN']),L('Operate',['Cloud Monitoring','SLOs per store service'])],
+ dec:['Most applications are generic and can run anywhere; place them by cost and latency, not habit.','Give developers one platform so the cloud underneath is a placement decision.','Stage changes in an environment that mirrors production before they reach stores.'],
+ sc:[['Walmart\'s triplet model pairs two public clouds (Azure and Google Cloud) with its private cloud across West, Central and East regions, under the Walmart Cloud Native Platform.','s1'],['It planned up to 10,000 edge cloud nodes at stores and distribution centers, with checkout and pricing named as edge workloads.','s1'],['Walmart\'s network spans more than 10,000 stores and about 10 petabytes of data a day.','s7']],
+ mine:'At Apple I led modernization with Terraform and Pulumi that cut compute about 30%, and earlier I worked as a hybrid cloud architect.'},
+{id:'ag',n:'Associate, partner and developer agents',p:'A few front-door assistants for associates, suppliers and engineers, each calling specialist agents behind it.',
+ layers:[L('Front doors',['Associate assistant','Partner assistant','Developer assistant']),L('Orchestrate',['Agent Builder','Agent-to-agent calls','Tool registry']),L('Specialists',['Schedules and benefits','Sales trends','Onboarding and orders'],'ai'),L('Ground',['Vertex AI Search over SOPs','BigQuery for sales data'],'data'),L('Govern',['Evaluation sets','Access by role','Audit logs'])],
+ dec:['Few front doors, many specialists; people should not have to pick an agent.','Every specialist ships with an evaluation set and an owner.','Agents act with the person\'s permissions, never broader ones.'],
+ sc:[['Walmart described four super agents in July 2025: for customers, associates, partners and developers, each backed by specialist agents.','s9']],
+ mine:'At VynixAI my agent routing work raised task success 42% and cut debugging time 70%.'},
+{id:'ml',n:'MLOps platform for a retail enterprise',p:'One shared path from notebook to production for every data science team.',
+ layers:[L('Build',['Vertex AI Workbench','Shared feature definitions']),L('Pipeline',['Vertex AI Pipelines','Cloud Build','Artifact Registry'],'ai'),L('Register',['Vertex AI Model Registry','Approval gates']),L('Serve',['Vertex AI endpoints','GKE for custom serving','Batch to BigQuery']),L('Watch',['Model Monitoring','Data quality checks','Cost per model'],'data')],
+ dec:['Make the paved road the fastest road, so teams choose it.','Check data quality before training and before serving.','Track cost per model alongside accuracy.'],
+ sc:[['Walmart\'s Element platform runs CPU, GPU and TPU work across clouds and deploys models in minutes versus days.','s3']],
+ mine:'At Sam\'s Club I mentored teams in MLOps so models moved from notebooks to production with predictable behavior.'}];
+let cur=ARCH[0].id;
+$('#aPick').innerHTML=ARCH.map(a=>`<button data-a="${a.id}" aria-pressed="false">${a.n}</button>`).join('');
+function aRender(){const a=ARCH.find(x=>x.id===cur);
+ document.querySelectorAll('#aPick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===cur));
+ $('#aName').textContent=a.n;$('#aProb').textContent=a.p;
+ $('#aLayers').innerHTML=a.layers.map((l,i)=>(i?'<div class="arrow" aria-hidden="true">&#8595;</div>':'')+`<div class="layer ${l.k||''}"><span>${l.n}</span><div class="chips">${l.c.map(c=>`<span class="chip">${c}</span>`).join('')}</div></div>`).join('');
+ $('#aDec').innerHTML=a.dec.map(d=>`<li>${d}</li>`).join('');
+ $('#aScale').innerHTML=a.sc.map(s=>`<li>${s[0]}${ref(s[1])}</li>`).join('');
+ $('#aMine').innerHTML=`<b>From my own work</b>${a.mine}`;
+ const sec=$('#v-arch');sec.classList.add('intro');setTimeout(()=>sec.classList.remove('intro'),900)}
+$('#aPick').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.a;aRender()}});
+$('#aCopy').addEventListener('click',()=>{const a=ARCH.find(x=>x.id===cur);copy(`${a.n} on Google Cloud\n${a.p}\n\n`+a.layers.map(l=>`${l.n}: ${l.c.join(', ')}`).join('\n')+'\n\nDesign calls:\n'+a.dec.map(d=>'- '+d).join('\n')+'\n\nFrom Retail on Google Cloud by Iggy Mwangi')});
+
+/* edge */
+const ids=['eStores','eCams','eFps','eKb','eHrs','eUp','eTarget','eRtt','eShare'];
+const fmtB=gb=>gb>=1000?(gb/1000).toFixed(gb>=10000?0:1)+' TB':gb>=1?gb.toFixed(gb>=100?0:1)+' GB':(gb*1000).toFixed(0)+' MB';
+let E={};
+function eCalc(){ids.forEach(i=>E[i]=Math.max(0,+$('#'+i).value||0));const off=$('#eOff').checked;
+ const perStore=E.eCams*E.eFps*3600*E.eHrs*E.eKb/1e6; // GB/day
+ const fleet=perStore*E.eStores, edgeStore=perStore*E.eShare/100, edgeFleet=edgeStore*E.eStores;
+ const needMbps=E.eCams*E.eFps*E.eKb*8/1000; // Mbps sustained
+ const upMs=E.eUp>0?E.eKb*8/E.eUp:1e9; // ms to send one frame on idle link
+ const cloudMs=Math.round(E.eRtt+upMs+150), edgeMs=150;
+ const saturated=needMbps>E.eUp*0.7, slow=cloudMs>E.eTarget;
+ const v=off||saturated||slow?'Edge':'Cloud';
+ const why=[];if(off)why.push('the door has to keep working offline');if(saturated)why.push(`streaming needs ${needMbps.toFixed(0)} Mbps, more than 70% of the uplink`);if(slow)why.push(`a cloud round trip takes about ${cloudMs} ms, over your ${E.eTarget} ms target`);
+ $('#eVerdict').textContent=v==='Edge'?'Infer at the edge':'Cloud works';
+ $('#eWhy').textContent=v==='Edge'?`Run the models in the store, because ${why.join(', and ')}. Send only hard cases to the cloud for labeling and retraining.`:`Streaming fits the uplink and meets the ${E.eTarget} ms target, so central inference is simpler to run. Revisit if stores need to work offline.`;
+ const mx=Math.max(fleet,1e-9);
+ $('#eBars').innerHTML=[['Stream everything',fleet,'alt'],['Edge inference',edgeFleet,'']].map(r=>`<div class="bar"><span>${r[0]}</span><div class="track"><div class="fill ${r[2]}" style="width:${Math.max(.5,r[1]/mx*100).toFixed(1)}%"></div></div><b>${fmtB(r[1])}</b></div>`).join('');
+ $('#eFigs').innerHTML=`<div><strong>${fmtB(perStore)}</strong><span class="small">video per store a day</span></div><div><strong>${needMbps.toFixed(0)} Mbps</strong><span class="small">to stream one store live</span></div><div><strong>${cloudMs} ms</strong><span class="small">rough cloud decision time</span></div>`;
+ return {perStore,fleet,edgeFleet,needMbps,cloudMs,v}}
+document.querySelector('#v-edge').addEventListener('input',eCalc);
+$('#eCopy').addEventListener('click',()=>{const r=eCalc();copy(`Store vision sizing: ${E.eStores} stores x ${E.eCams} cameras at ${E.eFps} fps\nStream everything: ${fmtB(r.fleet)} a day across the fleet (${r.needMbps.toFixed(0)} Mbps per store)\nEdge inference: ${fmtB(r.edgeFleet)} a day\nRecommendation: ${$('#eVerdict').textContent}. ${$('#eWhy').textContent}\n\nFrom Retail on Google Cloud by Iggy Mwangi`)});
+
+/* timeline */
+const TL=[['2016','Scan & Go launches as a standalone Sam\'s Club app; it joins the main app in 2018.','s6'],
+['2018','Sam\'s Club Now opens in Dallas: a 32,000 sq ft test club, app-only checkout, electronic shelf labels and plans for over 700 cameras, built by 100-plus local engineers.','s10'],
+['2019','Sam\'s Club tests computer vision Scan & Go that recognizes items without barcodes; Walmart\'s forecasting platform moves to the cloud.','s11'],
+['2021','Walmart runs its most data-heavy decisions on BigQuery, cutting processing time 23% and closing its books in 3 days instead of 5.','s4'],
+['2022','The triplet model: Azure, Google Cloud and a private cloud under one developer platform, with up to 10,000 edge nodes planned. Sam\'s Club finishes Inventory Scan on almost 600 floor scrubbers.','s1'],
+['2024','Sam\'s Club exit technology reaches more than 120 clubs, members leave 23% faster; Walmart\'s Element ML platform runs across clouds.','s5'],
+['2025','Walmart goes all in on four super agents; Sam\'s Club says it will phase out traditional checkouts; its network carries about 10 PB of data a day.','s9'],
+['2026','Walmart and Google announce shopping in Gemini through the Universal Commerce Protocol.','s8']];
+$('#fTl').innerHTML=TL.map(t=>`<div class="ev"><div class="yr">${t[0]}</div><div>${t[1]}${ref(t[2])}</div></div>`).join('');
+
+/* routing */
+const views=['arch','edge','field','me'];
+function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:(SRC.some(s=>s[0]===h)?'field':'arch');
+ views.forEach(x=>{$('#v-'+x).hidden=x!==v});
+ document.querySelectorAll('nav a,.tile').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v));
+ if(SRC.some(s=>s[0]===h)){const el=document.getElementById(h);el&&el.scrollIntoView()}
+ else if(window.__r)$('nav.tabs').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});window.__r=1;
+ const sec=$('#v-'+v);sec.classList.add('intro');setTimeout(()=>sec.classList.remove('intro'),1200)}
+addEventListener('hashchange',route);
+aRender();eCalc();route();
+}
+</script>
+</body>
+</html>
