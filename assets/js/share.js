@@ -12,7 +12,7 @@
   // <a data-newsletter hidden> to get the link. If emptied, links fall back to the LinkedIn profile.
   var NEWSLETTER = 'https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7536776700773257216';
   var BRIEF_URL = NEWSLETTER || LI;
-  var BRIEF_LABEL = NEWSLETTER ? 'Get the monthly AI brief' : 'Follow on LinkedIn for the monthly AI brief';
+  var BRIEF_LABEL = NEWSLETTER ? 'Get the weekly AI brief' : 'Follow on LinkedIn for the weekly AI brief';
   document.querySelectorAll('[data-newsletter]').forEach(function (a) {
     a.href = BRIEF_URL; a.rel = 'noopener'; a.hidden = false;
     if (!NEWSLETTER && a.hasAttribute('data-follow-text')) a.textContent = a.getAttribute('data-follow-text');
