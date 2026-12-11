@@ -139,6 +139,45 @@ ul.tight{margin:6px 0 0;padding-left:20px}ul.tight li{margin:4px 0}
 .ev a{font-size:13px}
 sup a{text-decoration:none;font-size:11px;font-weight:700}
 @media(max-width:600px){.layer{grid-template-columns:minmax(0,1fr);gap:6px}.ev{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* ---- diagrams and charts ---- */
+:root{--k-edge:light-dark(#e2471f,#e8693d);--k-data:light-dark(#0f9e9a,#1aa8a2);--k-ai:light-dark(#5b3ff0,#8f7bff);--k-base:light-dark(#8a8fa8,#6c7290)}
+:root[data-theme=light]{--k-edge:#e2471f;--k-data:#0f9e9a;--k-ai:#5b3ff0}:root[data-theme=dark]{--k-edge:#e8693d;--k-data:#1aa8a2;--k-ai:#8f7bff}
+.heroviz{margin:26px 0 0;border-radius:22px;background:rgb(255 255 255/.04);border:1px solid rgb(255 255 255/.12);padding:12px 14px 10px}
+.heroviz svg{display:block;width:100%;height:auto;max-height:240px}
+.heroviz figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;font-size:13px;color:#b9bdd8;margin-top:6px}
+.heroviz figcaption b{color:var(--lime);font-weight:700}
+.vpanel{background:var(--card);border:1px solid var(--rule);border-radius:22px;padding:18px clamp(14px,2.2vw,24px);box-shadow:var(--shadow);margin:0 0 22px}
+.vhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:10px}
+.vhead h3{margin:0;font-size:18px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.vbox{position:relative}
+.vbox svg{display:block;width:100%;height:auto;overflow:visible}
+.vbox text{font-family:Inter,system-ui,sans-serif}
+.vnode{cursor:pointer;transition:opacity .25s}
+.vnode:focus{outline:none}.vnode:focus-visible rect{stroke:var(--acc);stroke-width:3}
+.dim .vnode{opacity:.28}.dim .vnode.on{opacity:1}
+.vlink{fill:none;stroke:var(--rule);stroke-width:10;stroke-linecap:round}
+.vdash{fill:none;stroke:var(--mute);stroke-width:1.5;stroke-dasharray:3 7;animation:dash 1.2s linear infinite;opacity:.7}
+@keyframes dash{to{stroke-dashoffset:-20}}
+.vstep{min-height:2.6em;margin:8px 0 0;font-size:14px;color:var(--mute)}
+.vstep b{color:var(--ink)}
+.vtip{position:fixed;z-index:30;pointer-events:none;max-width:260px;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:8px 10px;border-radius:10px;opacity:0;transition:opacity .12s;box-shadow:0 8px 24px rgb(0 0 0/.25)}
+.vtip.on{opacity:1}
+.vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+@media(max-width:900px){.vgrid{grid-template-columns:minmax(0,1fr)}}
+.cell{cursor:pointer}.cell:focus{outline:none}.cell:focus-visible rect{stroke:var(--acc);stroke-width:3}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 22px}
+.nums div{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow)}
+.nums strong{display:block;font:800 34px/1.05 "Bricolage Grotesque",Inter,sans-serif;background:linear-gradient(90deg,var(--g1),var(--g2) 70%,var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nums span{font-size:13px;color:var(--mute)}
+.tog{display:flex;flex-wrap:wrap;gap:8px}
+.tog button{min-height:38px;padding:0 14px;font-size:14px;background:var(--card);color:var(--ink);border:1px solid var(--rule)}
+.tog button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.vdash{animation:none}.vnode{transition:none}}
 </style></head>
 <body>
 <header class="hero"><div class="wrap">
@@ -152,6 +191,10 @@ sup a{text-decoration:none;font-size:11px;font-weight:700}
 <a class="tile" href="#me"><i>04</i><b>Who built this</b><small>Sam's Club MLOps to production AI</small></a>
 </div>
 <div class="stats"><span><strong>10 PB</strong>of data a day at the largest US retailer<sup><a href="#s7">7</a></sup></span><span><strong>23%</strong>faster club exits with computer vision<sup><a href="#s5">5</a></sup></span><span><strong>7</strong>reference designs</span></div>
+<figure class="heroviz" aria-label="Animated illustration: store camera frames are decided at the store edge, and only hard cases travel on to the clouds">
+<svg id="heroNet" viewBox="0 0 640 210" role="img" aria-hidden="true"></svg>
+<figcaption><span>Illustration: frames from a fleet of stores, decided at the store edge. Only hard cases travel to the cloud for labeling and retraining.</span><span><b id="hnEdge">0</b> decided in store · <b id="hnCloud">0</b> sent to cloud</span></figcaption>
+</figure>
 </div></header>
 <span id="arch"></span><span id="edge"></span><span id="field"></span><span id="me"></span>
 <nav class="tabs" aria-label="Sections"><div class="wrap">
@@ -164,6 +207,13 @@ sup a{text-decoration:none;font-size:11px;font-weight:700}
 <h2>Seven retail systems, designed on Google Cloud</h2>
 <p class="lede">Pick a system to see its layers from the store to the decision, the design calls that matter, and what public retail programs show about scale. These are my reference designs, not any company's internal architecture.</p>
 <div class="pick" id="aPick" role="group" aria-label="Choose a system"></div>
+<div class="vpanel" id="aFlowP">
+<div class="vhead"><h3 id="aFlowT">How data moves through the design</h3>
+<div class="legend" aria-hidden="true"><span><i style="background:var(--k-edge)"></i>Store edge</span><span><i style="background:var(--k-data)"></i>Data</span><span><i style="background:var(--k-ai)"></i>AI and models</span><span><i style="background:var(--k-base)"></i>Platform and apps</span></div>
+<button id="aPlay" class="ghost">Play the flow</button></div>
+<div class="vbox" id="aFlow"></div>
+<p class="vstep" id="aStep" aria-live="polite">Tap a layer to focus it, or play the flow from the store to the decision.</p>
+</div>
 <div class="grid">
 <div class="panel"><h3 style="margin-top:0" id="aName"></h3><p class="small" id="aProb"></p><div class="layers" id="aLayers"></div></div>
 <div class="panel result"><h3 style="margin-top:0">Design calls</h3><ul class="tight" id="aDec"></ul><h3>What public programs show</h3><ul class="tight" id="aScale"></ul><div class="mine" id="aMine"></div>
@@ -199,12 +249,28 @@ sup a{text-decoration:none;font-size:11px;font-weight:700}
 <p class="small">Sizing math only; codecs, motion triggers and model size change the real numbers. On Google Cloud, store-edge inference usually means Google Distributed Cloud connected or GKE clusters in the store, managed as one fleet with the cloud.</p>
 </div>
 </div>
+
+<div class="vgrid" style="margin-top:22px">
+<div class="vpanel"><div class="vhead"><h3>Latency budget</h3><div class="legend" aria-hidden="true"><span><i style="background:var(--k-data)"></i>Network round trip</span><span><i style="background:var(--k-edge)"></i>Upload one frame</span><span><i style="background:var(--k-ai)"></i>Model decision</span></div></div>
+<div class="vbox" id="eLat"></div><p class="vstep" id="eLatT"></p></div>
+<div class="vpanel"><div class="vhead"><h3>Store uplink, streaming live</h3></div>
+<div class="vbox" id="eUpl"></div><p class="vstep" id="eUplT"></p></div>
+</div>
+<div class="vpanel"><div class="vhead"><h3>Where live streaming breaks</h3><div class="legend" id="eHeatL" aria-hidden="true"></div></div>
+<p class="small" id="eHeatS" style="margin:0 0 10px"></p>
+<div class="vbox" id="eHeat"></div>
+<p class="vstep">Each cell is the share of one store's uplink needed to stream every analyzed frame live. Tap a cell to load it into the sizing tool. The outlined cell is your current setup.</p></div>
 </section>
 
 <section id="v-field" hidden>
 <div class="eyebrow">03 · Field notes</div>
 <h2>How the largest retailers built their platforms</h2>
 <p class="lede">A timeline from public sources: company tech blogs, press releases and trade press. Each card links to where the fact comes from.</p>
+<div class="nums" id="fNums"></div>
+<div class="vpanel"><div class="vhead"><h3>One platform over several clouds</h3><div class="tog" id="fTog" role="group" aria-label="Take a cloud offline"></div></div>
+<div class="vbox" id="fTrip"></div>
+<p class="vstep" id="fTripT"></p>
+<p class="small" style="margin:0">Simplified from the public description of Walmart's triplet model.<sup><a href="#s1">1</a></sup> The offline toggle is my illustration of why one developer platform over several clouds matters, not a description of how any company fails over.</p></div>
 <div class="tl" id="fTl"></div>
 <h3>Patterns worth copying</h3>
 <ul class="tight">
@@ -305,6 +371,7 @@ function aRender(){const a=ARCH.find(x=>x.id===cur);
  $('#aDec').innerHTML=a.dec.map(d=>`<li>${d}</li>`).join('');
  $('#aScale').innerHTML=a.sc.map(s=>`<li>${s[0]}${ref(s[1])}</li>`).join('');
  $('#aMine').innerHTML=`<b>From my own work</b>${a.mine}`;
+ flowRender(a);
  const sec=$('#v-arch');sec.classList.add('intro');setTimeout(()=>sec.classList.remove('intro'),900)}
 $('#aPick').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.a;aRender()}});
 $('#aCopy').addEventListener('click',()=>{const a=ARCH.find(x=>x.id===cur);copy(`${a.n} on Google Cloud\n${a.p}\n\n`+a.layers.map(l=>`${l.n}: ${l.c.join(', ')}`).join('\n')+'\n\nDesign calls:\n'+a.dec.map(d=>'- '+d).join('\n')+'\n\nFrom Retail on Google Cloud by Iggy Mwangi')});
@@ -327,6 +394,7 @@ function eCalc(){ids.forEach(i=>E[i]=Math.max(0,+$('#'+i).value||0));const off=$
  const mx=Math.max(fleet,1e-9);
  $('#eBars').innerHTML=[['Stream everything',fleet,'alt'],['Edge inference',edgeFleet,'']].map(r=>`<div class="bar"><span>${r[0]}</span><div class="track"><div class="fill ${r[2]}" style="width:${Math.max(.5,r[1]/mx*100).toFixed(1)}%"></div></div><b>${fmtB(r[1])}</b></div>`).join('');
  $('#eFigs').innerHTML=`<div><strong>${fmtB(perStore)}</strong><span class="small">video per store a day</span></div><div><strong>${needMbps.toFixed(0)} Mbps</strong><span class="small">to stream one store live</span></div><div><strong>${cloudMs} ms</strong><span class="small">rough cloud decision time</span></div>`;
+ eViz({perStore,fleet,edgeFleet,needMbps,cloudMs,v,upMs});
  return {perStore,fleet,edgeFleet,needMbps,cloudMs,v}}
 document.querySelector('#v-edge').addEventListener('input',eCalc);
 $('#eCopy').addEventListener('click',()=>{const r=eCalc();copy(`Store vision sizing: ${E.eStores} stores x ${E.eCams} cameras at ${E.eFps} fps\nStream everything: ${fmtB(r.fleet)} a day across the fleet (${r.needMbps.toFixed(0)} Mbps per store)\nEdge inference: ${fmtB(r.edgeFleet)} a day\nRecommendation: ${$('#eVerdict').textContent}. ${$('#eWhy').textContent}\n\nFrom Retail on Google Cloud by Iggy Mwangi`)});
@@ -342,6 +410,153 @@ const TL=[['2016','Scan & Go launches as a standalone Sam\'s Club app; it joins 
 ['2026','Walmart and Google announce shopping in Gemini through the Universal Commerce Protocol.','s8']];
 $('#fTl').innerHTML=TL.map(t=>`<div class="ev"><div class="yr">${t[0]}</div><div>${t[1]}${ref(t[2])}</div></div>`).join('');
 
+
+/* ---- diagrams and charts ---- */
+const NS='http://www.w3.org/2000/svg';
+const RM=matchMedia('(prefers-reduced-motion:reduce)');
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KC={edge:'var(--k-edge)',data:'var(--k-data)',ai:'var(--k-ai)','':'var(--k-base)'};
+/* tooltip */
+const tip=document.createElement('div');tip.className='vtip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);
+const showTip=(t,x,y)=>{tip.innerHTML=t;tip.classList.add('on');const r=tip.getBoundingClientRect();let L=x+14,T=y+14;if(L+r.width>innerWidth-8)L=x-r.width-14;if(T+r.height>innerHeight-8)T=y-r.height-14;tip.style.left=Math.max(8,L)+'px';tip.style.top=Math.max(8,T)+'px'};
+const hideTip=()=>tip.classList.remove('on');
+document.addEventListener('pointerover',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(t)showTip(t.getAttribute('data-tip'),e.clientX,e.clientY)});
+document.addEventListener('pointermove',e=>{if(tip.classList.contains('on')&&e.target.closest&&e.target.closest('[data-tip]'))showTip(e.target.closest('[data-tip]').getAttribute('data-tip'),e.clientX,e.clientY)});
+document.addEventListener('pointerout',e=>{if(e.target.closest&&e.target.closest('[data-tip]'))hideTip()});
+document.addEventListener('focusin',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(t){const r=t.getBoundingClientRect();showTip(t.getAttribute('data-tip'),r.left+r.width/2,r.bottom)}});
+document.addEventListener('focusout',hideTip);addEventListener('scroll',hideTip,{passive:true});
+/* animation loop: each animator runs only while its box is on screen */
+const ANIM=[];
+const seen=new WeakMap();
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>seen.set(x.target,x.isIntersecting))):null;
+function animate(box,tick){ANIM.push({box,tick});if(io)io.observe(box);else seen.set(box,true)}
+let last=0;
+function loop(t){const dt=Math.min(60,t-(last||t));last=t;if(!RM.matches&&!document.hidden)for(const a of ANIM){if(seen.get(a.box)&&a.box.offsetParent!==null)a.tick(dt,t)}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+/* particles along svg paths */
+function particles(g,cls){const P=[];return{spawn(path,o={}){const len=path.getTotalLength();const c=el('circle',{r:o.r||3.2,fill:o.fill||'currentColor',opacity:0},g);P.push({c,path,len,d:0,v:o.v||.12,stop:o.stop?o.stop*len:len,done:o.done});},
+ step(dt){for(let i=P.length-1;i>=0;i--){const q=P[i];q.d+=q.v*dt;const pt=q.path.getPointAtLength(Math.min(q.d,q.stop));q.c.setAttribute('cx',pt.x.toFixed(1));q.c.setAttribute('cy',pt.y.toFixed(1));const f=q.d/q.stop;q.c.setAttribute('opacity',(f<.08?f/.08:f>.9?(1-f)/.1:1).toFixed(2));if(q.d>=q.stop){q.c.remove();P.splice(i,1);q.done&&q.done(q)}}},clear(){P.forEach(q=>q.c.remove());P.length=0}}}
+
+/* hero: stores -> edge -> clouds */
+(function(){const s=$('#heroNet');if(!s)return;
+ const g0=el('g',{},s);const stores=[];
+ for(let r=0;r<4;r++)for(let c=0;c<6;c++){const x=14+c*30,y=26+r*44;el('rect',{x,y,width:20,height:20,rx:5,fill:'none',stroke:'#cfd2ea','stroke-opacity':.55,'stroke-width':1.4},g0);stores.push([x+10,y+10])}
+ el('text',{x:14,y:14,fill:'#b9bdd8','font-size':12,'font-weight':600},g0).textContent='STORES';
+ el('rect',{x:262,y:18,width:30,height:176,rx:12,fill:'rgb(255 138 92/.16)',stroke:'#ff8a5c','stroke-width':1.5},g0);
+ el('text',{x:277,y:14,fill:'#ff8a5c','font-size':12,'font-weight':700,'text-anchor':'middle'},g0).textContent='STORE EDGE';
+ const clouds=[['Google Cloud',40,'#2fd3cd'],['Public cloud 2',105,'#a593ff'],['Private cloud',170,'#cfd2ea']];
+ const cl=clouds.map(([n,y,col])=>{const gg=el('g',{},g0);el('rect',{x:470,y:y-20,width:150,height:40,rx:14,fill:'rgb(255 255 255/.06)',stroke:col,'stroke-width':1.5},gg);el('text',{x:545,y:y+4,fill:'#eceefa','font-size':13,'font-weight':600,'text-anchor':'middle'},gg).textContent=n;return{y,col}});
+ const paths=stores.map(([x,y])=>el('path',{d:`M${x} ${y} C ${x+80} ${y}, 200 ${106+(y-106)*.4}, 277 ${106+(y-106)*.5}`,fill:'none',stroke:'none'},g0));
+ const up=cl.map(c=>el('path',{d:`M292 106 C 380 106, 390 ${c.y}, 470 ${c.y}`,fill:'none',stroke:c.col,'stroke-opacity':.22,'stroke-width':1.2,'stroke-dasharray':'3 6'},g0));
+ const tick=el('g',{},s);const pg=el('g',{},s);const P=particles(pg);let acc=0,ne=0,nc=0;const fmt=n=>n.toLocaleString('en-US');
+ const flash=y=>{const t=el('circle',{cx:277,cy:y,r:4,fill:'#c6f432',opacity:.9},tick);let k=0;const f=()=>{k++;t.setAttribute('r',4+k*.7);t.setAttribute('opacity',(.9-k*.06).toFixed(2));if(k<15)requestAnimationFrame(f);else t.remove()};f()};
+ const go=dt=>{acc+=dt;while(acc>90){acc-=90;const i=Math.floor(Math.random()*paths.length);P.spawn(paths[i],{fill:'#c6f432',v:.16,r:2.6,done:q=>{const end=q.path.getPointAtLength(q.len);if(Math.random()<.06){nc++;const k=Math.floor(Math.random()*3);const pth=el('path',{d:`M277 ${end.y.toFixed(1)} C 380 ${end.y.toFixed(1)}, 390 ${cl[k].y}, 470 ${cl[k].y}`,fill:'none',stroke:'none'},g0);P.spawn(pth,{fill:cl[k].col,v:.14,r:3.2,done:()=>pth.remove()})}else{ne++;flash(end.y)}$('#hnEdge').textContent=fmt(ne);$('#hnCloud').textContent=fmt(nc)}})}P.step(dt)};
+ if(RM.matches){$('#hnEdge').textContent='94%';$('#hnCloud').textContent='6%'}
+ animate(s,go)})();
+
+/* architecture flow */
+let fFocus=-1,fPlay=null,fParts=null,fRail=null;
+function wrap(t,max){const w=t.split(' ');const out=[];let cur='';for(const x of w){if((cur+' '+x).trim().length>max&&cur){out.push(cur);cur=x}else cur=(cur+' '+x).trim()}if(cur)out.push(cur);return out}
+function flowRender(a){const box=$('#aFlow');if(!box)return;box.innerHTML='';fParts&&fParts.clear();
+ const W=Math.max(300,box.clientWidth||860),horiz=W>=700,N=a.layers.length;let H=0;
+ const s=el('svg',{viewBox:`0 0 ${W} 100`,role:'group','aria-label':a.n+': layers from left to right'},box);
+ const gl=el('g',{},s),gn=el('g',{},s),gp=el('g',{},s);const cols=[];
+ if(horiz){const colW=W/N,nw=colW-26,cpl=Math.max(10,Math.floor((nw-18)/7.1));
+  const L=a.layers.map(l=>{const nodes=l.c.map(c=>{const lines=wrap(c,cpl);return{c,lines,h:lines.length*17+16}});return{l,nodes,h:nodes.reduce((s,n)=>s+n.h+8,-8)}});
+  const maxH=Math.max(...L.map(x=>x.h));H=maxH+54;
+  L.forEach((x,i)=>{const x0=i*colW+13;let y=40+(maxH-x.h)/2;const g=el('g',{class:'vnode',tabindex:0,role:'button','data-i':i,'aria-label':`Layer ${i+1}: ${x.l.n}. ${x.l.c.join(', ')}`},gn);
+   el('text',{x:x0+nw/2,y:22,'text-anchor':'middle','font-size':12,'font-weight':700,fill:'var(--mute)','letter-spacing':'.06em'},g).textContent=x.l.n.toUpperCase();
+   x.nodes.forEach(n=>{const r=el('rect',{x:x0,y,width:nw,height:n.h,rx:12,fill:KC[x.l.k||''],'fill-opacity':.13,stroke:KC[x.l.k||''],'stroke-width':1.6,'data-tip':`<b>${esc(x.l.n)}</b><br>${esc(n.c)}`},g);
+    n.lines.forEach((ln,k)=>{el('text',{x:x0+12,y:y+21+k*17,'font-size':13,'font-weight':600,fill:'var(--ink)','pointer-events':'none'},g).textContent=ln});y+=n.h+8});
+   cols.push({x0,x1:x0+nw,cy:40+maxH/2})});
+  let d=`M${cols[0].x0+nw/2} ${cols[0].cy}`;cols.forEach((c,i)=>{if(i){const p=cols[i-1];el('path',{class:'vlink',d:`M${p.x1-6} ${p.cy} C ${p.x1+12} ${p.cy}, ${c.x0-12} ${c.cy}, ${c.x0+6} ${c.cy}`},gl);el('path',{class:'vdash',d:`M${p.x1-6} ${p.cy} L ${c.x0+6} ${c.cy}`},gl)}});
+  d+=` L ${cols[N-1].x0+nw/2} ${cols[N-1].cy}`;fRail=el('path',{d,fill:'none',stroke:'none'},gl)}
+ else{const x0=34,nw=W-x0-2;let y=8;
+  a.layers.forEach((l,i)=>{const g=el('g',{class:'vnode',tabindex:0,role:'button','data-i':i,'aria-label':`Layer ${i+1}: ${l.n}. ${l.c.join(', ')}`},gn);
+   el('text',{x:x0,y:y+12,'font-size':12,'font-weight':700,fill:'var(--mute)','letter-spacing':'.06em'},g).textContent=l.n.toUpperCase();y+=20;const top=y;
+   let x=x0,rowH=0;l.c.forEach(c=>{const w=Math.min(nw,c.length*7.1+24);if(x+w>x0+nw){x=x0;y+=34}el('rect',{x,y,width:w,height:28,rx:10,fill:KC[l.k||''],'fill-opacity':.13,stroke:KC[l.k||''],'stroke-width':1.5,'data-tip':`<b>${esc(l.n)}</b><br>${esc(c)}`},g);el('text',{x:x+12,y:y+19,'font-size':13,'font-weight':600,fill:'var(--ink)','pointer-events':'none'},g).textContent=c;x+=w+6});
+   y+=28;cols.push({cy:(top+y)/2-10,top:top-20,bot:y});el('circle',{cx:14,cy:top+4,r:6,fill:KC[l.k||''],stroke:'var(--card)','stroke-width':2},gl);y+=18});
+  H=y;el('path',{class:'vlink',d:`M14 ${cols[0].top+24} L 14 ${cols[N-1].bot-10}`,'stroke-width':6},gl).parentNode.insertBefore(gl.lastChild,gl.firstChild);
+  fRail=el('path',{d:`M14 ${cols[0].top+24} L 14 ${cols[N-1].bot-10}`,fill:'none',stroke:'none'},gl)}
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ fParts=particles(gp);
+ s.addEventListener('click',e=>{const g=e.target.closest('.vnode');if(g)flowFocus(+g.dataset.i,true)});
+ s.addEventListener('keydown',e=>{const g=e.target.closest('.vnode');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();flowFocus(+g.dataset.i,true)}});
+ fFocus=-1;stopPlay();$('#aStep').textContent='Tap a layer to focus it, or play the flow from the store to the decision.';}
+function flowFocus(i,user){const a=ARCH.find(x=>x.id===cur);const s=$('#aFlow svg');if(!s)return;if(user)stopPlay();
+ if(i===fFocus&&user){fFocus=-1;s.classList.remove('dim');s.querySelectorAll('.vnode').forEach(g=>g.classList.remove('on'));$('#aStep').textContent='Tap a layer to focus it, or play the flow from the store to the decision.';return}
+ fFocus=i;s.classList.add('dim');s.querySelectorAll('.vnode').forEach(g=>g.classList.toggle('on',+g.dataset.i===i));const l=a.layers[i];
+ $('#aStep').innerHTML=`<b>Step ${i+1} of ${a.layers.length}: ${esc(l.n)}.</b> ${esc(l.c.join(', '))}.`}
+function stopPlay(){if(fPlay){clearInterval(fPlay);fPlay=null;$('#aPlay').textContent='Play the flow'}}
+$('#aPlay').addEventListener('click',()=>{if(fPlay){stopPlay();return}const a=ARCH.find(x=>x.id===cur);let i=0;flowFocus(0);$('#aPlay').textContent='Pause';fPlay=setInterval(()=>{i++;if(i>=a.layers.length){stopPlay();const s=$('#aFlow svg');s&&s.classList.remove('dim');fFocus=-1;$('#aStep').innerHTML=`<b>${esc(a.n)}:</b> ${a.layers.length} layers from ${esc(a.layers[0].n.toLowerCase())} to ${esc(a.layers[a.layers.length-1].n.toLowerCase())}.`;return}flowFocus(i)},1500)});
+let fAcc=0;animate($('#aFlow'),dt=>{if(!fRail||!fParts)return;fAcc+=dt;if(fAcc>650){fAcc=0;fParts.spawn(fRail,{fill:'var(--acc)',v:.11,r:4})}fParts.step(dt)});
+let rT;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{const a=ARCH.find(x=>x.id===cur);flowRender(a);eViz()},180)});
+
+/* edge charts */
+let EV=null;
+function eViz(r){if(r)EV=r;r=EV;if(!r)return;
+ /* latency */
+ {const box=$('#eLat');box.innerHTML='';const W=Math.max(280,box.clientWidth||460),lab=86,pr=64,H=128,plotW=W-lab-pr;
+  const cloud=[['Network round trip',E.eRtt,'var(--k-data)'],['Upload one frame',r.upMs,'var(--k-edge)'],['Model decision',150,'var(--k-ai)']],edge=[['Model decision',150,'var(--k-ai)']];
+  const tot=r.cloudMs,mx=Math.max(E.eTarget*1.12,tot*1.05,200),X=v=>lab+v/mx*plotW;
+  const s=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':`Cloud path ${tot} ms, edge path 150 ms, target ${E.eTarget} ms`},box);
+  [0,.25,.5,.75,1].forEach(f=>{const v=mx*f;el('line',{x1:X(v),x2:X(v),y1:14,y2:H-22,stroke:'var(--rule)'},s);el('text',{x:X(v),y:H-6,'font-size':11,fill:'var(--mute)','text-anchor':'middle'},s).textContent=Math.round(v)+' ms'});
+  [['Cloud',cloud,24],['Edge',edge,66]].forEach(([n,segs,y])=>{el('text',{x:0,y:y+17,'font-size':13,'font-weight':600,fill:'var(--ink)'},s).textContent=n;let x=0;
+   segs.forEach((sg,k)=>{const x1=X(x),w=Math.max(2,X(x+sg[1])-x1-(k<segs.length-1?2:0));el('rect',{x:x1,y,width:w,height:26,rx:k===segs.length-1?4:1.5,fill:sg[2],'data-tip':`<b>${n}: ${sg[0]}</b><br>${Math.round(sg[1])} ms`,tabindex:0},s);x+=sg[1]});
+   const t=segs.reduce((a,b)=>a+b[1],0);el('text',{x:X(t)+6,y:y+18,'font-size':13,'font-weight':700,fill:'var(--ink)'},s).textContent=Math.round(t)+' ms'});
+  el('line',{x1:X(E.eTarget),x2:X(E.eTarget),y1:8,y2:H-22,stroke:'var(--ink)','stroke-width':1.5,'stroke-dasharray':'4 4'},s);
+  el('text',{x:Math.min(X(E.eTarget),W-4),y:9,'font-size':11,'font-weight':700,fill:'var(--ink)','text-anchor':X(E.eTarget)>W-60?'end':'middle'},s).textContent='Target';
+  $('#eLatT').innerHTML=tot>E.eTarget?`<b>The cloud path takes ${tot} ms</b>, over your ${E.eTarget} ms target; the edge decides in about 150 ms.`:`<b>Both paths fit.</b> The cloud path takes ${tot} ms against a ${E.eTarget} ms target, with ${E.eTarget-tot} ms to spare.`}
+ /* uplink */
+ {const box=$('#eUpl');box.innerHTML='';const W=Math.max(280,box.clientWidth||460),H=110,mx=Math.max(E.eUp,r.needMbps)*1.15||1,X=v=>v/mx*(W-8);
+  const s=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':`Live streaming needs ${r.needMbps.toFixed(0)} Mbps of a ${E.eUp} Mbps uplink`},box);
+  el('rect',{x:0,y:34,width:X(E.eUp),height:30,rx:4,fill:'var(--soft)',stroke:'var(--rule)'},s);
+  el('rect',{x:0,y:40,width:Math.max(2,X(r.needMbps)),height:18,rx:4,fill:'var(--k-data)','data-tip':`<b>Needed to stream live</b><br>${r.needMbps.toFixed(0)} Mbps`},s);
+  [[E.eUp*.7,'70% safe limit'],[E.eUp,'Uplink '+E.eUp+' Mbps']].forEach(([v,t],k)=>{el('line',{x1:X(v),x2:X(v),y1:26,y2:72,stroke:'var(--ink)','stroke-width':1.5,'stroke-dasharray':k?'':'4 3'},s);el('text',{x:X(v),y:k?20:88,'font-size':11,'font-weight':700,fill:'var(--ink)','text-anchor':X(v)>W-70?'end':X(v)<70?'start':'middle'},s).textContent=t});
+  const pct=E.eUp?r.needMbps/E.eUp*100:0;el('text',{x:0,y:H-2,'font-size':13,'font-weight':600,fill:'var(--ink)'},s).textContent=`Needed: ${r.needMbps.toFixed(0)} Mbps`;
+  $('#eUplT').innerHTML=pct>70?`<b>Streaming would use ${pct.toFixed(0)}% of the uplink</b>, past the 70% safe limit, leaving little room for payments, pricing and the app.`:`<b>Streaming uses ${pct.toFixed(0)}% of the uplink</b>, inside the 70% safe limit.`}
+ /* heatmap */
+ {const box=$('#eHeat');box.innerHTML='';const cams=[8,16,24,32,40,48,64,80],fps=[.5,1,2,3,4,6,8];const W=Math.max(300,box.clientWidth||900),lab=72,top=22,cw=(W-lab)/fps.length,ch=34,H=top+cams.length*ch+30;
+  const dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';
+  const ramp=dark?['#0f5250','#1c7672','#2e9c97','#55bfba','#8fdad6']:['#62bfba','#38a6a1','#1f8782','#136661','#0a4643'];
+  const bins=[[0,25,'under 25%'],[25,50,'25 to 50%'],[50,70,'50 to 70%'],[70,100,'70 to 100%'],[100,1e9,'over 100%']];
+  const bi=v=>bins.findIndex(b=>v>=b[0]&&v<b[1]);
+  $('#eHeatL').innerHTML=bins.map((b,i)=>`<span><i style="background:${ramp[i]}"></i>${b[2]}</span>`).join('');
+  $('#eHeatS').textContent=`Uplink share by cameras per store and frames analyzed per second, at ${E.eKb} KB per frame and a ${E.eUp} Mbps uplink.`;
+  const s=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'group','aria-label':'Uplink share needed by cameras and frame rate'},box);
+  el('text',{x:lab+(W-lab)/2,y:12,'font-size':11,'font-weight':700,fill:'var(--mute)','text-anchor':'middle'},s).textContent='FRAMES PER SECOND, PER CAMERA';
+  fps.forEach((f,c)=>el('text',{x:lab+c*cw+cw/2,y:H-10,'font-size':12,fill:'var(--mute)','text-anchor':'middle'},s).textContent=f+' fps');
+  const nearC=cams.reduce((b,x,i)=>Math.abs(x-E.eCams)<Math.abs(cams[b]-E.eCams)?i:b,0),nearF=fps.reduce((b,x,i)=>Math.abs(x-E.eFps)<Math.abs(fps[b]-E.eFps)?i:b,0);
+  cams.forEach((cm,rI)=>{el('text',{x:lab-10,y:top+rI*ch+ch/2+4,'font-size':12,fill:'var(--mute)','text-anchor':'end'},s).textContent=cm+' cams';
+   fps.forEach((f,c)=>{const v=E.eUp?cm*f*E.eKb*8/1000/E.eUp*100:999,k=bi(v);const g=el('g',{class:'cell',tabindex:0,role:'button','data-c':cm,'data-f':f,'aria-label':`${cm} cameras at ${f} fps: ${v.toFixed(0)}% of uplink`,'data-tip':`<b>${cm} cameras at ${f} fps</b><br>${(cm*f*E.eKb*8/1000).toFixed(0)} Mbps, ${v>=1000?'over 10x':v.toFixed(0)+'%'} of the uplink`},s);
+    el('rect',{x:lab+c*cw+1,y:top+rI*ch+1,width:cw-2,height:ch-2,rx:4,fill:ramp[k]},g);
+    const light=dark?k>=3:k<=1;el('text',{x:lab+c*cw+cw/2,y:top+rI*ch+ch/2+4,'font-size':12,'font-weight':600,'text-anchor':'middle',fill:light?'#0b0d17':'#ffffff','pointer-events':'none'},g).textContent=v>=1000?'>999%':v.toFixed(0)+'%'})});
+  el('rect',{x:lab+nearF*cw+1,y:top+nearC*ch+1,width:cw-2,height:ch-2,rx:4,fill:'none',stroke:'var(--acc)','stroke-width':3,'pointer-events':'none'},s);
+  const pick=g=>{$('#eCams').value=g.dataset.c;$('#eFps').value=g.dataset.f;eCalc();toast(`Loaded ${g.dataset.c} cameras at ${g.dataset.f} fps`)};
+  s.addEventListener('click',e=>{const g=e.target.closest('.cell');if(g)pick(g)});s.addEventListener('keydown',e=>{const g=e.target.closest('.cell');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g)}})}
+}
+
+/* field: numbers and the multi-cloud diagram */
+const NUMS=[[10,' PB','of data a day across Walmart\'s network','s7',''],[10000,'+','stores on that network','s7',''],[10000,'','edge cloud nodes planned at stores and DCs in 2022','s1',''],[120,'+','clubs with AI exit technology by April 2024','s5',''],[23,'%','faster exits for members at those clubs','s5',''],[9.6,'M+','Scan & Go downloads by January 2024','s6','']];
+$('#fNums').innerHTML=NUMS.map((n,i)=>`<div><strong data-n="${n[0]}" data-s="${n[1]}">${n[0].toLocaleString('en-US')}${n[1]}</strong><span>${n[2]}${ref(n[3])}</span></div>`).join('');
+function countUp(){if(RM.matches)return;document.querySelectorAll('#fNums strong').forEach(e=>{const n=+e.dataset.n,s=e.dataset.s,dec=n%1?1:0,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1100),v=n*(1-Math.pow(1-k,3));e.textContent=(dec?v.toFixed(1):Math.round(v).toLocaleString('en-US'))+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+const CL=[['Azure','var(--k-ai)'],['Google Cloud','var(--k-data)'],['Private cloud','var(--k-base)']];let off=-1,tParts=null,tPaths=[];
+$('#fTog').innerHTML='<button aria-pressed="true" data-o="-1">All clouds up</button>'+CL.map((c,i)=>`<button aria-pressed="false" data-o="${i}">${c[0]} offline</button>`).join('');
+$('#fTog').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;off=+b.dataset.o;document.querySelectorAll('#fTog button').forEach(x=>x.setAttribute('aria-pressed',x===b));tripRender()});
+function tripRender(){const box=$('#fTrip');box.innerHTML='';tParts&&tParts.clear();const W=Math.max(300,box.clientWidth||900),H=250,cw=Math.min(220,(W-40)/3),gap=(W-cw*3)/4;
+ const s=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'One developer platform over three clouds, serving store and distribution center edge nodes'},box);const gl=el('g',{},s),gn=el('g',{},s),gp=el('g',{},s);
+ el('rect',{x:gap,y:10,width:W-gap*2,height:40,rx:14,fill:'var(--soft)',stroke:'var(--rule)','stroke-width':1.5},gn);el('text',{x:W/2,y:35,'text-anchor':'middle','font-size':14,'font-weight':700,fill:'var(--ink)'},gn).textContent='One developer platform';
+ const cx=CL.map((c,i)=>gap+i*(cw+gap)+cw/2);
+ CL.forEach((c,i)=>{const down=i===off;const g=el('g',{opacity:down?.3:1,'data-tip':`<b>${c[0]}</b><br>${down?'Offline in this illustration; work runs on the other two.':'Serving workloads placed by cost and latency.'}`,tabindex:0},gn);el('rect',{x:cx[i]-cw/2,y:100,width:cw,height:46,rx:14,fill:c[1],'fill-opacity':.14,stroke:c[1],'stroke-width':1.8,'stroke-dasharray':down?'5 5':''},g);el('text',{x:cx[i],y:128,'text-anchor':'middle','font-size':14,'font-weight':700,fill:'var(--ink)'},g).textContent=c[0]+(down?' (offline)':'')});
+ el('text',{x:W/2,y:166,'text-anchor':'middle','font-size':12,fill:'var(--mute)'},gn).textContent='across West, Central and East regions';
+ const ex=Array.from({length:9},(_,i)=>gap+i*((W-gap*2)/8));ex.forEach(x=>el('rect',{x:x-9,y:212,width:18,height:18,rx:5,fill:'none',stroke:'var(--k-edge)','stroke-width':1.6},gn));
+ el('text',{x:W/2,y:246,'text-anchor':'middle','font-size':12,fill:'var(--mute)'},gn).textContent='Store and DC edge nodes';
+ tPaths=[];CL.forEach((c,i)=>{if(i===off)return;el('path',{class:'vdash',d:`M${cx[i]} 50 L ${cx[i]} 100`},gl);ex.forEach(x=>{const p=el('path',{d:`M${x} 212 C ${x} 185, ${cx[i]} 175, ${cx[i]} 146`,fill:'none',stroke:'var(--rule)','stroke-width':1},gl);tPaths.push([p,c[1]])})});
+ tParts=particles(gp);
+ $('#fTripT').innerHTML=off<0?'<b>All three clouds serve the stores.</b> Teams deploy to one platform, and placement is a decision, not a rewrite.':`<b>${CL[off][0]} is offline in this illustration.</b> The same platform places work on the other two, so stores keep their services.`}
+let tAcc=0;animate($('#fTrip'),dt=>{if(!tParts||!tPaths.length)return;tAcc+=dt;if(tAcc>160){tAcc=0;const [p,c]=tPaths[Math.floor(Math.random()*tPaths.length)];tParts.spawn(p,{fill:c,v:.09,r:3})}tParts.step(dt)});
+let fShown=false;
 /* routing */
 const views=['arch','edge','field','me'];
 function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:(SRC.some(s=>s[0]===h)?'field':'arch');
@@ -349,6 +564,7 @@ function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:(SRC
  document.querySelectorAll('nav a,.tile').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v));
  if(SRC.some(s=>s[0]===h)){const el=document.getElementById(h);el&&el.scrollIntoView()}
  else if(window.__r)$('nav.tabs').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});window.__r=1;
+ if(v==='arch')flowRender(ARCH.find(x=>x.id===cur));if(v==='edge')eViz();if(v==='field'){tripRender();if(!fShown){fShown=true;countUp()}}
  const sec=$('#v-'+v);sec.classList.add('intro');setTimeout(()=>sec.classList.remove('intro'),1200)}
 addEventListener('hashchange',route);
 aRender();eCalc();route();
