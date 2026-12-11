@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html><head><title>Tip splitter</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/decimal.js/10.4.3/decimal.min.js" integrity="sha384-demo" crossorigin="anonymous"></script>
+</head><body>
+<label>Bill <input id="bill" type="number"></label>
+<label>People <input id="n" type="number" value="2"></label>
+<output id="o"></output>
+<script>
+const o=document.getElementById("o");
+function calc(){const b=+bill.value||0,n=+document.getElementById("n").value||1;o.textContent=(b*1.18/n).toFixed(2)}
+document.addEventListener("input",calc);
+</script></body></html>
