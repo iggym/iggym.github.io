@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edge inference kit: sizing and deploying LLMs on factory-floor GPU boxes</title>
+<meta name="description" content="Check whether a language or vision model fits on a Jetson Orin or small GPU box, see where the memory goes and get vLLM flags, plus an offline K3s deploy checklist and a GPU troubleshooting playbook. By Iggy Mwangi.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:title" content="Edge inference kit: sizing and deploying LLMs on factory-floor GPU boxes">
+<meta property="og:description" content="Check whether a language or vision model fits on a Jetson Orin or small GPU box, see where the memory goes and get vLLM flags, plus an offline K3s deploy checklist and a GPU troubleshooting playbook. By Iggy Mwangi.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iggym.github.io/edge-inference-kit/">
+<meta property="og:image" content="https://iggym.github.io/assets/img/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@iggym">
+<meta name="twitter:title" content="Edge inference kit: sizing and deploying LLMs on factory-floor GPU boxes">
+<meta name="twitter:description" content="Check whether a language or vision model fits on a Jetson Orin or small GPU box, see where the memory goes and get vLLM flags, plus an offline K3s deploy checklist and a GPU troubleshooting playbook. By Iggy Mwangi.">
+<link rel="canonical" href="https://iggym.github.io/edge-inference-kit/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<script defer src="../assets/js/sw-register.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Edge inference kit: sizing and deploying LLMs on factory-floor GPU boxes", "description": "Check whether a language or vision model fits on a Jetson Orin or small GPU box, see where the memory goes and get vLLM flags, plus an offline K3s deploy checklist and a GPU troubleshooting playbook. By Iggy Mwangi.", "url": "https://iggym.github.io/edge-inference-kit/", "author": {"@type": "Person", "name": "Iggy Mwangi", "url": "https://iggym.github.io/"}}</script>
+<style>
+@font-face{font-family:"Outfit";font-style:normal;font-weight:600 700;font-display:swap;src:url("fonts/outfit-latin.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/inter-latin.woff2") format("woff2")}
+</style>
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#4fb3e8,#123a5c);--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f1fa);--soft:light-dark(#4a5d75,#a9bdd3);--line:light-dark(#d6e3ef,#24384f);--panel:light-dark(#f2f8fd,#112238);--acc:#ff7a1a;--w:light-dark(#10223a,#e8f1fa);--kv:light-dark(#2a7fc0,#6cc1f0);--ov:light-dark(#8aa3bd,#5d7895);--rs:light-dark(#c6d6e6,#30475f);--ok:light-dark(#1f7a4a,#6fd39b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,50px);max-width:20ch}
+h2{font-size:clamp(26px,3.4vw,36px)}
+h3{font-size:19px}
+p{max-width:68ch;margin:.4em 0 .9em}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header.band{background:var(--sky);color:light-dark(#10223a,#e8f1fa)}
+.by{font-size:14px;margin:0 0 14px;opacity:.85}
+.lede{font-size:18px;max-width:62ch}
+nav.scroll{display:flex;gap:18px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px;white-space:nowrap}
+nav a{text-decoration:none;font-weight:500}nav a:hover{color:var(--acc)}
+.scroll{overflow-x:auto}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(20px,3vw,40px);margin-top:22px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.ctl{background:light-dark(#ffffffcc,#0b1726cc);border-radius:14px;padding:18px;display:grid;gap:14px;color:var(--ink)}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+label small{font-weight:400;color:var(--soft);font-size:13px}
+select,input[type=number]{font:16px Inter,sans-serif;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--acc)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.out{background:light-dark(#ffffff,#0b1726);color:var(--ink);border-radius:14px;padding:clamp(16px,2.4vw,26px)}
+.verdict{font-family:Outfit,sans-serif;font-size:clamp(24px,3vw,32px);margin:0 0 4px}
+.verdict.no{color:var(--acc)}.verdict.yes{color:var(--ok)}
+.bar{display:flex;height:56px;border-radius:10px;overflow:hidden;border:1px solid var(--line);margin:16px 0 8px;background:var(--panel)}
+.bar div{height:100%;transition:width .25s}
+@media(prefers-reduced-motion:reduce){.bar div{transition:none}}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--soft)}
+.leg b{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0}
+.fig{border-top:2px solid var(--line);padding-top:8px}
+.fig strong{display:block;font-family:Outfit,sans-serif;font-size:30px;line-height:1.1}
+.fig span{font-size:14px;color:var(--soft)}
+.fig.hot{border-color:var(--acc)}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:0}
+.cp{display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px;gap:10px}
+button{font:500 15px Inter,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--acc);color:var(--acc)}
+.notes{margin:12px 0 0;padding-left:18px;font-size:15px;color:var(--soft)}
+.notes li{margin:4px 0}
+.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(16px,2.5vw,32px);margin-top:18px}
+.lessons div{border-top:3px solid var(--sky);padding-top:12px}
+.lessons strong{font-family:Outfit,sans-serif;font-size:20px;display:block;line-height:1.2;margin-bottom:6px}
+.alt{background:var(--panel)}
+.phase{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(16px,2.5vw,32px);margin-top:18px}
+.phase ul{list-style:none;padding:0;margin:0}
+.phase li{border-bottom:1px solid var(--line);padding:10px 0}
+.phase li label{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;cursor:pointer}
+.phase input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--acc)}
+.phase li.done span{color:var(--soft);text-decoration:line-through}
+.count{font-size:15px;color:var(--soft)}
+code{font:14px ui-monospace,Menlo,Consolas,monospace;background:var(--panel);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.alt code{background:var(--bg)}
+.fails{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:18px}
+.fail{background:var(--bg);border-radius:12px;padding:16px 18px}
+.fail h3{margin-bottom:8px}
+.fail dl{margin:0;display:grid;gap:6px;font-size:15px}
+.fail dt{font-weight:600;color:var(--soft);font-size:13px}
+.fail dd{margin:0}
+.math{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:14px}
+footer.band{background:var(--sky);font-size:15px}
+.mark{font-size:13px;color:var(--soft);margin-top:10px}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="in">
+  <p class="by">A field kit for factory-floor inference teams, by Iggy Mwangi</p>
+  <h1>On a factory box, memory decides what runs</h1>
+  <p class="lede">Pick a box and a model to see whether it fits, where the memory goes and the vLLM flags to start with. Most "it ran in the lab" failures on site come from the KV cache, the clock or the image, not the model.</p>
+  <div class="grid">
+   <form class="ctl" id="f" aria-label="Sizing inputs">
+    <label>Box <select id="dev"></select></label>
+    <label>Model <select id="mdl"></select></label>
+    <div class="row2">
+     <label>Weights <select id="wq">
+      <option value="2">FP16 / BF16</option>
+      <option value="1">FP8 weights</option>
+      <option value="0.56" selected>INT4 (AWQ or GPTQ)</option>
+     </select></label>
+     <label>KV cache <select id="kq">
+      <option value="2" selected>FP16</option>
+      <option value="1">FP8</option>
+     </select></label>
+    </div>
+    <div class="row2">
+     <label>Context length <small>tokens per request</small><input type="number" id="ctx" min="512" max="131072" step="512" value="8192"></label>
+     <label>Concurrent requests <small>agents asking at once</small><input type="number" id="seq" min="1" max="256" step="1" value="4"></label>
+    </div>
+    <label>Kept back for everything else: <span id="rsv-v"></span> GB<small>OS, K3s, vision and time-series models sharing this memory</small><input type="range" id="rsv" min="0" max="32" step="1" value="10"></label>
+   </form>
+   <section class="out" aria-live="polite">
+    <p class="verdict" id="vd"></p>
+    <p id="vs" style="margin:0;color:var(--soft)"></p>
+    <div class="bar" id="bar" role="img"></div>
+    <div class="leg">
+     <span><b style="background:var(--w)"></b>Weights</span>
+     <span><b style="background:var(--kv)"></b>KV cache</span>
+     <span><b style="background:var(--ov)"></b>Runtime overhead</span>
+     <span><b style="background:var(--rs)"></b>Kept back</span>
+     <span><b style="background:var(--panel);border:1px solid var(--line)"></b>Free</span>
+    </div>
+    <div class="figs" id="figs"></div>
+    <div class="cp"><strong>Start vLLM with</strong><button type="button" id="copy">Copy</button></div>
+    <pre id="cmd"></pre>
+    <ul class="notes" id="notes"></ul>
+   </section>
+  </div>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Sections"><a href="#lessons">Three things to know</a><a href="#checklist">Offline deploy checklist</a><a href="#playbook">When it breaks</a><a href="#math">How the numbers work</a></nav>
+
+<section class="band" id="lessons">
+ <div class="in">
+  <h2>Three things worth knowing before the next site</h2>
+  <div class="lessons">
+   <div><strong>The KV cache is the hidden tenant</strong>It grows with context length times concurrent requests. Phi-3.5 mini has no grouped-query attention, so it needs nearly 7 times the KV memory per token that Qwen2.5 7B does, at half the size. Choose models by KV heads, not only parameter count.</div>
+   <div><strong>Decode speed is set by memory bandwidth</strong>Each new token reads every weight once. On an AGX Orin at 204.8 GB/s, an 8B model in FP16 tops out near 13 tokens a second per stream; in INT4 the ceiling rises to about 45. Quantization on the edge buys speed, not only fit.</div>
+   <div><strong>Unified memory is shared memory</strong>On Jetson, the GPU and the OS draw from one pool. vLLM grabs its whole share at start, so set <code>--gpu-memory-utilization</code> from what is left after K3s and the vision models, or the kernel will kill something else first.</div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="checklist">
+ <div class="in">
+  <h2>Offline deploy checklist for a single-node K3s box</h2>
+  <p>Everything the box needs has to arrive with it. Ticks stay in this browser only. <span class="count" id="cnt"></span></p>
+  <div class="phase" id="phases"></div>
+  <p class="mark">Commands assume K3s on Jetson with JetPack. On RKE2 the paths change (for example <code>/var/lib/rancher/rke2/agent/images/</code>); the steps do not.</p>
+ </div>
+</section>
+
+<section class="band" id="playbook">
+ <div class="in">
+  <h2>When it breaks: eight failures and the first command to run</h2>
+  <div class="fails" id="fails"></div>
+ </div>
+</section>
+
+<section class="band alt" id="math">
+ <div class="in">
+  <h2>How the numbers work</h2>
+  <div class="math">
+   <div><h3>Weights</h3><p>Parameters × bytes per weight. FP16 is 2 bytes, FP8 is 1, and INT4 with its scales is about 0.56.</p></div>
+   <div><h3>KV cache</h3><p>2 (keys and values) × layers × KV heads × head size × bytes, per token. Multiply by context length and concurrent requests for the worst case.</p></div>
+   <div><h3>Overhead</h3><p>About 1.5 GB plus 5% of weights for the CUDA context, activations and CUDA graphs. This is an estimate; measure it on the box with one request.</p></div>
+   <div><h3>Decode ceiling</h3><p>Memory bandwidth ÷ weight bytes gives the most tokens a second one stream can reach. Real throughput is usually half to two thirds of that.</p></div>
+  </div>
+  <p class="mark">All figures are planning estimates from public model configs and NVIDIA spec sheets. Validate on the target box before you promise a plant anything.</p>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="in">Portfolio work by Iggy Mwangi, AI infrastructure engineer. <a href="../">More projects at iggym.github.io</a>. Independent; not affiliated with or endorsed by NVIDIA, the vLLM project, SUSE (K3s) or any model maker. Product names are trademarks of their owners, named here only to describe the work.</div>
+</footer>
+
+<script>
+{
+const D=[
+ {id:'agx64',n:'Jetson AGX Orin 64GB',m:64,bw:204.8,u:1,r:10},
+ {id:'agx32',n:'Jetson AGX Orin 32GB',m:32,bw:204.8,u:1,r:8},
+ {id:'nx16',n:'Jetson Orin NX 16GB',m:16,bw:102.4,u:1,r:5},
+ {id:'nano8',n:'Jetson Orin Nano Super 8GB',m:8,bw:102,u:1,r:3},
+ {id:'l4',n:'x86 server with NVIDIA L4 24GB',m:24,bw:300,u:0,r:2},
+ {id:'a6k',n:'x86 workstation with RTX 6000 Ada 48GB',m:48,bw:960,u:0,r:2}];
+const M=[
+ {id:'l3b',n:'Llama 3.2 3B Instruct',p:3.21,L:28,k:8,h:128,dir:'llama-3.2-3b-instruct'},
+ {id:'phi',n:'Phi-3.5 mini (3.8B)',p:3.82,L:32,k:32,h:96,dir:'phi-3.5-mini-instruct'},
+ {id:'q7',n:'Qwen2.5 7B Instruct',p:7.62,L:28,k:4,h:128,dir:'qwen2.5-7b-instruct'},
+ {id:'l8',n:'Llama 3.1 8B Instruct',p:8.03,L:32,k:8,h:128,dir:'llama-3.1-8b-instruct'},
+ {id:'qvl',n:'Qwen2.5-VL 7B (vision and language)',p:8.29,L:28,k:4,h:128,dir:'qwen2.5-vl-7b-instruct'},
+ {id:'q14',n:'Qwen2.5 14B Instruct',p:14.7,L:48,k:8,h:128,dir:'qwen2.5-14b-instruct'},
+ {id:'q32',n:'Qwen2.5 32B Instruct',p:32.5,L:64,k:8,h:128,dir:'qwen2.5-32b-instruct'}];
+const $=i=>document.getElementById(i);
+$('dev').innerHTML=D.map(d=>`<option value="${d.id}">${d.n}</option>`).join('');
+$('mdl').innerHTML=M.map(m=>`<option value="${m.id}">${m.n}</option>`).join('');
+$('mdl').value='q7';
+const f1=x=>x>=10?x.toFixed(0):x.toFixed(1);
+let lastDev='agx64';
+function calc(){
+ const d=D.find(x=>x.id===$('dev').value),m=M.find(x=>x.id===$('mdl').value);
+ if(d.id!==lastDev){$('rsv').value=d.r;lastDev=d.id}
+ $('rsv').max=Math.max(1,Math.floor(d.m*0.6));
+ const wb=+$('wq').value,kb=+$('kq').value,ctx=Math.max(512,+$('ctx').value||512),seq=Math.max(1,+$('seq').value||1),rsv=Math.min(+$('rsv').value,d.m);
+ $('rsv-v').textContent=rsv;
+ const W=m.p*wb, kvTok=2*m.L*m.k*m.h*kb, KV=kvTok*ctx*seq/1e9, OV=1.5+0.05*W;
+ const avail=d.m-rsv, need=W+KV+OV, fits=need<=avail, free=Math.max(0,avail-need);
+ const room=Math.max(0,(avail-W-OV)*1e9/kvTok), maxSeq=Math.floor(room/ctx), maxCtx=Math.floor(room/seq/512)*512;
+ const util=Math.min(0.95,Math.floor(avail/d.m*100)/100), tps=d.bw/W;
+ $('vd').textContent=fits?`Fits, with ${f1(free)} GB to spare`:(W+OV>avail?'Does not fit: the weights alone are too big':`Does not fit: short by ${f1(need-avail)} GB`);
+ $('vd').className='verdict '+(fits?'yes':'no');
+ $('vs').textContent=`${m.n} on a ${d.n}, ${ctx.toLocaleString()} tokens × ${seq} at once`;
+ const seg=[[W,'var(--w)','Weights'],[Math.min(KV,Math.max(0,avail-W-OV)),'var(--kv)','KV cache'],[Math.min(OV,Math.max(0,avail-W)),'var(--ov)','Overhead'],[rsv,'var(--rs)','Kept back'],[Math.max(0,avail-need),'transparent','Free']];
+ const tot=Math.max(d.m,W+OV+rsv);
+ $('bar').innerHTML=seg.map(([v,c])=>`<div style="width:${Math.max(0,v/tot*100)}%;background:${c}"></div>`).join('');
+ $('bar').setAttribute('aria-label',seg.map(([v,,n])=>`${n} ${f1(v)} GB`).join(', '));
+ const figs=[[f1(W)+' GB','weights'],[f1(KV)+' GB','KV cache at full load',KV>W],[(kvTok/1024).toFixed(0)+' KB','KV per token'],[(room>=1e6?(room/1e6).toFixed(1)+'M':Math.round(room/1000)+'K'),'tokens of KV room'],['≈'+tps.toFixed(0)+' tok/s','decode ceiling per stream']];
+ $('figs').innerHTML=figs.map(([a,b,h])=>`<div class="fig${h?' hot':''}"><strong>${a}</strong><span>${b}</span></div>`).join('');
+ const q=wb===0.56?'-awq':wb===1?'-fp8':'';
+ const lines=[`HF_HUB_OFFLINE=1 vllm serve /models/${m.dir}${q}`,`  --max-model-len ${fits||maxCtx<512?ctx:maxCtx}`,`  --max-num-seqs ${fits||maxSeq<1?seq:maxSeq}`,`  --gpu-memory-utilization ${util.toFixed(2)}`];
+ if(wb===0.56)lines.push('  --quantization awq');
+ if(wb===1)lines.push('  --quantization fp8');
+ if(kb===1)lines.push('  --kv-cache-dtype fp8');
+ $('cmd').textContent=lines.join(' \\\n');
+ const n=[];
+ if(!fits&&maxSeq>=1)n.push(`At ${ctx.toLocaleString()} tokens it holds ${maxSeq} request${maxSeq>1?'s':''} at once. The command above uses that.`);
+ if(!fits&&maxSeq<1&&maxCtx>=512)n.push(`With ${seq} at once, context has to drop to about ${maxCtx.toLocaleString()} tokens. The command above uses that.`);
+ if(!fits&&W+OV>avail)n.push('Try INT4 weights, a smaller model, or keep back less memory.');
+ if(KV>W)n.push('The KV cache outweighs the model here. Shorter context or FP8 KV cache saves more than a smaller model would.');
+ if(d.u)n.push('Jetson is ARM64 with JetPack: vLLM usually comes from community Jetson container builds, so confirm the build matches your JetPack and CUDA versions.');
+ if(d.u&&(wb===1||kb===1))n.push('Orin is an Ampere-class GPU with no native FP8 math; check how your vLLM version handles FP8 there before relying on it.');
+ if(m.id==='qvl')n.push('Image inputs add tokens per frame, so plan context for the images you send.');
+ n.push('vLLM preallocates its whole share at start, so this memory is taken the moment it boots.');
+ $('notes').innerHTML=n.map(x=>`<li>${x}</li>`).join('');
+}
+$('f').addEventListener('input',calc);$('f').addEventListener('change',calc);$('f').addEventListener('submit',e=>e.preventDefault());
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('cmd').textContent);$('copy').textContent='Copied'}catch(e){$('copy').textContent='Select and copy'}setTimeout(()=>$('copy').textContent='Copy',1800)});
+calc();
+
+const P=[
+ ['Before the box ships',[
+  'Pin one version set per box image: JetPack and L4T, CUDA, container runtime, K3s, vLLM image. Write it into the bundle manifest.',
+  'Build every image for linux/arm64 on a base that matches the box\'s L4T release.',
+  'Pack K3s for offline: the k3s binary, the install script and the k3s-airgap-images-arm64 tarball.',
+  'Export app images with docker save, or run a registry on the box, and point K3s at it in /etc/rancher/k3s/registries.yaml.',
+  'Package Helm charts with helm package and render this plant\'s values; nothing pulls from a chart repo on site.',
+  'Ship model weights as a versioned folder with SHA-256 sums, mounted read-only.',
+  'Sign the bundle and record its hash.']],
+ ['On the floor',[
+  'Put the airgap image tarball in /var/lib/rancher/k3s/agent/images/ and install with INSTALL_K3S_SKIP_DOWNLOAD=true.',
+  'Check kubectl get runtimeclass shows nvidia, then run a CUDA sample pod with that runtime class.',
+  'Set the power mode with nvpmodel, write it down, and watch tegrastats under load.',
+  'Point the box at the plant\'s NTP server; TLS certificates and log timelines break when the clock drifts.',
+  'Start vLLM with the sizing flags above, check /health, send one test request and record tokens a second.']],
+ ['Day two',[
+  'Ship updates as a new signed bundle, canary on one line first, and keep the last bundle on disk to roll back.',
+  'Back up cluster state before upgrades: the single-node default keeps it in SQLite under /var/lib/rancher/k3s/server/db.',
+  'Cap disk use with log rotation and kubelet image garbage collection; old models and images fill eMMC fast.',
+  'Scrape vLLM /metrics for queue length and KV cache use, and alert on memory pressure, GPU temperature and throttling.']]];
+let ticks={};try{ticks=JSON.parse(localStorage.getItem('ek-ticks')||'{}')}catch(e){}
+$('phases').innerHTML=P.map(([t,items],i)=>`<div><h3>${t}</h3><ul>${items.map((x,j)=>`<li><label><input type="checkbox" id="c${i}-${j}"><span>${x}</span></label></li>`).join('')}</ul></div>`).join('');
+const boxes=[...document.querySelectorAll('#phases input')];
+function paint(){let c=0;boxes.forEach(b=>{b.closest('li').classList.toggle('done',b.checked);if(b.checked)c++});$('cnt').textContent=`${c} of ${boxes.length} done.`}
+boxes.forEach(b=>{b.checked=!!ticks[b.id];b.addEventListener('change',()=>{ticks[b.id]=b.checked;try{localStorage.setItem('ek-ticks',JSON.stringify(ticks))}catch(e){}paint()})});
+paint();
+
+const F=[
+ ['vLLM pod Pending: Insufficient nvidia.com/gpu','kubectl describe node | grep -A3 nvidia','The GPU is not advertised to Kubernetes: no device plugin, or the pod lacks the nvidia runtime class.','Deploy the device plugin, set runtimeClassName: nvidia, and confirm the node lists the GPU resource.'],
+ ['vLLM exits: no available memory for the cache blocks','kubectl logs deploy/vllm | grep -i memory','Weights plus overhead already use the share set by --gpu-memory-utilization.','Lower --max-model-len or --max-num-seqs, quantize the weights, or raise the share if nothing else needs it.'],
+ ['CUDA error: no kernel image is available','kubectl exec -it <pod> -- python -c "import torch;print(torch.cuda.get_arch_list())"','The image was built for another GPU architecture or CUDA version than the box runs.','Rebuild on a base matching the box\'s JetPack, L4T and CUDA, for linux/arm64.'],
+ ['ImagePullBackOff with no internet','crictl images | grep <name>','The image or tag is not on the box, or registries.yaml does not mirror that registry.','Load the tarball, or add the mirror and restart K3s; pin images by digest so tags cannot drift.'],
+ ['Other pods OOMKilled once vLLM starts','free -h && tegrastats','On Jetson the GPU and the OS share memory, and vLLM took its whole share at boot.','Lower --gpu-memory-utilization, set memory limits on every pod, and keep back room for the OS.'],
+ ['Tokens a second fall after an hour','tegrastats --interval 1000','Thermal throttling, or the box is in a lower power mode than in testing.','Check nvpmodel -q, airflow and enclosure temperature; record the power mode in the bundle.'],
+ ['Node NotReady after a power cut','journalctl -u k3s -n 100 && df -h','A full disk, or a damaged datastore from the hard stop.','Free disk, restore the last SQLite backup, and add log rotation and image garbage collection.'],
+ ['TLS errors and certificates "not yet valid"','timedatectl','No time source on an air-gapped network, so the clock drifted.','Point the box at the plant\'s NTP server, or a GPS or PTP source, and alert on clock offset.']];
+$('fails').innerHTML=F.map(([t,c,w,x])=>`<article class="fail"><h3>${t}</h3><dl><dt>First check</dt><dd><code>${c.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</code></dd><dt>Usual cause</dt><dd>${w}</dd><dt>Fix</dt><dd>${x}</dd></dl></article>`).join('');
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
