@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Air-gapped AI line in a week: the install-day checklist</title>
+<style>
+:root{
+  --bg:#f3f1ea; --paper:#fffdf8; --ink:#1b1f1c; --muted:#555c56; --line:#d8d4c7;
+  --steel:#1f3a34; --amber:#b8651b; --amber-soft:#fbeedd; --ok:#1f6b45; --ok-soft:#e3f1e8;
+  --fail:#8a2f2f; --fail-soft:#f8e8e5; --blue:#1f4f7a; --blue-soft:#e5eef6;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *,*::before,*::after{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:8px 12px;z-index:10}
+.skip:focus{left:8px}
+
+header.hero{background:var(--steel);color:#f4f1e6;padding:36px 0 28px;border-bottom:6px solid var(--amber)}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#e8b77a;margin:0 0 10px}
+h1{font-size:clamp(26px,4vw,42px);line-height:1.12;margin:0 0 12px;letter-spacing:-.01em}
+.lede{max-width:760px;font-size:17px;margin:0 0 14px;color:#e6e3d8}
+.frame{max-width:760px;font-size:14px;margin:0;padding:10px 14px;border-left:3px solid #e8b77a;background:rgba(255,255,255,.06);color:#e6e3d8}
+.frame strong{color:#fff}
+
+/* mode toggle */
+.modebar{position:sticky;top:0;z-index:5;background:rgba(243,241,234,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.modebar .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-top:10px;padding-bottom:10px}
+fieldset.mode{border:0;margin:0;padding:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+fieldset.mode legend{float:left;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:6px;padding:0}
+.seg{display:inline-flex;border:1.5px solid var(--steel);border-radius:999px;overflow:hidden;background:var(--paper)}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{padding:7px 16px;font-weight:600;font-size:14px;cursor:pointer;color:var(--steel)}
+.seg input:checked+label{background:var(--steel);color:#fff}
+.seg input:focus-visible+label{outline:3px solid var(--amber);outline-offset:-3px}
+.modewhy{font-size:13.5px;color:var(--muted);margin:0;flex:1 1 280px}
+.progress{font-family:var(--mono);font-size:13px;color:var(--steel);white-space:nowrap}
+.meter{display:inline-block;width:90px;height:6px;background:#ddd8ca;border-radius:4px;vertical-align:middle;margin-left:6px;overflow:hidden}
+.meter span{display:block;height:100%;width:0;background:var(--ok)}
+
+/* timeline */
+.timeline{padding:26px 0 6px}
+.timeline h2{font-size:14px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+ol.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;position:relative}
+ol.tl::before{content:"";position:absolute;left:4%;right:4%;top:17px;height:3px;background:var(--line)}
+ol.tl li{position:relative}
+ol.tl a{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:36px 12px 12px;height:100%}
+ol.tl a:hover{border-color:var(--steel)}
+ol.tl .dot{position:absolute;top:6px;left:12px;width:24px;height:24px;border-radius:50%;background:var(--steel);color:#fff;font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center;border:3px solid var(--bg)}
+ol.tl strong{display:block;font-size:15px}
+ol.tl span.d{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+ol.tl .cnt{font-family:var(--mono);font-size:11.5px;color:var(--steel);margin-top:6px;display:block}
+
+.how{font-size:14px;color:var(--muted);margin:18px 0 0}
+
+/* days and steps */
+main{padding-bottom:30px}
+section.day{margin-top:34px;scroll-margin-top:150px}
+.dayhead{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--steel);padding-bottom:8px;margin-bottom:14px;flex-wrap:wrap}
+.dayhead .tag{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:var(--steel);color:#fff;padding:3px 9px;border-radius:4px}
+.dayhead h2{margin:0;font-size:22px}
+.dayhead p{margin:0;color:var(--muted);font-size:14px}
+
+details.step{background:var(--paper);border:1px solid var(--line);border-radius:10px;margin:0 0 10px;scroll-margin-top:150px}
+details.step[open]{border-color:#bfc6bd;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+details.step summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:48px}
+details.step summary::-webkit-details-marker{display:none}
+details.step summary::after{content:"+";font-family:var(--mono);font-size:20px;color:var(--muted);margin-left:auto}
+details.step[open] summary::after{content:"\2212"}
+.num{font-family:var(--mono);font-size:13px;color:var(--steel);min-width:34px}
+.stitle{font-weight:650;font-size:16px;flex:1}
+.badge{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid;white-space:nowrap}
+.badge.both{color:var(--steel);border-color:#b9c4bd;background:#eef2ee}
+.badge.air{color:#7a3f08;border-color:#e3b67f;background:var(--amber-soft)}
+.badge.res{color:var(--blue);border-color:#a9c4dc;background:var(--blue-soft)}
+.badge.differs{color:#5b3a86;border-color:#c9b6e0;background:#f0eaf7}
+.body{padding:0 14px 14px 60px}
+.body p{margin:0 0 10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 10px}
+.note{border-radius:8px;padding:10px 12px;font-size:14.5px}
+.note h3{margin:0 0 4px;font-size:12px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.note ul{margin:0;padding-left:18px}
+.note li{margin:2px 0}
+.fail{background:var(--fail-soft)} .fail h3{color:var(--fail)}
+.ok{background:var(--ok-soft)} .ok h3{color:var(--ok)}
+.variant{border:1px dashed #c9b6e0;border-radius:8px;padding:8px 12px;font-size:14.5px;margin:0 0 10px}
+.variant strong.lbl{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;margin-right:6px}
+.variant.air strong.lbl{color:#7a3f08}.variant.res strong.lbl{color:var(--blue)}
+.src{font-size:13px;color:var(--muted);margin:0}
+.done{display:inline-flex;align-items:center;gap:8px;font-size:14px;margin-top:8px;cursor:pointer}
+.done input{width:18px;height:18px;accent-color:var(--ok)}
+
+/* mode filtering (only when JS marks the document) */
+.js details.step.na{opacity:.62;background:#eeece5}
+.js details.step.na .badge.na-flag{display:inline-block}
+.badge.na-flag{display:none;color:#555;border-color:#bbb;background:#e4e2da}
+.js .variant.off{display:none}
+
+/* printable checklist */
+section.print{margin-top:44px;scroll-margin-top:150px}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px 24px}
+.sheet-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.sheet h2{margin:0 0 4px;font-size:22px}
+.sheet .sub{margin:0;color:var(--muted);font-size:14px}
+.sheet-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 16px;margin:14px 0 12px;font-size:13.5px}
+.sheet-meta div{border-bottom:1px solid #999;padding-bottom:2px;color:var(--muted)}
+.sheet-cols{columns:2;column-gap:26px}
+.grp{break-inside:avoid;margin:0 0 10px}
+.grp h3{font-size:13px;margin:0 0 4px;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--steel);border-bottom:1px solid var(--line);padding-bottom:2px}
+.grp ul{list-style:none;margin:0;padding:0}
+.grp li{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.35;padding:2px 0}
+.box{flex:0 0 13px;width:13px;height:13px;border:1.5px solid var(--ink);border-radius:2px;margin-top:2px}
+.grp li .m{font-family:var(--mono);font-size:10.5px;margin-left:auto;padding-left:6px;color:var(--muted);white-space:nowrap}
+.js .grp li.na{display:none}
+.legend{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.printonly{display:none}
+.printmode{font-family:var(--mono);font-size:12px;border:1px solid var(--steel);border-radius:4px;padding:3px 8px;color:var(--steel)}
+button.btn{font:inherit;font-weight:600;font-size:14px;border:1.5px solid var(--steel);background:var(--steel);color:#fff;border-radius:8px;padding:8px 14px;cursor:pointer}
+button.btn.ghost{background:transparent;color:var(--steel)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+
+footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 36px;font-size:14px;color:var(--muted)}
+footer h2{font-size:16px;color:var(--ink);margin:0 0 8px}
+footer ol{margin:0 0 12px;padding-left:20px}
+footer li{margin:3px 0}
+.credit{font-size:13px;margin-top:14px}
+
+@media (max-width:860px){
+  ol.tl{grid-template-columns:1fr;gap:8px}
+  ol.tl::before{display:none}
+  ol.tl a{padding:10px 12px 10px 48px}
+  ol.tl .dot{top:10px}
+  .grid2{grid-template-columns:1fr}
+  .sheet-cols{columns:1}
+  .sheet-meta{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+  .wrap{padding:0 14px}
+  header.hero{padding:26px 0 22px}
+  .body{padding:0 12px 12px 14px}
+  details.step summary{flex-wrap:wrap;gap:8px}
+  .stitle{flex:1 1 70%}
+  .sheet{padding:16px 14px}
+  .sheet-meta{grid-template-columns:1fr}
+}
+
+@media print{
+  @page{size:letter;margin:0.45in}
+  body{background:#fff;font-size:10pt}
+  .no-print,header.hero,main,.timeline,.how,.modebar,.skip,footer .screen-only{display:none!important}
+  .wrap{max-width:none;padding:0}
+  section.print{margin:0}
+  .sheet{border:0;padding:0;border-radius:0}
+  .sheet h2{font-size:15pt}
+  .sheet-cols{columns:2;column-gap:22px}
+  .grp li{font-size:8.6pt;padding:1px 0}
+  .grp h3{font-size:8.8pt}
+  .sheet-meta{font-size:8.6pt;margin:8px 0}
+  .legend{font-size:8pt}
+  a{color:inherit;text-decoration:none}
+  .printonly{display:inline-block;margin:6px 0 0}
+  footer{margin-top:10px;padding:6px 0 0;font-size:7.6pt}
+  footer ol{margin-bottom:4px}
+  footer li{margin:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to checklist</a>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Deployment design checklist</p>
+    <h1>Air-gapped AI line in a week: the install-day checklist</h1>
+    <p class="lede">Standing up Kubernetes and local LLM inference on a factory GPU server that has no internet, laid out across the roughly one week an initial line takes. Each step says what fails there and how you know it worked.</p>
+    <p class="frame"><strong>What this is:</strong> a design checklist built from public documentation (K3s, RKE2, NVIDIA GPU Operator and Container Toolkit, vLLM), with sources linked. It is not a record of past bare-metal or air-gapped deployments. It uses only public information about Serious.AI, whose public pages describe on-prem deployment with "No public internet access" and infrastructure that must "run locally on GPUs, including in restricted and air-gapped environments".</p>
+  </div>
+</header>
+
+<div class="modebar no-print" id="modebar" hidden>
+  <div class="wrap">
+    <fieldset class="mode">
+      <legend>Site network</legend>
+      <div class="seg">
+        <input type="radio" name="mode" id="mode-air" value="air" checked><label for="mode-air">Air-gapped</label>
+        <input type="radio" name="mode" id="mode-res" value="res"><label for="mode-res">Restricted network</label>
+      </div>
+    </fieldset>
+    <p class="modewhy" id="modewhy" aria-live="polite"></p>
+    <span class="progress" id="progress" aria-live="polite"></span><span class="meter" aria-hidden="true"><span id="meterfill"></span></span>
+  </div>
+</div>
+
+<div class="wrap timeline no-print">
+  <h2 id="tl-h">Timeline</h2>
+  <ol class="tl" aria-labelledby="tl-h">
+    <li><a href="#day0"><span class="dot">0</span><strong>Day 0</strong><span class="d">Prep and bundle</span><span class="cnt" data-count="day0"></span></a></li>
+    <li><a href="#day1"><span class="dot">1</span><strong>Day 1</strong><span class="d">Hardware and drivers</span><span class="cnt" data-count="day1"></span></a></li>
+    <li><a href="#day2"><span class="dot">2</span><strong>Day 2</strong><span class="d">Cluster</span><span class="cnt" data-count="day2"></span></a></li>
+    <li><a href="#day3"><span class="dot">3</span><strong>Day 3</strong><span class="d">Inference</span><span class="cnt" data-count="day3"></span></a></li>
+    <li><a href="#day45"><span class="dot">4</span><strong>Days 4&ndash;5</strong><span class="d">Validation and handover</span><span class="cnt" data-count="day45"></span></a></li>
+  </ol>
+  <p class="how"><strong>2&ndash;3 minute read:</strong> scan the timeline, open two or three steps, then jump to the <a href="#printable">one-page printable checklist</a> for the next plant. Steps are tagged <span class="badge both">Both</span>, <span class="badge air">Air-gapped</span> or <span class="badge res">Restricted</span>; <span class="badge differs">Differs by mode</span> means the step applies to both but the method changes.</p>
+</div>
+
+<main id="main" class="wrap">
+
+<section class="day" id="day0" aria-labelledby="h0">
+  <div class="dayhead"><span class="tag">Day 0</span><h2 id="h0">Prep: build the bundle before anyone travels</h2><p>Everything the plant cannot download has to be staged, checked and approved off-site.</p></div>
+
+  <details class="step" data-applies="both" open>
+    <summary><span class="num">0.1</span><span class="stitle">Classify the site: air-gapped or restricted</span><span class="badge both">Both</span><span class="badge na-flag">n/a</span></summary>
+    <div class="body">
+      <p>Write down what the plant network can reach: nothing outside, a proxy with limited internet, or a proxy with full internet. NVIDIA's GPU Operator air-gapped guide separates exactly these cases, because each one changes where images and OS packages come from.</p>
+      <div class="grid2">
+        <div class="note fail"><h3>What fails here</h3><ul><li>Treating "restricted" as "online": a proxy that allows some sites still blocks registries or package mirrors.</li><li>Finding out on install day that nodes cannot reach the local DNS server.</li></ul></div>
+        <div class="note ok"><h3>How you know it worked</h3><ul><li>A one-line site classification is signed off by the plant's network owner, with the allowed paths (local registry, local package mirror, approved transfer media) listed.</li></ul></div>
+      </div>
+      <p class="variant air"><strong class="lbl">Air-gapped</strong>Assume no outside registry, package mirror or model hub. Plan a local image source and carry every artifact in.</p>
+      <p class="variant res"><strong class="lbl">Restricted</strong>A proxy or allowlist may reach some upstreams. Still stage a local copy, so an allowlist change cannot stop the install.</p>
+      <p class="src">Source: <a href="https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/install-gpu-operator-air-gapped.html">NVIDIA GPU Operator, air-gapped environments</a></p>
+    </div>
+  </details>
+
+  <details class="step" data-applies="both">
+    <summary><span class="num">0.2</span><span class="stitle">Stage Kubernetes artifacts and image archives, with checksums</span><span class="badge differs">Differs by mode</span><span class="badge na-flag">n/a</span></summary>
+    <div class="body">
+      <p>On a machine with internet, download the distribution's release artifacts for one chosen version: the binary, the install script and the air-gap image archive for the node's architecture. K3s and RKE2 both publish air-gap image archives on their release pages, and both say the binary must match the same version as the images.</p>
+      <div class="grid2">
+        <div class="note fail"><h3>What fails here</h3><ul><li>Binary and image archive from different versions.</li><li>A truncated or corrupted file found only after transfer.</li><li>Missing images for the chosen network plugin (RKE2 ships a default archive and separate archives per CNI plugin).</li></ul></div>
+        <div class="note ok"><h3>How you know it worked</h3><ul><li>Every file's checksum matches the release checksum file, checked on the connected machine and again after transfer.</li><li>The bundle manifest lists version, architecture, file names and checksums.</li></ul></div>
+      </div>
+      <p class="variant air"><strong class="lbl">Air-gapped</strong>Copy the whole artifact set to each node by the plant's approved offline path. RKE2's guide lists scp, USB media, or an approved offline transfer path.</p>
+      <p class="variant res"><strong class="lbl">Restricted</strong>If a local registry or internal mirror is reachable from the nodes, load the archive into it and point the nodes at it; otherwise use the same per-node copy as air-gapped.</p>
+      <p class="src">Sources: <a href="https://docs.k3s.io/installation/airgap">K3s air-gap install</a> &middot; <a href="https://docs.rke2.io/install/airgap">RKE2 air-gap install</a> (RKE2 documents downloading the sha256sum file with the artifacts)</p>
+    </div>
+  </details>
+
+  <details class="step" data-applies="both">
+    <summary><span class="num">0.3</span><span class="stitle">Stage GPU stack images, driver packages, inference image and model weights</span><span class="badge differs">Differs by mode</span><span class="badge na-flag">n/a</span></summary>
+    <div class="body">
+      <p>The Kubernetes archive does not contain the GPU stack or the model. Separately stage: the GPU Operator images (if used), the NVIDIA driver and container toolkit packages, the inference server image, and the model weights. NVIDIA notes that, by default, the GPU Operator needs internet to pull its images, and its driver container downloads OS packages before installing the driver.</p>
+      <div class="grid2">
+        <div class="note fail"><h3>What fails here</h3><ul><li>The driver image tag does not match the node's OS: NVIDIA's guide says the driver image version must be appended by the OS name on the worker node.</li><li>Model files are incomplete, so the server tries to fetch the rest at startup.</li><li>Kernels the inference server would otherwise download or compile at startup are missing (vLLM documents pre-downloading kernels for this).</li></ul></div>
+        <div class="note ok"><h3>How you know it worked</h3><ul><li>A dry run on a connected test machine, with outbound network blocked, installs the stack and starts the model from local files only.</li></ul></div>
+      </div>
+      <p class="variant air"><strong class="lbl">Air-gapped</strong>Mirror GPU Operator images into a local registry, or load them onto the node directly. If the driver is built on the node, mirror the OS packages it needs, or use precompiled driver containers, which NVIDIA says remove that need.</p>
+      <p class="variant res"><strong class="lbl">Restricted</strong>Through a proxy, images may come from upstream, but driver packages may still need a local package repository (NVIDIA use case 2). Confirm each path rather than assume.</p>
+      <p class="src">Sources: <a href="https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/install-gpu-operator-air-gapped.html">NVIDIA GPU Operator, air-gapped</a> &middot; <a href="https://docs.vllm.ai/en/latest/getting_started/installation/gpu/">vLLM GPU installation</a></p>
+    </div>
+  </details>
+
+  <details class="step" data-applies="air">
+    <summary><span class="num">0.4</span><span class="stitle">Prepare OS dependencies and the transfer approval</span><span class="badge air">Air-gapped focus</span><span class="badge na-flag">n/a</span></summary>
+    <div class="body">
+      <p>On hosts with SELinux enabled, K3s and RKE2 need their SELinux policy RPM installed by hand before install, plus its OS dependencies. RKE2 notes the normal RPM method assumes network access to the package repository, so on an offline host the RPM and its dependencies must be copied over and installed from local files.</p>
+      <div class="grid2">
+        <div class="note fail"><h3>What fails here</h3><ul><li>SELinux policy package missing, or one of its dependencies missing from the offline set.</li><li>Transfer media refused by plant security because it was not approved in advance.</li></ul></div>
+        <div class="note ok"><h3>How you know it worked</h3><ul><li>Package list for the target OS is in the bundle manifest, and the transfer path is approved in writing before travel.</li></ul></div>
+      </div>
+      <p class="src">Sources: <a href="https://docs.k3s.io/installation/airgap">K3s air-gap install</a> &middot; <a href="https://docs.rke2.io/install/airgap">RKE2 air-gap install</a></p>
+    </div>
+  </details>
+
+  <details class="step" data-applies="res">
+    <summary><span class="num">0.5</span><span class="stitle">Map the proxy, allowlist and DNS path</span><span class="badge res">Restricted</span><span class="badge na-flag">n/a</span></summary>
+    <div class="body">
+      <p>On a restricted network, list which upstreams the proxy or allowlist permits: image registries, OS package mirrors, and model sources. NVIDIA's air-gapped GPU Operator guide says nodes must be able to reach the local DNS server, and that public name resolution for the image registry and package repositories is required when traffic goes through a proxy to the internet.</p>
+      <div class="grid2">
+        <div class="note fail"><h3>What fails here</h3><ul><li>Proxy allows the registry but not the package mirror, so driver install stalls.</li><li>Proxy settings configured for the OS but not for the container runtime or the GPU Operator.</li><li>Internal registry or mirror uses a self-signed certificate the nodes do not trust.</li></ul></div>
+        <div class="note ok"><h3>How you know it worked</h3><ul><li>From a node, each needed source resolves and responds through the approved path, and the bundle still holds a local fallback copy.</li></ul></div>
+      </div>
+      <p class="src">Source: <a href="https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/install-gpu-operator-air-gapped.html">NVIDIA GPU Operator, air-gapped environments</a></p>
+    </div>
+  </details>
+</section>
+
+<section class="day" id="day1" aria-labelledby="h1">
+  <div class="dayhead"><span class="tag">Day 1</span><h2 id="h1">Hardware and drivers</h2><p>Get the GPU visible to the host, and make driver, CUDA and container runtime agree.</p></div>
+
+  <details class="step" data-applies="both">
+    <summary><span class="num">1.1</span><span class="stitle">Inspect the server and record the baseline</span><span class="badge both">Both</span><span class="badge na-flag">n/a</span></summary>
+    <div class="body">
+      <p>Before installing anything, record the hardware, OS version, kernel version, GPU model and count, disk space for images and model weights, and the network state. Keep the record on the machine and on paper, because later failures are usually a mismatch with this baseline.</p>
+      <div class="grid2">
+        <div class="note fail"><h3>What fails here</h3><ul><li>Kernel updated later, so prebuilt driver modules no longer match.</li><li>Not enough local disk for image archives plus model weights.</li></ul></div>
+        <div class="note ok"><h3>How you know it worked</h3><ul><li>The baseline sheet is filled in, and the GPUs are visible to the operating system.</li></ul></div>
+      </div>
+      <p class="src">General practice; the kernel-version dependency for driver packages is noted in the <a href="https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/install-gpu-operator-air-gapped.html">GPU Operator air-gapped guide</a>.</p>
+    </div>
+  </details>
+
+  <details class="step" data-applies="both">
+    <summary><span class="num">1.2</span><span class="stitle">Install the NVIDIA driver from local packages</span><span class="badge differs">Differs by mode</span><span class="badge na-flag">n/a</span></summary>
+    <div class="body">
+      <p>The NVIDIA Container Toolkit lists the GPU driver as its first prerequisite and recommends installing it with the distribution's package manager. Offline, those packages must already be on the machine or in a local repository.</p>
+      <div class="grid2">
+        <div class="note fail"><h3>What fails here</h3><ul><li>Driver packages built for a different kernel than the one running.</li><li>Installer tries to reach an online package repository.</li></ul></div>
+        <div class="note ok"><h3>How you know it worked</h3><ul><li>The driver reports the GPUs on the host, and survives a reboot.</li></ul></div>
+      </div>
+      <p class="variant air"><strong class="lbl">Air-gapped</strong>Install from staged packages or a local mirror. With the GPU Operator, precompiled driver containers avoid downloading OS packages during driver install.</p>
+      <p class="variant res"><strong class="lbl">Restricted</strong>Packages may come through the proxy from an allowed mirror, or from a local mirror if the proxy limits access.</p>
+      <p class="src">Sources: <a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html">NVIDIA Container Toolkit install guide</a> &middot; <a href="https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/install-gpu-operator-air-gapped.html">GPU Operator air-gapped</a></p>
+    </div>
+  </details>
+
+  <details class="step" data-applies="both">
+    <summary><span class="num">1.3</span><span class="stitle">Make driver, CUDA and container runtime match</span><span class="badge both">Both</span><span class="badge na-flag">n/a</span></summary>
+    <div class="body">
+      <p>Containers reach the GPU through the NVIDIA container runtime. K3s detects alternative runtimes, including NVIDIA ones, if they are present when K3s starts. Check the compatibility of the staged driver, the CUDA version the inference image was built for, and the runtime against each vendor's support matrix before install day.</p>
+      <div class="grid2">
+        <div class="note fail"><h3>What fails here</h3><ul><li>Runtime installed after K3s started, so K3s did not detect it.</li><li>Inference image expects a newer CUDA than the driver supports.</li><li>Known issue: on systems using systemd cgroup drivers, containers can lose access to requested GPUs when <code>systemctl daemon reload</code> runs (Container Toolkit docs).</li></ul></div>
+        <div class="note ok"><h3>How you know it worked</h3><ul><li>K3s has added the NVIDIA runtime to its containerd configuration (K3s docs show checking this in the generated config file).</li><li>A GPU test container sees the GPU.</li></ul></div>
+      </div>
+      <p class="src">Sources: <a href="https://docs.k3s.io/advanced">K3s advanced options, NVIDIA Container Runtime</a> &middot; <a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html">NVIDIA Container Toolkit install guide</a></p>
+    </div>
+  </details>
+</section>
+
+<section class="day" id="day2" aria-labelledby="h2">
+  <div class="dayhead"><span class="tag">Day 2</span><h2 id="h2">Cluster</h2><p>Load images, install without downloads, and get GPUs schedulable on one node.</p></div>
+
+  <details class="step" data-applies="both">
+    <summary><span class="num">2.1</span><span class="stitle">Load cluster images before installing</span><span class="badge differs">Differs by mode</span><span class="badge na-flag">n/a</span></summary>
+    <div class="body">
+      <p>Both K3s and RKE2 describe air-gap setup in three steps: load images, install, then upgrade. Images can go into a private registry, be copied to each node's image directory, or be shared through the embedded registry mirror.</p>
+      <div class="grid2">
+        <div class="note fail"><h3>What fails here</h3><ul><li>Image archive placed in the wrong directory, so it is never imported.</li><li>Conditional image imports enabled, then an image pruned: the docs warn the archive is not re-imported unless its size or timestamp changed.</li></ul></div>
+        <div class="note ok"><h3>How you know it worked</h3><ul><li>After start, system pods are running and none are stuck pulling images.</li></ul></div>
+      </div>
+      <p class="variant air"><strong class="lbl">Air-gapped</strong>Per-node image directory is the usual choice for a single factory server where running a registry is not practical.</p>
+      <p class="variant res"><strong class="lbl">Restricted</strong>A private registry reachable on the plant network works, with the registry configuration file pointing nodes at it.</p>
+      <p class="src">Sources: <a href="https://docs.k3s.io/installation/airgap">K3s air-gap install</a> &middot; <a href="https://docs.rke2.io/install/airgap">RKE2 air-gap install</a></p>
+    </div>
+  </details>
+
+  <details class="step" data-applies="both">
+    <summary><span class="num">2.2</span><span class="stitle">Install without downloads, and check the default route</span><span class="badge both">Both</span><span class="badge na-flag">n/a</span></summary>
+    <div class="body">
+      <p>Install from the local script and binary so nothing is fetched. K3s documents skipping the download; RKE2 documents pointing the install script at a directory of pre-downloaded artifacts. Both warn that a node with no default route needs one, even a black-hole route through a dummy interface, so the node can detect its primary IP and ClusterIP routing works.</p>
+      <div class="grid2">
+        <div class="note fail"><h3>What fails here</h3><ul><li>Isolated plant network with no default route: node IP detection or service routing breaks.</li><li>A dummy route added by hand disappears on reboot (RKE2 docs).</li><li>Pod DNS fails where the host has no upstream nameservers.</li></ul></div>
+        <div class="note ok"><h3>How you know it worked</h3><ul><li>The node shows Ready, its primary IP is correct, and the default route is still present after a reboot.</li></ul></div>
+      </div>
+      <p class="src">Sources: <a href="https://docs.k3s.io/installation/airgap">K3s air-gap install</a> (also notes the resolv-conf flag for pod DNS) &middot; <a href="https://docs.rke2.io/install/airgap">RKE2 air-gap install</a></p>
+    </div>
+  </details>
+
+  <details class="step" data-applies="both">
+    <summary><span class="num">2.3</span><span class="stitle">Schedule GPUs on the single node</span><span class="badge both">Both</span><span class="badge na-flag">n/a</span></summary>
+    <div class="body">
+      <p>On one factory server, the control plane and the GPU workloads share a node. Pods request GPUs as a schedulable resource. K3s notes that if the NVIDIA runtime is not the node's default runtime, the pod must request it explicitly with a runtime class.</p>
+      <div class="grid2">
+        <div class="note fail"><h3>What fails here</h3><ul><li>The node advertises zero GPUs, so GPU pods stay pending.</li><li>Pod scheduled but cannot see the GPU because the NVIDIA runtime was not selected.</li><li>GPU Operator images not mirrored, so its pods cannot start.</li></ul></div>
+        <div class="note ok"><h3>How you know it worked</h3><ul><li>The node reports its GPUs as allocatable, and a test pod requesting a GPU runs and sees the device.</li></ul></div>
+      </div>
+      <p class="src">Sources: <a href="https://docs.k3s.io/advanced">K3s NVIDIA Container Runtime</a> &middot; <a href="https://docs.vllm.ai/en/latest/deployment/k8s/">vLLM Kubernetes deployment</a> (requests GPUs as a pod resource)</p>
+    </div>
+  </details>
+</section>
+
+<section class="day" id="day3" aria-labelledby="h3">
+  <div class="dayhead"><span class="tag">Day 3</span><h2 id="h3">Inference</h2><p>Serve the model from local images and local weights, and prove it generates.</p></div>
+
+  <details class="step" data-applies="both">
+    <summary><span class="num">3.1</span><span class="stitle">Deploy the inference server from local image and weights</span><span class="badge differs">Differs by mode</span><span class="badge na-flag">n/a</span></summary>
+    <div class="body">
+      <p>Load the inference image the same way as the cluster images. Put the model weights on local storage the pod can mount. vLLM's Kubernetes example mounts a model cache volume and notes that startup can take a couple of minutes while the model downloads, which is exactly the step an offline site must replace with pre-staged files.</p>
+      <div class="grid2">
+        <div class="note fail"><h3>What fails here</h3><ul><li>Server tries to download the model or tokenizer at start.</li><li>Cache volume not writable by the container user (vLLM notes this for non-root containers).</li><li>Model does not fit in GPU memory at the chosen settings.</li></ul></div>
+        <div class="note ok"><h3>How you know it worked</h3><ul><li>Server logs show the model loaded from the local path, with no outbound requests attempted.</li></ul></div>
+      </div>
+      <p class="variant air"><strong class="lbl">Air-gapped</strong>Weights arrive on approved media; verify their checksums before loading.</p>
+      <p class="variant res"><strong class="lbl">Restricted</strong>Weights may come from an internal model store if one is allowed; still keep a verified local copy.</p>
+      <p class="src">Sources: <a href="https://docs.vllm.ai/en/latest/deployment/k8s/">vLLM Kubernetes deployment</a> &middot; <a href="https://docs.vllm.ai/en/latest/deployment/docker/">vLLM Docker deployment</a></p>
+    </div>
+  </details>
+
+  <details class="step" data-applies="both">
+    <summary><span class="num">3.2</span><span class="stitle">Check health that means the model actually runs</span><span class="badge both">Both</span><span class="badge na-flag">n/a</span></summary>
+    <div class="body">
+      <p>vLLM documents two health checks: one confirms the server processes are alive, and another sends a test generation, which catches cases where the engine cannot run the model, such as a GPU fault.</p>
+      <div class="grid2">
+        <div class="note fail"><h3>What fails here</h3><ul><li>Process-level health passes while the engine cannot generate.</li><li>Probe timeouts too short for a model still loading, causing restart loops.</li></ul></div>
+        <div class="note ok"><h3>How you know it worked</h3><ul><li>A generation health check and a sample request from the plant's own application both return valid output.</li></ul></div>
+      </div>
+      <p class="src">Source: <a href="https://docs.vllm.ai/en/latest/deployment/k8s/">vLLM Kubernetes deployment, readiness probes</a></p>
+    </div>
+  </details>
+</section>
+
+<section class="day" id="day45" aria-labelledby="h45">
+  <div class="dayhead"><span class="tag">Days 4&ndash;5</span><h2 id="h45">Validation and handover</h2><p>Prove recovery, updates and monitoring work when nobody remote can log in.</p></div>
+
+  <details class="step" data-applies="both">
+    <summary><span class="num">4.1</span><span class="stitle">Reboot and failure test</span><span class="badge both">Both</span><span class="badge na-flag">n/a</span></summary>
+    <div class="body">
+      <p>Restart the server and confirm the cluster, GPU runtime and inference server come back without anyone downloading anything. Repeat with power pulled, as a plant outage would.</p>
+      <div class="grid2">
+        <div class="note fail"><h3>What fails here</h3><ul><li>Default route or driver not restored after reboot.</li><li>Model recompiles or re-downloads at every start, stretching recovery time.</li></ul></div>
+        <div class="note ok"><h3>How you know it worked</h3><ul><li>After each restart, the generation health check passes, and time to recovery is recorded.</li></ul></div>
+      </div>
+      <p class="src">Sources: <a href="https://docs.rke2.io/install/airgap">RKE2 air-gap install</a> (route lost on reboot) &middot; <a href="https://docs.vllm.ai/en/latest/deployment/docker/">vLLM Docker deployment</a> (persisting compile cache)</p>
+    </div>
+  </details>
+
+  <details class="step" data-applies="both">
+    <summary><span class="num">4.2</span><span class="stitle">Updates and rollback with no cloud</span><span class="badge differs">Differs by mode</span><span class="badge na-flag">n/a</span></summary>
+    <div class="body">
+      <p>K3s and RKE2 describe air-gap upgrades as bringing in the new release's air-gap images and binary, then running the install again. Keep the previous bundle and the previous model on site so a rollback does not need a download.</p>
+      <div class="grid2">
+        <div class="note fail"><h3>What fails here</h3><ul><li>Old image archive left beside the new one, or new images missing.</li><li>Automated upgrades enabled without their images in a reachable registry (both projects require this for air-gapped automated upgrades).</li><li>No tested way back to the previous version.</li></ul></div>
+        <div class="note ok"><h3>How you know it worked</h3><ul><li>An update and a rollback were both rehearsed on site, and the generation health check passed after each.</li></ul></div>
+      </div>
+      <p class="variant air"><strong class="lbl">Air-gapped</strong>Each update is a new approved bundle carried in, with checksums.</p>
+      <p class="variant res"><strong class="lbl">Restricted</strong>Updates may be staged in an internal registry; still keep the previous version there for rollback.</p>
+      <p class="src">Sources: <a href="https://docs.k3s.io/installation/airgap">K3s air-gap install, upgrading</a> &middot; <a href="https://docs.rke2.io/install/airgap">RKE2 air-gap install, upgrading</a></p>
+    </div>
+  </details>
+
+  <details class="step" data-applies="both">
+    <summary><span class="num">4.3</span><span class="stitle">Monitoring and recovery when nobody remote can log in</span><span class="badge both">Both</span><span class="badge na-flag">n/a</span></summary>
+    <div class="body">
+      <p>Monitoring has to live on the plant network. vLLM exposes metrics on a metrics endpoint that a local monitoring stack can collect. Write recovery steps so a plant technician can follow them at the machine.</p>
+      <div class="grid2">
+        <div class="note fail"><h3>What fails here</h3><ul><li>Dashboards or alerts depend on a cloud service the plant cannot reach.</li><li>Logs and the bundle manifest exist only on a laptop that left the site.</li><li>Recovery steps assume remote shell access.</li></ul></div>
+        <div class="note ok"><h3>How you know it worked</h3><ul><li>A local dashboard shows inference health and GPU state.</li><li>A plant technician, using only the printed runbook, restarts the service and confirms the generation health check.</li></ul></div>
+      </div>
+      <p class="src">Source: <a href="https://docs.vllm.ai/en/latest/usage/metrics/">vLLM metrics</a>. Local runbook steps are general practice.</p>
+    </div>
+  </details>
+
+  <details class="step" data-applies="both">
+    <summary><span class="num">4.4</span><span class="stitle">Handover: leave a repeatable record for the next plant</span><span class="badge both">Both</span><span class="badge na-flag">n/a</span></summary>
+    <div class="body">
+      <p>Hand over the bundle manifest, baseline sheet, version list, checksums, local monitoring location, and the signed checklist below. Note anything that differed at this site, so the next plant starts from a corrected checklist.</p>
+      <div class="grid2">
+        <div class="note fail"><h3>What fails here</h3><ul><li>Site-specific fixes live only in one engineer's memory.</li></ul></div>
+        <div class="note ok"><h3>How you know it worked</h3><ul><li>Someone who was not on the install can rebuild the line from the handover pack.</li></ul></div>
+      </div>
+      <p class="src">General practice, aimed at repeatable rollouts across plants.</p>
+    </div>
+  </details>
+</section>
+</main>
+
+<section class="print wrap" id="printable" aria-labelledby="hp">
+  <div class="sheet">
+    <div class="sheet-top">
+      <div><h2 id="hp">Install-day checklist: one GPU server, one plant</h2><p class="sub">Kubernetes plus local LLM inference with no internet. Reuse on the next plant; note site differences at handover.</p></div>
+      <div class="actions no-print"><span class="printmode" id="printmode">Mode: Air-gapped</span><button class="btn" id="printbtn" type="button">Print this page</button></div>
+    </div>
+    <p class="printmode printonly" id="printmode2">Mode: Air-gapped (all steps shown; items marked air-gap or restricted apply to that mode only)</p>
+    <div class="sheet-meta"><div>Plant / line:</div><div>Date:</div><div>Engineer:</div><div>Bundle version:</div></div>
+    <div class="sheet-cols" id="sheetcols">
+      <div class="grp"><h3>Day 0 &middot; Prep</h3><ul>
+        <li data-applies="both"><span class="box"></span>Site classified air-gapped or restricted, signed off</li>
+        <li data-applies="both"><span class="box"></span>Cluster binary, install script, image archive: one version, one architecture</li>
+        <li data-applies="both"><span class="box"></span>Checksums verified before and after transfer</li>
+        <li data-applies="both"><span class="box"></span>GPU stack images, driver packages, inference image, model weights staged</li>
+        <li data-applies="both"><span class="box"></span>Driver image tag matches node OS</li>
+        <li data-applies="both"><span class="box"></span>Offline dry run passed with network blocked</li>
+        <li data-applies="air"><span class="box"></span>SELinux policy RPM and dependencies in bundle<span class="m">air-gap</span></li>
+        <li data-applies="res"><span class="box"></span>Proxy, allowlist and DNS path checked for each source<span class="m">restricted</span></li>
+        <li data-applies="both"><span class="box"></span>Transfer media and path approved by plant security</li>
+      </ul></div>
+      <div class="grp"><h3>Day 1 &middot; Hardware and drivers</h3><ul>
+        <li data-applies="both"><span class="box"></span>Baseline recorded: OS, kernel, GPUs, disk, network</li>
+        <li data-applies="both"><span class="box"></span>NVIDIA driver installed from local packages; survives reboot</li>
+        <li data-applies="both"><span class="box"></span>Driver, CUDA, container runtime compatibility checked</li>
+        <li data-applies="both"><span class="box"></span>NVIDIA runtime detected by the cluster</li>
+        <li data-applies="both"><span class="box"></span>GPU test container sees the GPU</li>
+      </ul></div>
+      <div class="grp"><h3>Day 2 &middot; Cluster</h3><ul>
+        <li data-applies="both"><span class="box"></span>Cluster images loaded before install</li>
+        <li data-applies="both"><span class="box"></span>Installed from local artifacts, no downloads</li>
+        <li data-applies="both"><span class="box"></span>Default route present and persistent across reboot</li>
+        <li data-applies="both"><span class="box"></span>Node Ready, correct primary IP, system pods running</li>
+        <li data-applies="both"><span class="box"></span>GPUs allocatable; GPU test pod runs with NVIDIA runtime</li>
+      </ul></div>
+      <div class="grp"><h3>Day 3 &middot; Inference</h3><ul>
+        <li data-applies="both"><span class="box"></span>Inference image loaded locally</li>
+        <li data-applies="both"><span class="box"></span>Model weights on local storage, checksums verified</li>
+        <li data-applies="both"><span class="box"></span>Model loads from local path, no outbound requests</li>
+        <li data-applies="both"><span class="box"></span>Generation health check and sample request pass</li>
+      </ul></div>
+      <div class="grp"><h3>Days 4&ndash;5 &middot; Validation and handover</h3><ul>
+        <li data-applies="both"><span class="box"></span>Reboot and power-loss test passed; recovery time recorded</li>
+        <li data-applies="both"><span class="box"></span>Update rehearsed from a new bundle</li>
+        <li data-applies="both"><span class="box"></span>Rollback rehearsed from the previous bundle kept on site</li>
+        <li data-applies="both"><span class="box"></span>Local monitoring shows inference and GPU health</li>
+        <li data-applies="both"><span class="box"></span>Plant technician recovers service from printed runbook</li>
+        <li data-applies="both"><span class="box"></span>Handover pack complete; site differences noted for next plant</li>
+      </ul></div>
+      <div class="grp"><h3>Site differences for next plant</h3><ul>
+        <li><span class="box"></span>&nbsp;</li><li><span class="box"></span>&nbsp;</li><li><span class="box"></span>&nbsp;</li>
+      </ul></div>
+    </div>
+    <p class="legend">Design checklist built from public docs (K3s, RKE2, NVIDIA, vLLM). Not a record of past deployments.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h2>Sources checked</h2>
+    <ol>
+      <li><a href="https://docs.k3s.io/installation/airgap">K3s: Air-Gap Install</a></li>
+      <li><a href="https://docs.rke2.io/install/airgap">RKE2: Air-Gap Install</a></li>
+      <li><a href="https://docs.k3s.io/advanced">K3s: Advanced options, NVIDIA Container Runtime</a></li>
+      <li><a href="https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/install-gpu-operator-air-gapped.html">NVIDIA GPU Operator: air-gapped environments</a></li>
+      <li><a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html">NVIDIA Container Toolkit: install guide</a></li>
+      <li><a href="https://docs.vllm.ai/en/latest/deployment/k8s/">vLLM: Kubernetes deployment</a></li>
+      <li><a href="https://docs.vllm.ai/en/latest/deployment/docker/">vLLM: Docker deployment</a></li>
+      <li><a href="https://docs.vllm.ai/en/latest/getting_started/installation/gpu/">vLLM: GPU installation</a></li>
+      <li><a href="https://docs.vllm.ai/en/latest/usage/metrics/">vLLM: metrics</a></li>
+      <li><a href="https://www.seriousai.co/">Serious.AI</a> and <a href="https://www.seriousai.co/careers">Serious.AI careers</a></li>
+    </ol>
+    <p class="credit">Iggy Mwangi</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  function setMargin(){ var b=document.getElementById('modebar'); var h=(b&&!b.hidden)?b.offsetHeight:0; root.style.scrollPaddingTop=(h+16)+'px'; }
+  window.addEventListener('resize',setMargin);
+  root.classList.add('js');
+  var bar=document.getElementById('modebar'); if(bar) bar.hidden=false;
+  var why={
+    air:'Air-gapped: nothing outside the plant is reachable. Every image, package and model file is carried in and checked.',
+    res:'Restricted network: a proxy or allowlist may reach some services. Local copies are still staged so a policy change cannot stop the install.'
+  };
+  var radios=document.querySelectorAll('input[name="mode"]');
+  function mode(){ for(var i=0;i<radios.length;i++){ if(radios[i].checked) return radios[i].value; } return 'air'; }
+  function label(m){ return m==='air'?'Air-gapped':'Restricted network'; }
+  function apply(){
+    var m=mode();
+    document.getElementById('modewhy').textContent=why[m];
+    document.querySelectorAll('details.step').forEach(function(d){
+      var a=d.getAttribute('data-applies');
+      var na=(a==='air'||a==='res')&&a!==m;
+      d.classList.toggle('na',na);
+      var f=d.querySelector('.na-flag'); if(f) f.textContent='Not needed: '+label(m).toLowerCase();
+    });
+    document.querySelectorAll('.variant').forEach(function(v){
+      v.classList.toggle('off',(v.classList.contains('air')&&m!=='air')||(v.classList.contains('res')&&m!=='res'));
+    });
+    document.querySelectorAll('#sheetcols li[data-applies]').forEach(function(li){
+      var a=li.getAttribute('data-applies');
+      li.classList.toggle('na',(a==='air'||a==='res')&&a!==m);
+    });
+    document.getElementById('printmode').textContent='Mode: '+label(m);
+    document.getElementById('printmode2').textContent='Mode: '+label(m);
+    document.querySelectorAll('section.day').forEach(function(s){
+      var steps=s.querySelectorAll('details.step'); var app=s.querySelectorAll('details.step:not(.na)').length;
+      var c=document.querySelector('[data-count="'+s.id+'"]'); if(c) c.textContent=app+' of '+steps.length+' steps apply';
+    });
+    updateProgress();
+  }
+  function updateProgress(){
+    var boxes=document.querySelectorAll('details.step:not(.na) input.chk'); var done=0;
+    boxes.forEach(function(b){ if(b.checked) done++; });
+    var p=document.getElementById('progress'); if(p) p.textContent=done+' / '+boxes.length+' done';
+    var f=document.getElementById('meterfill'); if(f) f.style.width=(boxes.length?Math.round(100*done/boxes.length):0)+'%';
+  }
+  document.querySelectorAll('details.step .body').forEach(function(b){
+    var l=document.createElement('label'); l.className='done';
+    var i=document.createElement('input'); i.type='checkbox'; i.className='chk';
+    l.appendChild(i); l.appendChild(document.createTextNode('Mark step done'));
+    b.appendChild(l);
+    i.addEventListener('change',updateProgress);
+  });
+  radios.forEach(function(r){ r.addEventListener('change',apply); });
+  var pb=document.getElementById('printbtn'); if(pb) pb.addEventListener('click',function(){ window.print(); });
+  // Open the step a timeline or link targets
+  window.addEventListener('hashchange',function(){ var t=document.querySelector(location.hash); if(t&&t.tagName==='DETAILS') t.open=true; });
+  apply();
+  setMargin();
+})();
+</script>
+</body>
+</html>
