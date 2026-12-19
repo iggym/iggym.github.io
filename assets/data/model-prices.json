@@ -1,17 +1,19 @@
 {
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-14",
   "unit": "USD per million tokens, standard tier, prompts under 200K tokens",
   "sources": [
-    { "name": "Claude API pricing (costgoat.com)", "url": "https://costgoat.com/pricing/claude-api" },
+    { "name": "Claude API pricing (platform.claude.com)", "url": "https://platform.claude.com/docs/en/about-claude/pricing" },
+    { "name": "GPT-6.3 Astra model page (developers.openai.com)", "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra" },
     { "name": "OpenAI API pricing (costgoat.com)", "url": "https://costgoat.com/pricing/openai-api" },
-    { "name": "Gemini API pricing 2026 (maximem.ai)", "url": "https://www.maximem.ai/blog/gemini-api-pricing-2026" }
+    { "name": "Gemini API pricing (morphllm.com)", "url": "https://www.morphllm.com/gemini-api-pricing" },
+    { "name": "AI API price changes log (aitokencost.dev)", "url": "https://aitokencost.dev/ai-api-price-changes/" }
   ],
   "models": [
     { "id": "claude-fable-5-2", "name": "Claude Fable 5.2", "provider": "Anthropic", "tier": "Top", "in": 8, "out": 40 },
     { "id": "claude-opus-5-5", "name": "Claude Opus 5.5", "provider": "Anthropic", "tier": "Top", "in": 4, "out": 20 },
     { "id": "claude-sonnet-5-5", "name": "Claude Sonnet 5.5", "provider": "Anthropic", "tier": "Mid", "in": 2, "out": 10 },
     { "id": "claude-haiku-5-5", "name": "Claude Haiku 5.5", "provider": "Anthropic", "tier": "Small", "in": 0.10, "out": 0.50, "note": "Higher rates above 100K-token prompts" },
-    { "id": "gpt-6.2-astra", "name": "GPT-6.2 Astra", "provider": "OpenAI", "tier": "Top", "in": 8, "out": 40 },
+    { "id": "gpt-6.3-astra", "name": "GPT-6.3 Astra", "provider": "OpenAI", "tier": "Top", "in": 8, "out": 40, "note": "Higher rates above 272K-token prompts" },
     { "id": "gpt-6.2-sol", "name": "GPT-6.2 Sol", "provider": "OpenAI", "tier": "Mid", "in": 2, "out": 10 },
     { "id": "gpt-5.4-mini", "name": "GPT-5.4 Mini", "provider": "OpenAI", "tier": "Small", "in": 0.75, "out": 4.50 },
     { "id": "gpt-6-luna", "name": "GPT-6 Luna", "provider": "OpenAI", "tier": "Small", "in": 0.10, "out": 0.50 },
@@ -24,6 +26,8 @@
   "changes": [
     { "date": "2027-01-22", "provider": "Anthropic", "title": "Claude Opus 4.5 retires", "detail": "Move workloads to Claude Opus 5.5 ($4 / $20), which is cheaper than Opus 4.5 ($5 / $25)." },
     { "date": "2027-01-01", "provider": "Google", "title": "Gemini 3.8 Flash and 3.6 Flash prices double", "detail": "From $0.75 / $3.75 to $1.50 / $7.50 per million tokens. A Flash-heavy workload costs twice as much from this date." },
+    { "date": "2026-12-15", "provider": "Google", "title": "Gemini 4 Argon retires", "detail": "Requests for gemini-4-argon route to Gemini 4 Carbon at the same $4 / $20 per million tokens." },
+    { "date": "2026-12-11", "provider": "OpenAI", "title": "GPT-6.3 Astra launches as OpenAI's flagship", "detail": "Same price as GPT-6.2 Astra: $8 / $40 per million tokens, rising to $16 / $60 above 272K-token prompts." },
     { "date": "2026-12-01", "provider": "Google", "title": "Gemini 4 Carbon and Argon leave introductory pricing", "detail": "From $2 / $10 to $4 / $20 per million tokens." },
     { "date": "2026-12-01", "provider": "Google", "title": "Old Gemini 2.5 model names now route to newer models", "detail": "gemini-2.5-pro requests are served and billed as Gemini 3.8 Flash; gemini-2.5-flash as Gemini 3.5 Flash-Lite." }
   ]
