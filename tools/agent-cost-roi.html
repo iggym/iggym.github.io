@@ -156,13 +156,13 @@
   <script>
 (function () {
   "use strict";
-  // List prices, $ per million tokens, standard tier, as of 2026-12-09. Check providers before relying on them.
+  // List prices, $ per million tokens, standard tier, as of 2026-12-28. Check providers before relying on them.
   var MODELS = [
     ["claude-fable-5-2", "Claude Fable 5.2", 8, 40],
-    ["claude-opus-5-5", "Claude Opus 5.5", 4, 20],
-    ["claude-sonnet-5-5", "Claude Sonnet 5.5", 2, 10],
+    ["claude-opus-5-6", "Claude Opus 5.6", 4, 20],
+    ["claude-sonnet-5-6", "Claude Sonnet 5.6", 2, 10],
     ["claude-haiku-5-5", "Claude Haiku 5.5", 0.10, 0.50],
-    ["gpt-6.2-astra", "GPT-6.2 Astra", 8, 40],
+    ["gpt-6.3-astra", "GPT-6.3 Astra", 8, 40],
     ["gpt-6.2-sol", "GPT-6.2 Sol", 2, 10],
     ["gpt-6-luna", "GPT-6 Luna", 0.10, 0.50],
     ["gemini-4-carbon", "Gemini 4 Carbon", 4, 20],
@@ -171,9 +171,9 @@
     ["custom", "Custom prices", 1, 5]
   ];
   var PRESETS = {
-    "Support email drafts": { model: "claude-sonnet-5-5", runs: 3000, calls: 2, tin: 3000, tout: 400, cache: 50, retry: 10, saved: 6, review: 1, rate: 38, fixed: 100, build: 8000 },
+    "Support email drafts": { model: "claude-sonnet-5-6", runs: 3000, calls: 2, tin: 3000, tout: 400, cache: 50, retry: 10, saved: 6, review: 1, rate: 38, fixed: 100, build: 8000 },
     "Invoice data extraction": { model: "claude-haiku-5-5", runs: 20000, calls: 1, tin: 2500, tout: 300, cache: 30, retry: 5, saved: 3, review: 0.3, rate: 30, fixed: 150, build: 12000 },
-    "Coding agent for a team": { model: "claude-opus-5-5", runs: 800, calls: 40, tin: 30000, tout: 1500, cache: 80, retry: 25, saved: 60, review: 15, rate: 95, fixed: 300, build: 5000 },
+    "Coding agent for a team": { model: "claude-opus-5-6", runs: 800, calls: 40, tin: 30000, tout: 1500, cache: 80, retry: 25, saved: 60, review: 15, rate: 95, fixed: 300, build: 5000 },
     "Research reports": { model: "gpt-6.2-sol", runs: 200, calls: 15, tin: 12000, tout: 1200, cache: 40, retry: 20, saved: 90, review: 20, rate: 70, fixed: 50, build: 4000 }
   };
   var KEYS = ["model", "pin", "pout", "runs", "calls", "tin", "tout", "cache", "retry", "saved", "review", "rate", "fixed", "build"];
@@ -183,7 +183,7 @@
     var cur = sel.value; sel.innerHTML = "";
     MODELS.forEach(function (m) { var o = document.createElement("option"); o.value = m[0]; o.textContent = m[0] === "custom" ? m[1] : m[1] + "  ($" + m[2] + " / $" + m[3] + ")"; sel.appendChild(o); });
     if (cur && MODELS.some(function (m) { return m[0] === cur; })) sel.value = cur;
-    else if (cur) { sel.value = "claude-sonnet-5-5"; }
+    else if (cur) { sel.value = "claude-sonnet-5-6"; }
     if (sel.value !== "custom" && $("pin")) { $("pin").value = price(sel.value)[2]; $("pout").value = price(sel.value)[3]; }
   }
   MODELS.forEach(function (m) { var o = document.createElement("option"); o.value = m[0]; o.textContent = m[0] === "custom" ? m[1] : m[1] + "  ($" + m[2] + " / $" + m[3] + ")"; sel.appendChild(o); });
@@ -195,7 +195,10 @@
   function read() {
     var s = {}; KEYS.forEach(function (k) { s[k] = k === "model" ? sel.value : (+$(k).value || 0); }); return s;
   }
+  // Saved plans and shared links can name a model this list has since replaced; map each to its same-price successor.
+  var RENAMED = { "claude-opus-5-5": "claude-opus-5-6", "claude-sonnet-5-5": "claude-sonnet-5-6", "gpt-6.2-astra": "gpt-6.3-astra" };
   function write(s) {
+    if (RENAMED[s.model]) s.model = RENAMED[s.model];
     KEYS.forEach(function (k) { if (s[k] === undefined) return; if (k === "model") sel.value = s[k]; else $(k).value = s[k]; });
     if (s.model && s.model !== "custom" && s.pin === undefined) { $("pin").value = price(s.model)[2]; $("pout").value = price(s.model)[3]; }
   }
