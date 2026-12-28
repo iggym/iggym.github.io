@@ -217,8 +217,8 @@
   ];
   var MODELS = [
     ["claude-fable-5-2", "Claude Fable 5.2", 8, 40],
-    ["claude-opus-5-5", "Claude Opus 5.5", 4, 20],
-    ["claude-sonnet-5-5", "Claude Sonnet 5.5", 2, 10],
+    ["claude-opus-5-6", "Claude Opus 5.6", 4, 20],
+    ["claude-sonnet-5-6", "Claude Sonnet 5.6", 2, 10],
     ["claude-haiku-5-5", "Claude Haiku 5.5", 0.10, 0.50],
     ["gpt-6.3-astra", "GPT-6.3 Astra", 8, 40],
     ["gpt-6.2-sol", "GPT-6.2 Sol", 2, 10],
@@ -241,11 +241,11 @@
   ];
   var TOK = { text: [2500, 700], docs: [3500, 400], answers: [4000, 400], numbers: [3000, 500], people: [4000, 500], physical: [1500, 300] };
   var DEF = { step: 0, name: "", freq: 40, mins: 10, rate: 45, kind: "text", harm: "1", check: "1", examples: "1", private: "0", pattern: "1",
-    model: "claude-sonnet-5-5", calls: 2, tin: 2500, tout: 700, build: 3000, fixed: 50,
+    model: "claude-sonnet-5-6", calls: 2, tin: 2500, tout: 700, build: 3000, fixed: 50,
     approval: null, access: null, tests: null, autocheck: null, logs: null, limits: null, fallback: null, kill: null,
     goal: "", done: "", tools: "", never: "", ask: "", owner: "", sample: 20, target: 80, weeks: 4, stop: "" };
   var EX = { step: 4, name: "Answer refund emails from customers", freq: 120, mins: 6, rate: 38, kind: "answers", harm: "2", check: "0", examples: "2", private: "1", pattern: "1",
-    model: "claude-sonnet-5-5", calls: 2, tin: 4000, tout: 400, build: 6000, fixed: 100,
+    model: "claude-sonnet-5-6", calls: 2, tin: 4000, tout: 400, build: 6000, fixed: 100,
     approval: 2, access: 1, tests: 2, autocheck: 0, logs: 2, limits: 0, fallback: 1, kill: 1,
     goal: "Draft a reply to each refund request that follows our refund policy, in our tone.",
     done: "The reply quotes the right policy rule, states the refund amount and timing, and needs no edits before sending.",
@@ -272,7 +272,7 @@
   function rebuildModels() {
     var el = $("model"), cur = el.value; el.innerHTML = "";
     MODELS.filter(function (m) { return m[0] !== "custom"; }).forEach(function (m) { var o = document.createElement("option"); o.value = m[0]; o.textContent = m[1] + " ($" + m[2] + " / $" + m[3] + " per million tokens)"; el.appendChild(o); });
-    el.value = MODELS.some(function (m) { return m[0] === cur; }) ? cur : "claude-sonnet-5-5";
+    el.value = MODELS.some(function (m) { return m[0] === cur; }) ? cur : "claude-sonnet-5-6";
   }
   rebuildModels();
   READY.forEach(function (r) {
@@ -303,7 +303,10 @@
     });
     return s;
   }
+  // Saved plans and shared links can name a model this list has since replaced; map each to its same-price successor.
+  var RENAMED = { "claude-opus-5-5": "claude-opus-5-6", "claude-sonnet-5-5": "claude-sonnet-5-6", "gpt-6.2-astra": "gpt-6.3-astra" };
   function write(s) {
+    if (RENAMED[s.model]) s.model = RENAMED[s.model];
     s = Object.assign({}, DEF, s);
     Object.keys(s).forEach(function (k) {
       var radios = document.querySelectorAll('input[type="radio"][name="' + k + '"]');
