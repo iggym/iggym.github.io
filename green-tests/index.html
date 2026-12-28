@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Green tests, real blocker: where the tests were blind</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #f5f3ec;
+    --surface: #fcfbf7;
+    --ink: #202724;
+    --muted: #4f5a54;
+    --accent: #23574b;
+    --wash: #e4ece3;
+    --line: #bdc6bb;
+    --blocker: #7a2e1f;
+    --blocker-wash: #f3e4dd;
+    --nit: #4a4f4c;
+    --nit-wash: #e9e8e1;
+    --serif: Georgia, 'Times New Roman', serif;
+    --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font: 1rem/1.6 system-ui, -apple-system, 'Segoe UI', sans-serif;
+    overflow-wrap: break-word;
+  }
+  h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.12; }
+  code, pre { font-family: var(--mono); font-size: .88em; }
+  code { overflow-wrap: anywhere; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .wrap { width: min(100% - 2rem, 64rem); margin-inline: auto; }
+  .label {
+    color: var(--accent);
+    font: 700 .76rem/1.4 var(--mono);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .muted { color: var(--muted); }
+
+  /* Hero */
+  .hero {
+    border-top: 5px solid var(--accent);
+    border-bottom: 1px solid var(--line);
+    background:
+      radial-gradient(ellipse at 88% 30%, #e0e9df, transparent 55%),
+      repeating-linear-gradient(120deg, transparent 0 3px, #20272404 3px 4px);
+  }
+  .masthead {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1.5rem;
+    padding-block: .9rem; border-bottom: 1px solid var(--line);
+    font-size: .9rem;
+  }
+  .masthead span:first-child { font-weight: 650; }
+  .hero-body { padding-block: clamp(1.8rem, 5vw, 3.4rem); }
+  h1 { font-size: clamp(2.1rem, 5.6vw, 4rem); letter-spacing: -.025em; max-width: 18ch; }
+  h1 em { color: var(--accent); font-style: italic; }
+  .setup { max-width: 60ch; margin-top: 1.1rem; color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.12rem); }
+
+  section { padding-block: clamp(1.8rem, 4.5vw, 3rem); }
+  section + section { border-top: 1px solid var(--line); }
+  h2 { font-size: clamp(1.6rem, 3.6vw, 2.4rem); letter-spacing: -.015em; margin-top: .35rem; }
+  .intro { margin-top: .6rem; max-width: 62ch; color: var(--muted); }
+
+  /* Suites */
+  .suites { display: grid; gap: 1rem; margin-top: 1.4rem; }
+  @media (min-width: 48rem) { .suites { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+  .suite {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--accent);
+    display: flex; flex-direction: column;
+  }
+  .suite-head { padding: 1.1rem 1.15rem 1rem; }
+  .suite-head h3 { font-size: 1.35rem; margin-top: .2rem; }
+  .suite-head { flex: 1; }
+  .suite-what { margin-top: .3rem; color: var(--muted); font-size: .95rem; }
+  .score {
+    display: flex; align-items: baseline; gap: .7rem; flex-wrap: wrap;
+    margin-top: .7rem;
+  }
+  .score b {
+    font: 400 clamp(2.4rem, 6vw, 3.2rem)/1 var(--serif);
+    color: var(--accent); font-variant-numeric: tabular-nums;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: .35rem;
+    border: 1.5px solid var(--accent); color: var(--accent);
+    padding: .1rem .55rem; font: 700 .74rem/1.5 var(--mono);
+    letter-spacing: .06em; text-transform: uppercase;
+  }
+  .pill::before { content: '✓'; font-weight: 700; }
+  .rail { display: block; height: .3rem; margin-top: .8rem; background: var(--wash); }
+  .rail::after { content: ''; display: block; height: 100%; background: var(--accent); transform-origin: left; }
+  .counting .rail::after { animation: fill 700ms ease-out both; }
+  @keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  .toggle {
+    appearance: none; border: 0; border-top: 1px solid var(--line);
+    background: var(--wash); color: var(--ink);
+    width: 100%; text-align: left; cursor: pointer;
+    padding: .85rem 1.15rem; font: 650 .98rem/1.4 system-ui, sans-serif;
+    display: flex; justify-content: space-between; align-items: center; gap: .8rem;
+  }
+  .toggle:hover { background: #d9e4d8; }
+  .toggle .chev { flex: none; width: 1.3rem; height: 1.3rem; transition: transform 200ms ease; }
+  .toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
+  .no-js .toggle { display: none; }
+
+  .detail { border-top: 1px solid var(--line); padding: 1.1rem 1.15rem 1.2rem; display: grid; gap: 1rem; }
+  .js .detail[hidden] { display: none; }
+  .detail h4 { font: 700 .74rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .3rem; }
+  .blind { padding: .75rem .9rem; background: #fbf6e6; border-left: 4px solid #8a6a12; }
+  .blind h4 { color: #6b520c; }
+  .reveal-anim { animation: rise 320ms ease-out both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+  pre {
+    margin: .45rem 0 0; padding: .65rem .8rem;
+    background: #202724; color: #f2f0e8;
+    white-space: pre-wrap; overflow-wrap: anywhere;
+    font-size: .82rem; line-height: 1.5;
+  }
+  .inputs { list-style: none; padding: 0; display: grid; gap: .4rem; margin-top: .45rem; }
+  .inputs li { display: flex; gap: .6rem; align-items: flex-start; padding: .45rem .65rem; border: 1px solid var(--line); background: var(--paper); }
+  .inputs .tag { flex: none; font: 700 .7rem/1.6 var(--mono); letter-spacing: .05em; text-transform: uppercase; padding: 0 .4rem; border: 1.5px solid currentColor; }
+  .inputs .leak { color: var(--blocker); }
+  .inputs .safe { color: var(--accent); }
+  .inputs li div { min-width: 0; }
+  .small { font-size: .88rem; color: var(--muted); margin-top: .4rem; }
+
+  /* Calls */
+  .call { display: inline-flex; align-items: center; gap: .4rem; padding: .12rem .6rem; font: 700 .76rem/1.6 var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+  .call-blocker { color: #fff; background: var(--blocker); border: 2px solid var(--blocker); }
+  .call-blocker::before { content: '■'; font-size: .7em; }
+  .call-nit { color: var(--nit); background: transparent; border: 2px dashed var(--nit); }
+  .call-nit::before { content: '○'; font-size: .8em; }
+  .verdict { padding: .8rem .9rem; background: var(--blocker-wash); border-left: 5px solid var(--blocker); }
+  .verdict p { margin-top: .45rem; }
+  .why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem .8rem; margin-top: .55rem; padding: 0; list-style: none; font-size: .9rem; }
+  .why li::before { content: '✕ '; color: var(--blocker); font-weight: 700; }
+
+  /* Nits */
+  .nits { display: grid; gap: 1rem; margin-top: 1.3rem; }
+  @media (min-width: 48rem) { .nits { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .nit { background: var(--surface); border: 1px dashed var(--line); padding: 1rem 1.1rem; }
+  .nit h3 { font-size: 1.25rem; margin: .55rem 0 .35rem; }
+  .nit p + p { margin-top: .4rem; }
+  .quote { font-family: var(--serif); font-style: italic; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 1.3rem; font-size: .93rem; background: var(--surface); }
+  caption { display: block; text-align: left; font-weight: 650; margin-bottom: .5rem; }
+  th, td { text-align: left; vertical-align: top; padding: .55rem .7rem; border-bottom: 1px solid var(--line); }
+  thead th { font: 700 .74rem/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--line); }
+  .yes { color: var(--blocker); font-weight: 700; }
+  .no { color: var(--nit); }
+
+  /* Rule + questions */
+  .rule { margin-top: 1.3rem; padding: 1rem 1.1rem; border-left: 5px solid var(--accent); background: var(--wash); }
+  .rule p + p { margin-top: .45rem; }
+  .questions { list-style: none; padding: 0; margin-top: 1.3rem; display: grid; gap: .8rem; counter-reset: q; }
+  .questions li {
+    counter-increment: q; display: grid; grid-template-columns: 2.4rem 1fr; gap: .2rem .8rem;
+    background: var(--surface); border: 1px solid var(--line); padding: .95rem 1rem;
+  }
+  .questions li::before {
+    content: counter(q); grid-row: span 2;
+    width: 2.4rem; height: 2.4rem; display: grid; place-items: center;
+    border: 2px solid var(--accent); color: var(--accent);
+    font: 400 1.3rem/1 var(--serif);
+  }
+  .questions strong { font-family: var(--serif); font-weight: 400; font-size: 1.2rem; line-height: 1.25; }
+  .questions span { color: var(--muted); font-size: .93rem; }
+  footer { border-top: 1px solid var(--line); padding-block: 1.2rem 1.8rem; color: var(--muted); font-size: .88rem; }
+
+  @media (max-width: 30rem) {
+    .why { grid-template-columns: 1fr; }
+    table, thead, tbody, tr, th, td { display: block; }
+    thead { position: absolute; left: -9999px; }
+    tr { border-bottom: 2px solid var(--line); padding: .4rem 0; }
+    td { border: 0; padding: .2rem .7rem; }
+    td::before { content: attr(data-h) ': '; font-weight: 650; color: var(--muted); }
+    td:first-child { font-weight: 650; }
+    td:first-child::before { content: ''; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  @media print { .toggle { display: none; } .detail[hidden] { display: grid !important; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="masthead">
+      <span>A short follow-up work sample by Iggy Mwangi</span>
+      <span class="muted">About 3 minutes</span>
+    </div>
+    <div class="hero-body">
+      <p class="label">Follow-up to my blocker-or-nit explainer</p>
+      <h1>Green tests, real blocker: <em>where the tests were blind</em></h1>
+      <p class="setup">Last time I showed how I decide whether a defect is a blocker or a nit. This time I go one step earlier: two coding-agent builds whose tests were all green, and the two blockers those tests could not see. Open each suite to see what it missed.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section aria-labelledby="s1">
+    <div class="wrap">
+      <p class="label">Step 1 · The tests</p>
+      <h2 id="s1">Two suites, all green</h2>
+      <p class="intro">An agent built a $19 one-time unlock tool and a config auditor. Both came back with every test passing. That was true, and it was not enough.</p>
+
+      <div class="suites">
+        <article class="suite" data-suite="payment-check">
+          <div class="suite-head">
+            <p class="label">$19 one-time unlock tool</p>
+            <h3>The payment check</h3>
+            <p class="suite-what">A server-side check meant to confirm that a session had paid before unlocking.</p>
+            <p class="score"><b><span data-count="48">48</span>/48</b> <span class="pill">All passed</span></p>
+            <span class="rail" aria-hidden="true"></span>
+          </div>
+          <button class="toggle" type="button" aria-expanded="false" aria-controls="d-payment">
+            <span data-closed="Open: where were the 48 tests blind?" data-open="Close: hide the blind spot">Open: where were the 48 tests blind?</span>
+            <svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+          </button>
+          <div class="detail" id="d-payment">
+            <div class="blind">
+              <h4>Step 2 · The blind spot</h4>
+              <p>The tests ran in <strong>Node</strong> and used a stub payment API. They never ran on the <strong>live runtime</strong>, Cloudflare Workers, so they could not see how that runtime handles the check's request.</p>
+            </div>
+            <div>
+              <h4>Step 3 · What fails</h4>
+              <p>The payment check called <code>fetch</code> with <code>redirect: 'error'</code>. Cloudflare Workers rejects that option. The check threw, caught the throw, and returned <strong>"not paid" for every session</strong>. On the real runtime, a customer who paid would stay locked.</p>
+              <pre aria-label="The failing call">fetch(url, { redirect: 'error' })
+// Cloudflare Workers rejects this option.
+// Throws → caught → "not paid", for every session.</pre>
+            </div>
+            <div>
+              <h4>How it was caught</h4>
+              <p>A critic review, not the agent's tests. The reviewer re-ran the same <code>fetch</code> options under the production runtime and confirmed the throw.</p>
+            </div>
+            <div class="verdict">
+              <span class="call call-blocker">Blocker</span>
+              <p>The buyer does not get what they paid for. Unlock after payment is the whole product.</p>
+              <ul class="why">
+                <li>User harm: stays locked</li>
+                <li>Money risk: paid, not unlocked</li>
+                <li>User cannot undo it</li>
+                <li>Reach: every paid session</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="suite" data-suite="privacy-page">
+          <div class="suite-head">
+            <p class="label">Config auditor</p>
+            <h3>The privacy page</h3>
+            <p class="suite-what">The pages said raw config, environment values and secrets are never sent to the server.</p>
+            <p class="score"><b><span data-count="58">58</span>/58</b> <span class="pill">All passed</span></p>
+            <span class="rail" aria-hidden="true"></span>
+          </div>
+          <button class="toggle" type="button" aria-expanded="false" aria-controls="d-privacy">
+            <span data-closed="Open: where were the 58 tests blind?" data-open="Close: hide the blind spot">Open: where were the 58 tests blind?</span>
+            <svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+          </button>
+          <div class="detail" id="d-privacy">
+            <div class="blind">
+              <h4>Step 2 · The blind spot</h4>
+              <p>The <strong>22 JSON fixtures all passed</strong>, but none covered a <strong>non-JSON paste</strong>. The tests only used clean JSON, which is exactly the input the page handled safely.</p>
+            </div>
+            <div>
+              <h4>Step 3 · The input that fails</h4>
+              <p>Any paste that did not start with <code>{</code> or <code>[</code> was split on whitespace, and each piece was posted to the server and shown on the page.</p>
+              <ul class="inputs">
+                <li><span class="tag leak">Sent</span><div>A config fragment without its outer brace</div></li>
+                <li><span class="tag leak">Sent</span><div>A command line with <code>-e NAME=value</code></div></li>
+                <li><span class="tag leak">Sent</span><div><code>.env</code> text</div></li>
+                <li><span class="tag safe">Safe</span><div>Valid JSON did not leak</div></li>
+              </ul>
+              <p class="small">The reviews marked what left the browser with <code>FAKE_NOT_REAL</code>, a fake marker, not a real secret.</p>
+            </div>
+            <div>
+              <h4>How it was caught</h4>
+              <p>A critic review that pasted messy real-world text, not only the happy-path fixtures.</p>
+            </div>
+            <div class="verdict">
+              <span class="call call-blocker">Blocker</span>
+              <p>The written privacy promise was false. Real secrets could leave the browser and reach server logs.</p>
+              <ul class="why">
+                <li>False privacy promise</li>
+                <li>Data risk: secrets</li>
+                <li>Could reach server logs</li>
+                <li>Secrets could reach server logs</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s2">
+    <div class="wrap">
+      <p class="label">The contrast</p>
+      <h2 id="s2">Two real defects that were only nits</h2>
+      <p class="intro">Not every defect the tests missed is a blocker. These two were real defects, but neither changed the outcome for the user.</p>
+      <div class="nits">
+        <article class="nit">
+          <span class="call call-nit">Nit</span>
+          <h3>The soft 404</h3>
+          <p><code>/404</code> returned HTTP 200. The critic called it <span class="quote">"Not harmful."</span></p>
+          <p class="muted">No user harm, no data or money risk, easy to fix later, little reach.</p>
+        </article>
+        <article class="nit">
+          <span class="call call-nit">Nit</span>
+          <h3>The double period</h3>
+          <p>The unlock box read <span class="quote">"$19 once Lifetime unless refunded."</span></p>
+          <p class="muted">The price and the refund rule are still understandable. Sloppy writing, not a broken purchase.</p>
+        </article>
+      </div>
+
+      <table>
+        <caption>Same missed defects, different calls</caption>
+        <thead><tr><th scope="col">Finding</th><th scope="col">Harms a user, or risks data or money?</th><th scope="col">Can the user recover?</th><th scope="col">My call</th></tr></thead>
+        <tbody>
+          <tr><td>Payment check says "not paid"</td><td data-h="Harm or risk" class="yes">Yes: buyer stays locked after paying</td><td data-h="Can recover" class="yes">No</td><td data-h="Call"><span class="call call-blocker">Blocker</span></td></tr>
+          <tr><td>Privacy page sends pasted text</td><td data-h="Harm or risk" class="yes">Yes: false promise, secrets at risk</td><td data-h="Can recover" class="yes">Non-JSON pastes were split on whitespace and posted to the server, despite the promise that secrets are never sent; the user had no way to take that request back</td><td data-h="Call"><span class="call call-blocker">Blocker</span></td></tr>
+          <tr><td>Soft 404</td><td data-h="Harm or risk" class="no">No: "Not harmful"</td><td data-h="Can recover" class="no">Nothing to recover from</td><td data-h="Call"><span class="call call-nit">Nit</span></td></tr>
+          <tr><td>Double period</td><td data-h="Harm or risk" class="no">No: price and refund rule still clear</td><td data-h="Can recover" class="no">Nothing to recover from</td><td data-h="Call"><span class="call call-nit">Nit</span></td></tr>
+        </tbody>
+      </table>
+
+      <div class="rule" data-rule>
+        <p class="label">My rule</p>
+        <p>A finding is a blocker when it can harm a user, put data or money at risk, or leave them with no way to recover. A nit is a real defect that does not change the outcome for the user, is easy to ignore or reverse, and has little reach.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s3">
+    <div class="wrap">
+      <p class="label">The takeaway</p>
+      <h2 id="s3">Three questions for any "all tests pass" claim</h2>
+      <p class="intro">I use these whenever an agent, or a candidate, tells me the tests are green. Each one maps to a blind spot above.</p>
+      <ol class="questions">
+        <li><strong>Did the tests run on the runtime that ships?</strong><span>The payment check passed 48 of 48 in Node, and failed on Cloudflare Workers.</span></li>
+        <li><strong>Did they include messy real-world input?</strong><span>The privacy page passed all 22 clean JSON fixtures, and leaked on a non-JSON paste.</span></li>
+        <li><strong>Would any test fail if the agent's claim were false?</strong><span>The privacy pages promised secrets are never sent, and no test checked that promise against a messy paste.</span></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">A short follow-up work sample by Iggy Mwangi. Findings come from critic reviews of two agent-built tools.</div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.remove('no-js');
+  root.classList.add('js');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var buttons = document.querySelectorAll('.toggle');
+  Array.prototype.forEach.call(buttons, function (btn) {
+    var panel = document.getElementById(btn.getAttribute('aria-controls'));
+    panel.hidden = true;
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      var lab = btn.querySelector('span');
+      lab.textContent = open ? lab.getAttribute('data-closed') : lab.getAttribute('data-open');
+      panel.hidden = open;
+      if (!open && !reduce) {
+        panel.classList.remove('reveal-anim');
+        void panel.offsetWidth;
+        panel.classList.add('reveal-anim');
+      }
+    });
+  });
+
+  if (!reduce) {
+    Array.prototype.forEach.call(document.querySelectorAll('.suite'), function (s) {
+      s.classList.add('counting');
+    });
+  }
+})();
+</script>
+</body>
+</html>
